@@ -1,106 +1,87 @@
-# ĐẶC TẢ CẤU TRÚC DỮ LIỆU HỌC BỔNG (DATA DICTIONARY — DRAFT v1.0)
+# ĐẶC TẢ CẤU TRÚC DỮ LIỆU HỌC BỔNG (DATA DICTIONARY — v1.0)
 
-- **Đơn vị đề xuất:** Team Data (Lead: Gia Khánh)
-- **Đối tượng phối hợp:** Team Engineer (Lead: Trình — Thiết kế Database) & Team UX (Lead: Khánh Ly — Thiết kế Thông tin & Bộ lọc)
-- **Trạng thái:** Bản đề xuất Sprint 1 để thảo luận & chốt chung vào Chủ Nhật (03/01/2027)
-
----
-
-## 1. Gợi ý Mô hình Hóa Database để Thảo luận cùng Team Engineer (Trình)
-
-Từ kết quả khảo sát dữ liệu thực tế của 6 trường Đại học + nhóm Quỹ ngoài trường, dữ liệu học bổng có **3 mối quan hệ cốt lõi** Team Engineer có thể cân nhắc khi vẽ ERD (Sơ đồ Database):
-
-1. **Bảng chính `scholarships`:** Lưu thông tin chung của chương trình học bổng, phương thức nộp, thời hạn, trạng thái và thông tin truy vết nguồn.
-2. **Quan hệ Trường Đại học (`universities` ↔ `scholarships`):**
-   - **Lưu ý quan trọng:** Không nên đặt khóa ngoại đơn `university_id NOT NULL` cứng trên bảng `scholarships`, vì học bổng Quỹ xã hội (*Tiếp sức đến trường*, *Vallet*) áp dụng cho **nhiều trường / mọi trường**, còn học bổng lớp 12 hoặc Du học **không gắn với trường ĐH trong nước**.
-   - *Gợi ý thiết kế SQL:* Dùng bảng trung gian `scholarship_universities (scholarship_id, university_id)` kết hợp cờ `applies_to_all_domestic_universities (boolean)` (hoặc lưu mảng mã trường `university_codes` ở tầng trao đổi JSON với Team Data).
-3. **Các bậc giá trị trong cùng một học bổng (`value_tiers`) & Điều kiện có cấu trúc (`eligibility_criteria`):**
-   - *Phương án A (Linh hoạt, triển khai cực nhanh cho MVP):* Lưu `value_tiers` và `eligibility_criteria` dưới dạng cột `JSONB` (nếu dùng PostgreSQL) hoặc Document (nếu dùng MongoDB), đồng thời tách sẵn các cột phẳng thường xuyên lọc/sắp xếp ra bảng chính (`scope`, `scholarship_type`, `value_min_vnd`, `value_max_vnd`, `tuition_coverage_pct`, `deadline_date`, `status`).
-   - *Phương án B (Chuẩn hóa quan hệ thuần SQL):* Tách thêm bảng phụ `scholarship_tiers (id, scholarship_id, tier_name, value_text, tuition_pct, amount_vnd, condition_text)`.
-   - -> **Dữ liệu JSON mẫu của Team Data tương thích tốt với cả 2 phương án** để Engineer dễ dàng import.
+- **Đơn vị thiết kế:** Team Data (Lead: Gia Khánh)
+- **Phối hợp chốt thiết kế (CN 03/01):** Team Engineer (Lead: Trình) & Team UX / User Experiment (Lead: Khánh Ly)
 
 ---
 
-## 2. Bảng Đặc tả Chi tiết Các Trường Thông tin
+## 1. Gợi ý Kiến trúc Bảng cho Team Engineer (Thiết kế Database)
 
-### Nhóm 1: Định danh & Nguồn cấp
+1. **Quan hệ Trường ĐH (`universities` ↔ `scholarships`):** Không đặt khóa ngoại đơn `university_id NOT NULL` vì học bổng Quỹ ngoài trường áp dụng cho mọi trường (`["ALL"]`) và học bổng Du học không gắn trường trong nước (`[]`). Nên dùng bảng trung gian `scholarship_universities` kèm cờ `applies_to_all_universities` (hoặc mảng mã trường).
+2. **Lưu trữ Bậc thưởng (`value_tiers`) & Điều kiện cấu trúc (`eligibility_criteria`):**
+   - *Khuyến nghị cho MVP:* Giữ các cột lọc nhanh ở bảng chính (`scope`, `region`, `scholarship_type`, `value_min_vnd`, `value_max_vnd`, `tuition_coverage_pct`, `application_method`, `deadline_date`, `status`) và lưu `value_tiers`, `eligibility_criteria` dạng `JSONB` (PostgreSQL) / Document; hoặc tách bảng phụ `scholarship_tiers` nếu dùng thuần quan hệ SQL.
+3. **Bảng ánh xạ 14 trường chuẩn trong tập Sample:**
+   - **Hà Nội:** `BKA` (HUST), `KHA` (NEU), `SPH` (HNUE), `YHB` (HMU)
+   - **Huế / Đà Nẵng:** `DDK` (DUT), `DHK` (HCE), `DHS` (ĐHSP Huế), `DHY` (Hue-UMP)
+   - **TP.HCM:** `QSB` (HCMUT), `KSA` (UEH), `SPS` (HCMUE), `YDS` (UMP)
+   - **Tư thục:** `FPT` (ĐH FPT), `VIN` (VinUni)
 
-| Tên trường | Kiểu dữ liệu | Bắt buộc | Giá trị chuẩn / Ví dụ | Giải thích mục đích |
+---
+
+## 2. Đặc tả Chi tiết Các Trường Thông tin
+
+### Nhóm 1: Định danh, Đơn vị cấp & Khu vực
+
+| Trường | Kiểu | Bắt buộc | Giá trị chuẩn / Ví dụ | Mô tả ngắn |
 | :--- | :--- | :---: | :--- | :--- |
-| `slug` | `string` | Có | `"hce-hoc-bong-tan-sinh-vien-diem-thpt"` | Mã định danh duy nhất không dấu, dùng làm URL và khóa đối chiếu khi cập nhật |
-| `title` | `string` | Có | `"Học bổng Tân sinh viên theo điểm thi THPT – ĐH Kinh tế Huế"` | Tên hiển thị ngắn gọn, rõ tên học bổng + đơn vị cấp (≤ 120 ký tự) |
-| `scope` | `enum` | Có | `domestic_university` \| `domestic_external_fund` \| `study_abroad` | Phân biệt học bổng tại trường ĐH trong nước, học bổng quỹ/doanh nghiệp độc lập, và học bổng du học |
-| `provider_type` | `enum` | Có | `university` \| `enterprise_foundation` \| `government_policy` \| `foreign_gov_org` | Loại hình đơn vị tài trợ kinh phí (Trường tự cấp, Doanh nghiệp/Quỹ xã hội, Chính sách Nhà nước, Chính phủ/Tổ chức quốc tế) |
-| `provider_name` | `string` | Có | `"Trường Đại học Kinh tế – Đại học Huế"` | Tên đơn vị tài trợ hoặc cấp học bổng |
-| `university_codes` | `array[string]` | Có | `["DHK"]`, `["ALL"]`, hoặc `[]` | Mã trường khớp với bảng trường trên `hocgi.vn`. Dùng `["ALL"]` nếu áp dụng mọi trường ĐH trong nước; `[]` nếu là du học/lớp 12 thuần túy |
-| `university_names` | `array[string]` | Có | `["Trường Đại học Kinh tế – Đại học Huế"]` | Tên trường đầy đủ để hiển thị trực tiếp và đối chiếu khi map mã trường |
-| `destination_country` | `string` | Có | `"VN"`, `"JP"`, `"KR"`, `"SG"`, `"MULTI"` | Quốc gia theo học (mặc định `"VN"` cho học bổng trong nước) |
-| `academic_year` | `string` | Có | `"2025-2026"` hoặc `"2026-2027"` | Năm học áp dụng theo văn bản nguồn |
+| `slug` | `string` | Có | `"hnue-ho-tro-hoc-phi-sinh-hoat-phi-nd116"` | Khóa định danh duy nhất (kebab-case), dùng làm URL & khóa Upsert |
+| `title` | `string` | Có | Tên học bổng + tên trường/tổ chức (≤ 140 ký tự) | Tiêu đề hiển thị chuẩn hóa |
+| `scope` | `enum` | Có | `domestic_university` \| `domestic_external_fund` \| `study_abroad` | Phạm vi chương trình học bổng |
+| `provider_type` | `enum` | Có | `university` \| `government_policy` \| `enterprise_foundation` \| `foreign_gov_org` | Nguồn kinh phí: Trường ĐH / Chính sách Nhà nước / Doanh nghiệp-Quỹ-Cựu SV / Tổ chức nước ngoài |
+| `provider_name` | `string` | Có | `"Trường Đại học Bách khoa – ĐH Đà Nẵng"` | Tên đơn vị cấp hoặc tài trợ |
+| `university_codes` | `array[string]` | Có | `["BKA"]`, `["ALL"]`, hoặc `[]` | Mã tuyển sinh trường ĐH khớp `hocgi.vn` |
+| `university_names` | `array[string]` | Có | `["Đại học Bách khoa Hà Nội"]` | Tên trường đầy đủ phục vụ hiển thị & đối chiếu |
+| `region` | `enum` | Có | `ha_noi_mien_bac` \| `hue_da_nang_mien_trung` \| `tphcm_mien_nam` \| `toan_quoc` \| `quoc_te` | Khu vực học tập giúp lọc/gợi ý nhanh theo vùng miền |
+| `destination_country` | `string` | Có | `"VN"`, `"JP"`, `"KR"`... | Mã quốc gia ISO-2 (trong nước mặc định `"VN"`) |
+| `academic_year` | `string` | Có | `"2025-2026"`, `"2026-2027"` | Năm học áp dụng theo văn bản nguồn |
 
-### Nhóm 2: Đối tượng & Phân loại (Phục vụ Tìm kiếm, Bộ lọc & Suggest)
+### Nhóm 2: Đối tượng & Khối ngành (Phục vụ Lọc & Suggest)
 
-| Tên trường | Kiểu dữ liệu | Bắt buộc | Giá trị chuẩn / Ví dụ | Giải thích mục đích |
+| Trường | Kiểu | Bắt buộc | Giá trị chuẩn / Ví dụ | Mô tả ngắn |
 | :--- | :--- | :---: | :--- | :--- |
-| `target_stage` | `array[enum]` | Có | `lop_12` \| `tan_sinh_vien` \| `sinh_vien_dai_hoc` | Giai đoạn hiện tại của người dùng phù hợp để xem/chuẩn bị học bổng này |
-| `scholarship_type` | `enum` | Có | `dau_vao_tsv` \| `tai_nang` \| `khuyen_khich_ht` \| `vuot_kho` \| `doanh_nghiep_quy` \| `chinh_sach_nganh` \| `du_hoc` | Phân nhóm chính trên giao diện lọc |
-| `target_tags` | `array[enum]` | Có | `diem_thi_thpt_cao`, `hoc_ba_tot`, `hsg_quoc_gia_tinh`, `thu_khoa`, `hoan_canh_kho_khan`, `hoc_sinh_quang_tri`, `ngoai_ngu_tot`, `hoat_dong_ngoai_khoa`, `nu_sinh_stem`, `gpa_dai_hoc_cao`, `nganh_ky_thuat_chien_luoc` | Bộ nhãn đặc trưng giúp lọc nhanh và giải thích lý do gợi ý cho người dùng |
-| `applicable_majors` | `array[string]` | Có | `["ALL"]` hoặc `["CNTT", "Ky thuat dien", "Vi mach ban dan"]` | Các ngành được áp dụng (sau buổi họp 03/01 sẽ map sang `major_id` chuẩn của `hocgi.vn`) |
-| `education_level` | `array[enum]` | Có | `thpt_lop_12` \| `dai_hoc` \| `sau_dai_hoc` \| `trao_doi_ngan_han` | Bậc đào tạo được tài trợ |
+| `target_stage` | `array[enum]` | Có | `lop_12` \| `tan_sinh_vien` \| `sinh_vien_dai_hoc` | Giai đoạn người học phù hợp |
+| `academic_fields` | `array[enum]` | Có | `ky_thuat_cong_nghe` \| `kinh_te_quan_ly` \| `su_pham_giao_duc` \| `y_duoc_suc_khoe` \| `da_nganh` | Khối ngành chuẩn hóa (khớp 4 trụ cột Kỹ thuật – Kinh tế – Sư phạm – Y tế + Đa ngành) |
+| `applicable_majors` | `array[string]` | Có | `["ALL"]` hoặc danh sách ngành cụ thể | Giới hạn ngành hẹp (VD: chỉ ngành đào tạo giáo viên, hoặc chuyên ngành Lao/Tâm thần/Bán dẫn) |
+| `scholarship_type` | `enum` | Có | `dau_vao_tsv` \| `tai_nang` \| `khuyen_khich_ht` \| `vuot_kho` \| `chinh_sach_nha_nuoc` \| `doanh_nghiep_quy` \| `du_hoc` | Loại hình học bổng trên bộ lọc UI |
+| `target_tags` | `array[enum]` | Có | `diem_thi_thpt_cao`, `hoc_ba_tot`, `hsg_quoc_gia_tinh`, `thu_khoa`, `hoan_canh_kho_khan`, `hoc_sinh_quang_tri`, `ngoai_ngu_tot`, `hoat_dong_ngoai_khoa`, `nu_sinh_stem`, `gpa_dai_hoc_cao`, `nganh_dac_thu_uu_tien`, `dai_tra` | Nhãn đặc trưng để chấm điểm gợi ý & hiển thị tag lý do phù hợp |
+| `education_level` | `array[enum]` | Có | `thpt_lop_12` \| `dai_hoc` \| `sau_dai_hoc` \| `trao_doi_ngan_han` | Bậc học được tài trợ |
 
-### Nhóm 3: Giá trị Học bổng & Các Bậc Thưởng
+### Nhóm 3: Giá trị & Các Bậc Thưởng
 
-| Tên trường | Kiểu dữ liệu | Bắt buộc | Giá trị chuẩn / Ví dụ | Giải thích mục đích |
+| Trường | Kiểu | Bắt buộc | Giá trị chuẩn / Ví dụ | Mô tả ngắn |
 | :--- | :--- | :---: | :--- | :--- |
-| `value_type` | `enum` | Có | `tuition_percentage` \| `fixed_amount` \| `monthly_stipend` \| `full_package` \| `range` | Hình thức cấp phát giá trị |
-| `currency` | `string` | Có | `"VND"`, `"USD"`, `"JPY"`... | Đơn vị tiền tệ trên thông báo gốc |
-| `value_min_vnd` | `integer \| null` | Không | `5000000` | Giá trị quy đổi VNĐ thấp nhất (phục vụ sort/filter theo khoảng tiền) |
-| `value_max_vnd` | `integer \| null` | Không | `35000000` | Giá trị quy đổi VNĐ cao nhất |
-| `tuition_coverage_pct` | `integer \| null` | Không | `50`, `100` | Mức % miễn giảm học phí cao nhất của chương trình (`0`–`100`) |
-| `benefits` | `array[enum]` | Có | `hoc_phi` \| `sinh_hoat_phi` \| `tien_mat` \| `ky_tuc_xa` \| `ve_may_bay` \| `bao_hiem` | Các quyền lợi bao gồm trong gói học bổng |
-| `value_tiers` | `array[object]` | Không | `[{"tier_name": "...", "value_text": "...", "condition_text": "..."}]` | Chi tiết từng bậc thưởng khi 1 chương trình có nhiều mức (VD: 100%, 70%, 50%) |
-| `value_display_text` | `string` | Có | `"Miễn 50% – 100% học phí học kỳ I"` | Chuỗi tóm tắt giá trị ngắn gọn để hiển thị đẹp trên thẻ (Card UI) |
-| `duration` | `string` | Có | `"1 học kỳ"`, `"1 năm học"`, `"Toàn khóa 4 năm"` | Thời hạn hiệu lực của học bổng |
-| `quantity` | `string \| null` | Không | `"Theo tiêu chuẩn đạt ngưỡng"`, `"100 suất"` | Số lượng suất học bổng công bố |
+| `value_type` | `enum` | Có | `tuition_percentage` \| `fixed_amount` \| `monthly_stipend` \| `full_package` \| `range` | Cách thức tính giá trị |
+| `currency` | `string` | Có | `"VND"`, `"JPY"`, `"USD"`... | Tiền tệ gốc trên thông báo |
+| `value_min_vnd` / `value_max_vnd` | `int \| null` | Không | `15000000` / `50000000` | Khoảng giá trị quy đổi VNĐ ước tính để sort/filter |
+| `tuition_coverage_pct` | `int \| null` | Không | `50`, `70`, `100` | Tỷ lệ % miễn giảm học phí tối đa (`0`–`100`) |
+| `benefits` | `array[enum]` | Có | `hoc_phi` \| `sinh_hoat_phi` \| `tien_mat` \| `ky_tuc_xa` \| `ve_may_bay` \| `bao_hiem` | Các hạng mục quyền lợi đi kèm |
+| `value_tiers` | `array[object]` | Không | `[{"tier_name", "value_text", "condition_text"}]` | Danh sách từng bậc thưởng trong cùng một chương trình |
+| `value_display_text` | `string` | Có | Chuỗi tóm tắt ≤ 110 ký tự | Hiển thị nổi bật trên thẻ học bổng (Card UI) |
+| `duration` | `string` | Có | `"1 học kỳ"`, `"Toàn khóa 4 năm"`, `"Toàn khóa 6 năm"` | Thời hạn hưởng học bổng |
+| `quantity` | `string \| null` | Không | `"100 suất"`, `"Theo chỉ tiêu ngành"` | Số suất công bố |
 
-### Nhóm 4: Điều kiện Xét duyệt, Điều kiện Duy trì & Nộp Hồ sơ
+### Nhóm 4: Điều kiện Xét, Duy trì, Cam kết & Hồ sơ
 
-| Tên trường | Kiểu dữ liệu | Bắt buộc | Giá trị chuẩn / Ví dụ | Giải thích mục đích |
+| Trường | Kiểu | Bắt buộc | Giá trị chuẩn / Ví dụ | Mô tả ngắn |
 | :--- | :--- | :---: | :--- | :--- |
-| `eligibility_summary` | `string` | Có | Chuỗi gạch đầu dòng tóm tắt điều kiện | Nội dung hiển thị dễ đọc cho học sinh/phụ huynh |
-| `eligibility_criteria` | `object` | Có | Xem cấu trúc JSON bên dưới | Trường điều kiện có cấu trúc phục vụ tính năng Lọc nâng cao & Gợi ý (Suggest) |
-| `renewal_condition` | `string \| null` | Không | `"Duy trì GPA >= 3.2/4.0 mỗi năm học và không vi phạm kỷ luật"` | **Rất quan trọng với học bổng toàn khóa:** Điều kiện duy trì học bổng qua các kỳ/năm tiếp theo (`null` nếu chỉ cấp 1 lần) |
-| `required_documents` | `array[string]` | Không | `["Đơn đăng ký", "Bài luận cá nhân", "Bản sao giải thưởng"]` | Danh mục giấy tờ cần chuẩn bị |
-| `application_method` | `enum` | Có | `auto_on_admission` \| `online_form` \| `offline_school_ctsv` \| `separate_exam_dossier` \| `via_embassy_org` | Cách thức xét/nộp (giúp HS lớp 12 biết có cần nộp hồ sơ riêng trước khi nhập học hay không) |
-| `open_date` | `string \| null` | Không | `"2026-02-15"` (`YYYY-MM-DD`) | Ngày mở đơn |
-| `deadline_date` | `string \| null` | Không | `"2026-05-15"` (`YYYY-MM-DD`) | Hạn chót nộp hồ sơ (`null` nếu xét tự động theo lịch tuyển sinh chung) |
-| `is_recurring` | `boolean` | Có | `true` / `false` | Đánh dấu chương trình duy trì thường niên hàng năm |
-| `status` | `enum` | Có | `open` \| `upcoming` \| `closed` \| `annual_reference` | `annual_reference`: Học bổng thường niên đang hiển thị theo số liệu chính thức năm gần nhất trong lúc chờ thông báo năm mới |
-
-**Cấu trúc chi tiết bên trong `eligibility_criteria`:**
-```json
-{
-  "min_thpt_score": 25.0,
-  "excludes_priority_bonus": true,
-  "min_hs_gpa_10": null,
-  "min_uni_gpa_4": null,
-  "ielts_min": null,
-  "other_language": null,
-  "hsg_level": null,
-  "requires_financial_need": false,
-  "allowed_provinces": ["ALL"],
-  "score_note": "Tính tổng điểm 3 môn thi tốt nghiệp THPT theo tổ hợp xét tuyển, không cộng điểm ưu tiên"
-}
-```
+| `eligibility_summary` | `string` | Có | Tóm tắt 2–4 gạch đầu dòng | Điều kiện hiển thị ngắn gọn cho người dùng |
+| `eligibility_criteria` | `object` | Có | `{min_thpt_score, excludes_priority_bonus, min_hs_gpa_10, min_uni_gpa_4, ielts_min, other_language, hsg_level, requires_financial_need, allowed_provinces, score_note}` | Dữ liệu có cấu trúc phục vụ bộ lọc nâng cao & thuật toán Suggest |
+| `renewal_condition` | `string \| null` | Không | `"Duy trì GPA >= 3.2/4.0 mỗi năm học"` | Điều kiện giữ học bổng qua các kỳ/năm tiếp theo (`null` nếu cấp 1 lần) |
+| `obligation_commitment` | `string \| null` | Không | `"Cam kết công tác trong ngành giáo dục sau tốt nghiệp theo NĐ 116"` | Nghĩa vụ phục vụ hoặc bồi hoàn sau tốt nghiệp (`null` nếu không ràng buộc) |
+| `required_documents` | `array[string]` | Không | Danh sách giấy tờ cần nộp | Hồ sơ chuẩn bị |
+| `application_method` | `enum` | Có | `auto_on_admission` \| `online_form` \| `offline_school_ctsv` \| `separate_exam_dossier` \| `via_embassy_org` | Phân biệt xét tự động khi nhập học với phải nộp đơn/thi riêng |
+| `open_date` / `deadline_date` | `string \| null` | Không | `"YYYY-MM-DD"` | Thời gian mở đơn và hạn chót (`null` nếu theo lịch nhập học) |
+| `is_recurring` | `boolean` | Có | `true` / `false` | Đánh dấu chương trình thường niên |
+| `status` | `enum` | Có | `open` \| `upcoming` \| `closed` \| `annual_reference` | `annual_reference`: Dữ liệu tham khảo chính thống năm gần nhất |
 
 ### Nhóm 5 & 6: Hiển thị, Tìm kiếm & Kiểm chứng Nguồn
 
-| Tên trường | Kiểu dữ liệu | Bắt buộc | Giá trị chuẩn / Ví dụ | Giải thích mục đích |
+| Trường | Kiểu | Bắt buộc | Giá trị chuẩn / Ví dụ | Mô tả ngắn |
 | :--- | :--- | :---: | :--- | :--- |
-| `short_description` | `string` | Có | Mô tả ngắn 1–2 câu (≤ 220 ký tự) | Hiển thị tóm tắt trên danh sách kết quả |
-| `keywords` | `array[string]` | Không | `["kinh te hue", "hce", "dhk", "tan sinh vien"]` | Từ khóa hỗ trợ tìm kiếm nhanh theo tên viết tắt |
-| `source_url` | `string (URL)` | Có | `"https://hce.edu.vn/..."` | Đường dẫn tới văn bản/trang thông báo chính thức |
-| `source_type` | `enum` | Có | `official_website` \| `admission_scheme_pdf` \| `official_fanpage` \| `gov_embassy_portal` | Loại nguồn gốc để đánh giá độ tin cậy |
-| `verified_by` | `string` | Có | `"Gia Khanh"` | Thành viên thực hiện kiểm chứng theo Checklist |
-| `verified_at` | `string` | Có | `"2026-12-31"` (`YYYY-MM-DD`) | Ngày kiểm chứng dữ liệu gần nhất |
-| `review_status` | `enum` | Có | `draft` \| `verified` \| `published` \| `archived` | Trạng thái kiểm duyệt nội bộ của Team Data |
-| `verification_notes` | `string \| null` | Không | Ghi chú trang/mục trong Đề án tuyển sinh | Giúp tra cứu lại nhanh khi kiểm tra chéo |
+| `short_description` | `string` | Có | Tóm tắt 1–2 câu (≤ 240 ký tự) | Mô tả nhanh trên trang danh sách |
+| `keywords` | `array[string]` | Không | `["hust", "bka", "bach khoa ha noi", "tran dai nghia"]` | Từ khóa đồng nghĩa, mã trường, tên viết tắt |
+| `source_url` | `string` | Có | URL `https://...` chính thống | Đường dẫn gốc để người dùng đối chiếu |
+| `source_type` | `enum` | Có | `official_website` \| `admission_scheme_pdf` \| `government_decree` \| `official_fanpage` \| `gov_embassy_portal` | Phân loại nguồn gốc |
+| `verified_by` / `verified_at` | `string` | Có | Tên người duyệt / `"YYYY-MM-DD"` | Lịch sử kiểm chứng |
+| `review_status` | `enum` | Có | `draft` \| `verified` \| `published` \| `archived` | Trạng thái QA nội bộ |
+| `verification_notes` | `string \| null` | Không | Ghi chú mục/trang trong văn bản gốc | Hỗ trợ kiểm tra chéo nhanh |

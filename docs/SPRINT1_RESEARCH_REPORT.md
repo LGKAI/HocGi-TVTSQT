@@ -1,67 +1,63 @@
-# BÁO CÁO RESEARCH THỰC TẾ DỮ LIỆU HỌC BỔNG (SPRINT 1)
+# BÁO CÁO RESEARCH DỮ LIỆU HỌC BỔNG THỰC TẾ (SPRINT 1)
 
 - **Thực hiện:** Team Data (Lead: Gia Khánh)
-- **Phạm vi khảo sát Sprint 1:** **06 Trường Đại học đại diện cho 6 mô hình khác nhau** (vượt chỉ tiêu tối thiểu 5 trường của PM) + **02 nguồn đối chứng mở rộng** (Quỹ xã hội ngoài trường & Du học Hiệp định).
-- **Mục tiêu:** Hiểu rõ dữ liệu học bổng ngoài thực tế được công bố dưới những dạng nào, có những điểm gì khác nhau giữa các trường để đề xuất Cấu trúc dữ liệu (Schema) sát thực tế, tránh thiết kế DB/UI xong phải đập đi làm lại.
+- **Phương pháp lấy mẫu:** Khảo sát có hệ thống **14 trường Đại học** theo ma trận **3 Khu vực (Hà Nội – Huế/Đà Nẵng – TP.HCM) × 4 Khối ngành (Kỹ thuật – Kinh tế – Sư phạm – Y tế) + 2 Trường Tư thục tiêu biểu (FPT, VinUni)**, kèm **02 nguồn đối chứng mở rộng** (Quỹ xã hội ngoài trường & Du học Chính phủ).
 
 ---
 
-## 1. Bảng Tổng quan 6 Trường Đại học Đã Khảo sát
+## 1. Ma trận 14 Trường Khảo sát & Đặc trưng Học bổng Thực tế
 
-| STT | Trường Đại học | Loại hình & Khu vực | Nguồn công bố chính | Các nhóm học bổng thực tế đang có tại trường |
-| :-: | :--- | :--- | :--- | :--- |
-| **1** | **Trường ĐH Bách khoa – ĐH Đà Nẵng (DUT)** | Công lập Kỹ thuật trọng điểm (Miền Trung) | Website tuyển sinh (`tuyensinh.dut.udn.vn`), PDF Đề án tuyển sinh, Web Phòng CTSV | 1. Học bổng đầu vào cho HSG Quốc gia / Thủ khoa.<br/>2. Học bổng chính sách Nhà nước / ngành kỹ thuật chiến lược & vi mạch bán dẫn (cấp theo tháng).<br/>3. Học bổng Khuyến khích học tập (KKHT) theo kỳ.<br/>4. Học bổng Doanh nghiệp tài trợ theo khoa (EVN, Nitori...) & Tiếp sức tân SV khó khăn. |
-| **2** | **Trường ĐH Kinh tế – ĐH Huế (HCE)** | Công lập Kinh tế (Miền Trung) | Cổng tuyển sinh (`tuyensinh.hce.edu.vn`), Đề án tuyển sinh & mục Học bổng trên `hce.edu.vn` | 1. Học bổng Tân SV theo mốc điểm thi THPT (≥ 27đ miễn 100% HK1; 25đ – <27đ miễn 50% HK1, *không tính điểm ưu tiên*).<br/>2. Học bổng chương trình tiên tiến / tài năng.<br/>3. Học bổng KKHT theo học kỳ.<br/>4. Học bổng Quỹ ngoài phối hợp xét tại trường (VietHope, GrabScholar...). |
-| **3** | **Đại học Kinh tế Quốc dân (NEU)** | Công lập tự chủ Top đầu (Hà Nội) | Cổng chính thức (`neu.edu.vn`), Phòng Đào tạo & Phòng CTSV | 1. Học bổng Tài năng đầu vào (điểm cao nhất theo từng phương thức xét tuyển / giải Quốc gia).<br/>2. Học bổng KKHT có quy định chặt về **số tín chỉ tối thiểu từng kỳ**, điểm học phần lần 1 và điểm rèn luyện.<br/>3. Học bổng doanh nghiệp/ngân hàng tài trợ cho tân SV vượt khó & SV xuất sắc. |
-| **4** | **Đại học Kinh tế TP.HCM (UEH)** | Công lập đa ngành Top đầu (TP.HCM) | Chuyên trang Tuyển sinh & Chăm sóc người học (`tuyensinh.ueh.edu.vn`, `dsa.ueh.edu.vn`) | 1. Học bổng Tuyển sinh Tân SV chia 3 hạng (Xuất sắc / Toàn phần / Bán phần), ưu tiên thêm cho các ngành Công nghệ – Máy tính.<br/>2. Học bổng Hỗ trợ học tập (dành cho SV hoàn cảnh khó khăn).<br/>3. Học bổng KKHT & Học bổng Rồng Việt / Doanh nghiệp đối tác. |
-| **5** | **Trường Đại học FPT** | Tư thục quy mô lớn (Nhiều cơ sở: ĐN, HN, HCM...) | Chuyên trang tuyển sinh (`daihoc.fpt.edu.vn`) | 1. Học bổng Tài năng / Học bổng Học đường (50% – 70% – 100% học phí **toàn khóa 4 năm**).<br/>2. Mở đăng ký sớm ngay cho **học sinh lớp 12** qua hình thức nộp hồ sơ thành tích (văn hóa/nghệ thuật/thể thao/cộng đồng + bài luận/video) hoặc thi học bổng.<br/>3. Kèm điều kiện duy trì hàng năm. |
-| **6** | **Trường Đại học VinUni** | Tư thục tinh hoa / Chuẩn quốc tế (Hà Nội) | Chuyên trang Học bổng & Hỗ trợ tài chính (`vinuni.edu.vn`) | 1. Khoản **Tài trợ học phí mặc định 35%** toàn khóa cho mọi SV nhập học.<br/>2. **Học bổng Tài năng (Merit-based)** 50% – 100% (xét hồ sơ toàn diện AACC).<br/>3. **Hỗ trợ tài chính (Financial Aid)** xét theo hoàn cảnh gia đình + học bổng cộng thêm 5% cho nữ sinh khối STEM.<br/>4. Quy định rõ ngưỡng **CGPA duy trì** từng năm (VD: ≥ 2.5 – 3.2/4.0). |
+### 1.1. Khối Kỹ thuật (HUST – DUT – HCMUT)
 
-*(Đối chứng mở rộng thêm: **Học bổng Tiếp sức đến trường – Báo Tuổi Trẻ** [áp dụng cho Tân SV khó khăn trúng tuyển bất kỳ trường ĐH/CĐ nào, có đợt xét riêng tại tỉnh Quảng Trị] và **Học bổng Chính phủ Nhật Bản MEXT / Hiệp định trên `icd.edu.vn`** [học bổng du học bậc ĐH cho HS lớp 12 & SV năm nhất, giá trị gồm 100% học phí + sinh hoạt phí bằng ngoại tệ JPY + vé máy bay].)*
+| Trường | Mã TS / Viết tắt | Nguồn chính thống | Các dạng học bổng thực tế & Điểm đặc trưng |
+| :--- | :---: | :--- | :--- |
+| **ĐH Bách khoa Hà Nội** | `BKA` / `HUST` | `hust.edu.vn` | • **HB Trần Đại Nghĩa:** Quỹ riêng của trường hỗ trợ 50%–100% học phí cho SV hoàn cảnh khó khăn học tốt.<br/>• **HB KKHT (Loại A/B/C):** Bằng 1.0 – 1.5 lần mức học phí kỳ.<br/>• **HB Tài năng & Doanh nghiệp/STEM chiến lược.** |
+| **Trường ĐH Bách khoa – ĐH Đà Nẵng** | `DDK` / `DUT` | `tuyensinh.dut.udn.vn`, `dut.udn.vn` | • **HB Đầu vào Tân SV:** Thưởng lớn (10–40 triệu) cho giải HSG Quốc gia/Quốc tế & Thủ khoa.<br/>• **HB Doanh nghiệp theo khoa kỹ thuật:** EVN, Nitori, cựu SV (5–13 triệu/suất).<br/>• **Chính sách ngành Kỹ sư tài năng / Bán dẫn** (trợ cấp theo tháng). |
+| **Trường ĐH Bách khoa – ĐHQG TP.HCM** | `QSB` / `HCMUT` | `hcmut.edu.vn` | • **HB KKHT** theo kỳ cho hệ chuẩn & chương trình tiếng Anh/Nhật.<br/>• **Mạng lưới HB Cựu SV Bách khoa (BKA) & Tập đoàn quốc tế** (POSCO, Pony Chung, Mitsubishi, Power On: 12–20 triệu/suất). |
 
----
+### 1.2. Khối Kinh tế (NEU – HCE – UEH)
 
-## 2. Phân tích 6 Điểm Khác biệt Quan trọng Giữa Các Nguồn Dữ liệu Thực tế
+| Trường | Mã TS / Viết tắt | Nguồn chính thống | Các dạng học bổng thực tế & Điểm đặc trưng |
+| :--- | :---: | :--- | :--- |
+| **ĐH Kinh tế Quốc dân** | `KHA` / `NEU` | `neu.edu.vn` | • **HB Tài năng đầu vào:** Xét điểm cao nhất theo từng phương thức / giải Quốc gia.<br/>• **HB KKHT:** Quy định chặt số tín chỉ tối thiểu (HK1 ≥ 9 tín chỉ, các kỳ sau ≥ 15 tín chỉ) & điểm học phần lần 1. |
+| **Trường ĐH Kinh tế – ĐH Huế** | `DHK` / `HCE` | `tuyensinh.hce.edu.vn`, `hce.edu.vn` | • **HB Tân SV theo mốc điểm thi THPT** (*không tính điểm ưu tiên*): ≥ 27.0đ miễn 100% HK1; 25.0 – <27.0đ miễn 50% HK1.<br/>• **HB Quỹ quốc tế/xã hội xét tại trường:** VietHope, GrabScholar. |
+| **ĐH Kinh tế TP.HCM** | `KSA` / `UEH` | `tuyensinh.ueh.edu.vn`, `dsa.ueh.edu.vn` | • **HB Tuyển sinh Tân SV (3 bậc):** Xuất sắc (150% HP kỳ đầu), Toàn phần (100%), Bán phần (50%), ưu tiên thêm nhóm ngành Công nghệ – Máy tính.<br/>• **HB Hỗ trợ học tập:** 50%–100% HP kỳ cho SV khó khăn. |
 
-Đây là phần kết luận cốt lõi từ quá trình research, giải thích trực tiếp lý do Team Data thiết kế từng trường trong `DATA_DICTIONARY.md`:
+### 1.3. Khối Sư phạm (HNUE – DHS – HCMUE)
 
-### Khác biệt 1: Hình thức công bố dữ liệu rất không đồng nhất
-- **Thực tế:** Chỉ một số trường tư thục/tự chủ lớn (`VinUni`, `FPT`, `UEH`) có trang tổng hợp học bổng trình bày đẹp trên web. Phần lớn trường công lập đưa học bổng Tân SV nằm sâu ở mục Chính sách học bổng trong **file PDF Đề án tuyển sinh**, còn học bổng doanh nghiệp/từng kỳ đăng rời rạc dạng **tin thông báo + file PDF scan/ảnh** trên trang Phòng CTSV.
-- **Hệ quả thiết kế:** Không nên đầu tư thời gian viết crawler HTML riêng cho từng trường ở giai đoạn đầu; quy trình chuẩn hóa bán tự động trên bảng Staging + kiểm chứng nguồn Cấp 1–2 sẽ nhanh và chính xác hơn nhiều.
+| Trường | Mã TS / Viết tắt | Nguồn chính thống | Các dạng học bổng thực tế & Điểm đặc trưng |
+| :--- | :---: | :--- | :--- |
+| **Trường ĐH Sư phạm Hà Nội** | `SPH` / `HNUE` | `hnue.edu.vn` | • **Chính sách Nghị định 116/2020/NĐ-CP** (áp dụng cho ngành đào tạo giáo viên): Hỗ trợ **100% học phí + 3,63 triệu/tháng sinh hoạt phí** (tối đa 10 tháng/năm), đi kèm **cam kết công tác ngành giáo dục sau tốt nghiệp**.<br/>• **HB KKHT & HB tài trợ** cho cả ngành sư phạm và ngoài sư phạm. |
+| **Trường ĐH Sư phạm – ĐH Huế** | `DHS` / `DHS` | `dhsphue.edu.vn` | • **Chính sách Nghị định 116** cho SV các ngành sư phạm.<br/>• **HB KKHT** theo quy chế ĐH Huế & **HB tài trợ quốc tế/khuyến học** (Keidanren & JCCI Nhật Bản, Nguyễn Trường Tộ...). |
+| **Trường ĐH Sư phạm TP.HCM** | `SPS` / `HCMUE` | `hcmue.edu.vn` | • **Chính sách Nghị định 116** cho nhóm ngành đào tạo giáo viên.<br/>• **HB Phát triển tài năng** cho tân SV xuất sắc & **HB đối tác** (AEON Nhật Bản, TFA...). |
 
-### Khác biệt 2: Cách biểu diễn Giá trị Học bổng (1 con số vs Nhiều bậc vs Trợ cấp tháng)
-- **Thực tế:**
-  - *Dạng % học phí có giới hạn thời gian:* Kinh tế Huế miễn 50% hoặc 100% nhưng **chỉ trong Học kỳ I**; trong khi FPT và VinUni miễn 50%–100% **toàn khóa 4 năm** (chênh lệch giá trị thực tế gấp 8 lần nếu UI chỉ hiện "Học bổng 100%"!).
-  - *Dạng tiền mặt một lần vs Trợ cấp hàng tháng:* Học bổng doanh nghiệp tại DUT trao 5–13 triệu/suất/lần; học bổng ngành kỹ thuật chiến lược/bán dẫn lại tính **4,2 – 5,5 triệu/tháng**.
-  - *Dạng đa bậc trong cùng 1 chương trình:* Hầu hết học bổng đầu vào và KKHT đều chia 2–4 bậc (Xuất sắc / Toàn phần / Bán phần).
-- **Hệ quả thiết kế:** Bắt buộc phải tách rõ 4 thông tin: `value_type` + `value_display_text` + `duration` (1 kỳ / 1 năm / 4 năm) + mảng `value_tiers` (chi tiết từng bậc), đồng thời có `value_min_vnd` / `value_max_vnd` ước tính để bộ lọc khoảng tiền hoạt động thống nhất.
+### 1.4. Khối Y – Dược (HMU – Hue-UMP – UMP)
 
-### Khác biệt 3: Thời điểm & Cách thức tiếp cận của Học sinh lớp 12 vs Tân sinh viên
-- **Thực tế:**
-  - Với trường công lập (`DUT`, `HCE`, `NEU`), học bổng đầu vào đa số là **xét tự động sau khi trúng tuyển nhập học (`auto_on_admission`)** — học sinh lớp 12 xem trước để có động lực đặt nguyện vọng.
-  - Với trường tư thục (`FPT`, `VinUni`) hoặc học bổng Du học / Quỹ, học sinh lớp 12 **phải nộp hồ sơ riêng / viết luận / thi học bổng ngay từ học kỳ 1 – học kỳ 2 lớp 12** (trước kỳ thi tốt nghiệp THPT). Nếu đợi thành Tân sinh viên mới tìm thì đã quá hạn!
-- **Hệ quả thiết kế:** Trường `target_stage` phải cho phép chọn nhiều giá trị (`["lop_12", "tan_sinh_vien"]`), đồng thời `application_method` và `deadline_date` phải hiển thị nổi bật trên giao diện để cảnh báo những học bổng cần nộp sớm.
+| Trường | Mã TS / Viết tắt | Nguồn chính thống | Các dạng học bổng thực tế & Điểm đặc trưng |
+| :--- | :---: | :--- | :--- |
+| **Trường ĐH Y Hà Nội** | `YHB` / `HMU` | `hmu.edu.vn` | • **Đào tạo dài hạn 4–6 năm**, có **HB KKHT** định kỳ.<br/>• **Chính sách miễn giảm 70%–100% học phí Nhà nước** cho chuyên ngành Y đặc thù (Lao, Phong, Tâm thần, Pháp y, Giải phẫu bệnh).<br/>• **HB Y tế & Cựu SV:** B.Braun, SympaMed, *"Tôi yêu ĐH Y Hà Nội"*. |
+| **Trường ĐH Y – Dược, ĐH Huế** | `DHY` / `Hue-UMP` | `huemed-univ.edu.vn` | • **HB KKHT** trích từ nguồn thu học phí & ngân sách.<br/>• **HB Cựu SV Y khoa Huế, Quỹ Huế Hiếu Học** & tổ chức y tế quốc tế (Operation International cho SV Điều dưỡng, Phuc's Fond...). |
+| **ĐH Y Dược TP.HCM** | `YDS` / `UMP` | `ump.edu.vn` | • **HB Tân SV / Thủ khoa** (50%–100% học phí năm đầu) nhằm chia sẻ mức học phí tự chủ.<br/>• **HB KKHT theo Khoa** (Y, Dược, RHM, YHCT, Điều dưỡng...) & **HB tài trợ lớn** (Sen Hồng cho nữ SV, Kumho Asiana, cựu SV Y Dược...). |
 
-### Khác biệt 4: Điều kiện đạt lần đầu vs Điều kiện duy trì qua các năm
-- **Thực tế:** Các gói học bổng toàn khóa giá trị hàng trăm triệu đồng (`FPT`, `VinUni`, hoặc suất đặc biệt 4 năm của *Tiếp sức đến trường*) đều kèm điều kiện sinh viên phải giữ mức GPA/rèn luyện nhất định sau mỗi năm học; nếu không đạt sẽ bị tạm dừng hoặc hạ mức học bổng.
-- **Hệ quả thiết kế:** Bổ sung trường `renewal_condition` vào Schema (nếu học bổng cấp 1 lần thì để `null`).
+### 1.5. Hai Trường Tư thục Tiêu biểu & Nguồn Đối chứng Mở rộng
 
-### Khác biệt 5: Quy tắc tính điểm và giới hạn theo Ngành học
-- **Thực tế:**
-  - Nhiều trường (`HCE`, `UEH`) ghi rất rõ: điểm xét học bổng đầu vào là tổng điểm 3 môn thi THPT **không tính điểm ưu tiên khu vực/đối tượng** (khác với điểm đậu đại học có cộng ưu tiên).
-  - Một số học bổng hấp dẫn chỉ dành riêng cho **ngành cụ thể** (VD: Kỹ sư tài năng, Bán dẫn tại `DUT`; khối ngành Máy tính/Công nghệ tại `UEH`; cộng thêm 5% cho nữ sinh STEM tại `VinUni`).
-- **Hệ quả thiết kế:** Thêm cờ `excludes_priority_bonus` + `score_note` trong `eligibility_criteria`, và trường `applicable_majors` để không gợi ý nhầm học bổng ngành Kỹ thuật cho học sinh chọn ngành Ngôn ngữ/Kinh tế.
-
-### Khác biệt 6: Học bổng gắn với 1 trường vs Học bổng Quỹ độc lập / Du học
-- **Thực tế:** Rất nhiều học bổng giá trị cao cho học sinh Quảng Trị (như *Tiếp sức đến trường*, *Vallet*, *Hội Khuyến học*) không thuộc riêng trường ĐH nào, hoặc học bổng doanh nghiệp phối hợp cùng lúc với 5–10 trường ĐH.
-- **Hệ quả thiết kế:** Không khóa cứng `1 học bổng = 1 university_id bắt buộc`; dùng `scope` + danh sách `university_codes` (hỗ trợ 1 trường, nhiều trường, `["ALL"]` mọi trường trong nước, hoặc `[]` cho du học).
+| Trường / Nguồn | Mã / Phạm vi | Nguồn chính thống | Điểm đặc trưng |
+| :--- | :---: | :--- | :--- |
+| **Trường Đại học FPT** | `FPT` | `daihoc.fpt.edu.vn` | • **HB Tài năng 50% – 70% – 100% toàn khóa 4 năm** (~140–290 triệu VNĐ).<br/>• **Học sinh lớp 12 phải nộp hồ sơ (bài luận/video) hoặc dự thi học bổng sớm** trước kỳ thi THPT; có điều kiện duy trì hàng năm. |
+| **Trường Đại học VinUni** | `VIN` | `vinuni.edu.vn` | • **Tài trợ mặc định 35% toàn khóa** cho 100% SV + **HB Tài năng 50%–100%** + **Financial Aid** + cộng 5% cho nữ sinh STEM.<br/>• Đánh giá toàn diện AACC ngay từ lớp 12; yêu cầu **CGPA duy trì** mỗi năm. |
+| **Đối chứng ngoài trường & Du học** | `ALL` / `JP` | `tiepsucdentruong.tuoitre.vn`, `vn.emb-japan.go.jp` | • **Tiếp sức đến trường:** Không gắn 1 trường ĐH cố định, xét riêng cho tân SV vượt khó từng tỉnh (có Quảng Trị).<br/>• **MEXT Nhật Bản:** Đa tiền tệ (`JPY`), gói toàn phần gồm học phí + sinh hoạt phí + vé máy bay. |
 
 ---
 
-## 3. Ghi chú Chi tiết Từng Trường (Dành cho Thành viên Cập nhật Bổ sung trong Sprint 1)
+## 2. Tổng hợp 7 Khác biệt Cốt lõi Quyết định Thiết kế Data Schema
 
-*(Các thành viên phụ trách từng cụm trường điền thêm link PDF Đề án mới nhất hoặc ảnh chụp thông báo cụ thể vào mục của mình trước 21:00 ngày 01/01 theo mẫu tại `data/raw_notes/school_research_template.md`.)*
-
-- **Cụm 1 (DUT & HCE) — Phụ trách:** `[Điền tên thành viên 1]`
-- **Cụm 2 (NEU & UEH) — Phụ trách:** `[Điền tên thành viên 2]`
-- **Cụm 3 (ĐH FPT, VinUni & Quỹ đối chứng) — Phụ trách:** `[Điền tên thành viên 3 / Gia Khánh]`
+1. **Định dạng công bố phân mảnh:** Tư thục (`FPT`, `VinUni`) có chuyên trang học bổng rõ ràng; công lập nhúng chính sách đầu vào trong **PDF Đề án tuyển sinh**, còn học bổng kỳ/tài trợ đăng rời rạc trên trang **Phòng CTSV** -> Cần quy trình chuẩn hóa bán tự động + kiểm chứng nguồn, chưa nên viết crawler HTML hàng loạt ở giai đoạn đầu.
+2. **Đa dạng hình thức giá trị & thời hạn:** Cùng ghi "100% học phí" nhưng có nơi chỉ miễn **1 học kỳ** (`HCE`, `UEH`), có nơi miễn **4–6 năm** (`FPT`, `VinUni`, `Nghị định 116`), có nơi cấp **sinh hoạt phí theo tháng** (`3,63 triệu/tháng`) -> Phải tách bạch `value_type`, `duration`, `benefits`, `value_tiers` và quy đổi `value_min_vnd`–`value_max_vnd`.
+3. **Ba tầng điều kiện hoàn toàn khác nhau:**
+   - *Điều kiện đạt ban đầu* (`eligibility_criteria`).
+   - *Điều kiện duy trì trong lúc học* (`renewal_condition` — GPA/rèn luyện hàng năm ở `FPT`, `VinUni`, `KKHT`).
+   - *Cam kết phục vụ / bồi hoàn sau tốt nghiệp* (`obligation_commitment` — đặc thù sống còn của khối **Sư phạm theo Nghị định 116**).
+4. **Khác biệt thời điểm hành động của Học sinh lớp 12:** Khối công lập đa số **xét tự động khi nhập học** (`auto_on_admission`); khối tư thục/quỹ/du học bắt buộc **nộp đơn, viết luận hoặc dự thi riêng trước hạn chót** ngay khi đang học lớp 12.
+5. **Khác biệt cách tính điểm & giới hạn chuyên ngành:** Nhiều trường xét điểm thi THPT **không tính điểm ưu tiên** (`HCE`, `UEH`); nhiều gói hỗ trợ chỉ áp dụng cho **ngành hẹp** (đào tạo giáo viên ở trường Sư phạm; chuyên ngành Lao/Tâm thần/Pháp y ở trường Y; ngành Bán dẫn/Kỹ thuật ở trường Bách khoa).
+6. **Phân hóa rõ theo Vùng & Khối ngành:** Học sinh thường tìm học bổng theo tổ hợp **Khu vực (`Hà Nội`, `Huế/Đà Nẵng`, `TP.HCM`) × Khối ngành (`Kỹ thuật`, `Kinh tế`, `Sư phạm`, `Y Dược`)** trước khi chọn trường cụ thể -> Cần trường `region` và `academic_fields` ngay ở cấp bản ghi.
+7. **Quan hệ Trường – Học bổng không phải 1–1 cứng:** Học bổng quỹ xã hội (*Tiếp sức đến trường*) áp dụng cho tân SV mọi trường (`["ALL"]`), du học không có mã trường trong nước (`[]`) -> Database cần quan hệ linh hoạt thay vì khóa ngoại đơn `NOT NULL`.

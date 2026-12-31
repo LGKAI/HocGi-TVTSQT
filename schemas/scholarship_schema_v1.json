@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "HocGiScholarshipSchemaV1",
-  "description": "Cấu trúc dữ liệu chuẩn cho học bổng trên hệ thống hocgi.vn (Draft v1.0 - Sprint 1 Team Data)",
+  "description": "Cấu trúc dữ liệu chuẩn cho học bổng trên hocgi.vn (Sprint 1 - Thiết kế từ ma trận 14 trường ĐH + Quỹ + Du học)",
   "type": "object",
   "required": [
     "slug",
@@ -11,12 +11,14 @@
     "provider_name",
     "university_codes",
     "university_names",
+    "region",
     "destination_country",
     "academic_year",
     "target_stage",
+    "academic_fields",
+    "applicable_majors",
     "scholarship_type",
     "target_tags",
-    "applicable_majors",
     "education_level",
     "value_type",
     "currency",
@@ -56,8 +58,8 @@
       "type": "string",
       "enum": [
         "university",
-        "enterprise_foundation",
         "government_policy",
+        "enterprise_foundation",
         "foreign_gov_org"
       ]
     },
@@ -66,15 +68,21 @@
     },
     "university_codes": {
       "type": "array",
-      "items": {
-        "type": "string"
-      }
+      "items": { "type": "string" }
     },
     "university_names": {
       "type": "array",
-      "items": {
-        "type": "string"
-      }
+      "items": { "type": "string" }
+    },
+    "region": {
+      "type": "string",
+      "enum": [
+        "ha_noi_mien_bac",
+        "hue_da_nang_mien_trung",
+        "tphcm_mien_nam",
+        "toan_quoc",
+        "quoc_te"
+      ]
     },
     "destination_country": {
       "type": "string"
@@ -94,6 +102,25 @@
         ]
       }
     },
+    "academic_fields": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "enum": [
+          "ky_thuat_cong_nghe",
+          "kinh_te_quan_ly",
+          "su_pham_giao_duc",
+          "y_duoc_suc_khoe",
+          "da_nganh"
+        ]
+      }
+    },
+    "applicable_majors": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "type": "string" }
+    },
     "scholarship_type": {
       "type": "string",
       "enum": [
@@ -101,8 +128,8 @@
         "tai_nang",
         "khuyen_khich_ht",
         "vuot_kho",
+        "chinh_sach_nha_nuoc",
         "doanh_nghiep_quy",
-        "chinh_sach_nganh",
         "du_hoc"
       ]
     },
@@ -121,16 +148,9 @@
           "hoat_dong_ngoai_khoa",
           "nu_sinh_stem",
           "gpa_dai_hoc_cao",
-          "nganh_ky_thuat_chien_luoc",
+          "nganh_dac_thu_uu_tien",
           "dai_tra"
         ]
-      }
-    },
-    "applicable_majors": {
-      "type": "array",
-      "minItems": 1,
-      "items": {
-        "type": "string"
       }
     },
     "education_level": {
@@ -248,6 +268,9 @@
     "renewal_condition": {
       "type": ["string", "null"]
     },
+    "obligation_commitment": {
+      "type": ["string", "null"]
+    },
     "required_documents": {
       "type": "array",
       "items": { "type": "string" }
@@ -296,6 +319,7 @@
       "enum": [
         "official_website",
         "admission_scheme_pdf",
+        "government_decree",
         "official_fanpage",
         "gov_embassy_portal"
       ]

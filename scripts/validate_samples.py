@@ -3,7 +3,7 @@
 Script kiểm tra tự động bộ dữ liệu mẫu học bổng (Sprint 1 - Team Data hocgi.vn).
 - Chỉ sử dụng thư viện chuẩn của Python 3.9+ (không cần cài thêm package ngoài).
 - Kiểm tra cấu trúc, trường bắt buộc, giá trị enum, logic số tiền, định dạng ngày & URL, trùng lặp slug.
-- Xuất thống kê tóm tắt để Team Data dùng trong báo cáo Sprint 1.
+- Xuất thống kê độ phủ ma trận (Khu vực x Khối ngành x Trường ĐH) cho buổi họp Sprint 1.
 - Tự động đồng bộ ra file CSV (UTF-8 BOM) để mở bằng Excel hoặc upload Google Sheets.
 """
 
@@ -58,12 +58,10 @@ def validate_record(
     props = schema["properties"]
     required_fields = schema["required"]
 
-    # 1. Kiểm tra trường bắt buộc
     for field in required_fields:
         if field not in rec:
             errors.append(f"[{label}] Thiếu trường bắt buộc: '{field}'")
 
-    # 2. Kiểm tra slug duy nhất & đúng định dạng
     slug = rec.get("slug")
     if isinstance(slug, str):
         if not SLUG_RE.match(slug):
@@ -72,10 +70,10 @@ def validate_record(
             errors.append(f"[{label}] Trùng lặp 'slug': '{slug}'")
         seen_slugs.add(slug)
 
-    # 3. Kiểm tra các trường enum đơn
     single_enum_fields = [
         "scope",
         "provider_type",
+        "region",
         "scholarship_type",
         "value_type",
         "application_method",
@@ -91,8 +89,13 @@ def validate_record(
                 f"[{label}] '{field}' có giá trị không hợp lệ '{val}'. Cho phép: {allowed}"
             )
 
-    # 4. Kiểm tra các trường mảng enum
-    array_enum_fields = ["target_stage", "target_tags", "education_level", "benefits"]
+    array_enum_fields = [
+        "target_stage",
+        "academic_fields",
+        "target_tags",
+        "education_level",
+        "benefits",
+    ]
     for field in array_enum_fields:
         arr = rec.get(field)
         if not isinstance(arr, list):
@@ -107,7 +110,6 @@ def validate_record(
                     f"[{label}] Phần tử '{item}' trong '{field}' không nằm trong danh mục chuẩn: {allowed}"
                 )
 
-    # 5. Kiểm tra logic tiền tệ & phần trăm học phí
     v_min = rec.get("value_min_vnd")
     v_max = rec.get("value_max_vnd")
     if v_min is not None and (not isinstance(v_min, int) or v_min < 0):
@@ -125,22 +127,24 @@ def validate_record(
             f"[{label}] 'tuition_coverage_pct' phải nằm trong khoảng 0..100 hoặc null"
         )
 
-    # 6. Kiểm tra độ dài text hiển thị UI
-    title = rec.get("title", "")
-    if isinstance(title, str) and len(title) > 140:
-        errors.append(f"[{label}] 'title' dài {len(title)} ký tự (tối đa 140)")
-    v_disp = rec.get("value_display_text", "")
-    if isinstance(v_disp, str) and len(v_disp) > 110:
-        errors.append(
-            f"[{label}] 'value_display_text' dài {len(v_disp)} ký tự (tối đa 110)"
-        )
-    short_desc = rec.get("short_description", "")
-    if isinstance(short_desc, str) and len(short_desc) > 240:
-        errors.append(
-            f"[{label}] 'short_description' dài {len(short_desc)} ký tự (tối đa 240)"
-        )
+    for str_field, max_len in (
+        ("title", 140),
+        ("value_display_text", 110),
+        ("short_description", 240),
+    ):
+        val = rec.get(str_field, "")
+        if isinstance(val, str) and len(val) > max_len:
+            errors.append(
+                f"[{label}] '{str_field}' dài {len(val)} ký tự (tối đa {max_len})"
+            )
 
-    # 7. Kiểm tra value_tiers
+    for opt_str_field in ("renewal_condition", "obligation_commitment"):
+        opt_val = rec.get(opt_str_field)
+        if opt_val is not None and not isinstance(opt_val, str):
+            errors.append(
+                f"[{label}] '{opt_str_field}' phải là chuỗi hoặc null"
+            )
+
     tiers = rec.get("value_tiers", [])
     if not isinstance(tiers, list):
         errors.append(f"[{label}] 'value_tiers' phải là mảng")
@@ -155,7 +159,6 @@ def validate_record(
                         f"[{label}] value_tiers[{t_idx}] thiếu '{req_k}'"
                     )
 
-    # 8. Kiểm tra eligibility_criteria
     crit = rec.get("eligibility_criteria")
     if not isinstance(crit, dict):
         errors.append(f"[{label}] 'eligibility_criteria' phải là JSON object")
@@ -172,7 +175,6 @@ def validate_record(
                 f"[{label}] 'eligibility_criteria.hsg_level' không hợp lệ: '{hsg}'"
             )
 
-    # 9. Kiểm tra định dạng ngày ISO & source_url
     for d_field in ("open_date", "deadline_date", "verified_at"):
         d_val = rec.get(d_field)
         if d_val is not None:
@@ -193,6 +195,8 @@ def export_to_csv(records: list[dict], csv_path: Path) -> None:
         "slug",
         "title",
         "scope",
+        "region",
+        "academic_fields",
         "provider_type",
         "provider_name",
         "university_codes",
@@ -213,6 +217,7 @@ def export_to_csv(records: list[dict], csv_path: Path) -> None:
         "application_method",
         "deadline_date",
         "has_renewal_condition",
+        "has_obligation_commitment",
         "status",
         "source_url",
         "review_status",
@@ -227,6 +232,8 @@ def export_to_csv(records: list[dict], csv_path: Path) -> None:
                     "slug": r.get("slug", ""),
                     "title": r.get("title", ""),
                     "scope": r.get("scope", ""),
+                    "region": r.get("region", ""),
+                    "academic_fields": "|".join(r.get("academic_fields", [])),
                     "provider_type": r.get("provider_type", ""),
                     "provider_name": r.get("provider_name", ""),
                     "university_codes": "|".join(r.get("university_codes", [])),
@@ -249,6 +256,9 @@ def export_to_csv(records: list[dict], csv_path: Path) -> None:
                     "has_renewal_condition": "Có"
                     if r.get("renewal_condition")
                     else "Không",
+                    "has_obligation_commitment": "Có"
+                    if r.get("obligation_commitment")
+                    else "Không",
                     "status": r.get("status", ""),
                     "source_url": r.get("source_url", ""),
                     "review_status": r.get("review_status", ""),
@@ -259,29 +269,41 @@ def export_to_csv(records: list[dict], csv_path: Path) -> None:
 
 def print_summary(records: list[dict]) -> None:
     scope_counts = Counter(r["scope"] for r in records)
+    region_counts = Counter(r["region"] for r in records)
     type_counts = Counter(r["scholarship_type"] for r in records)
-    method_counts = Counter(r["application_method"] for r in records)
     review_counts = Counter(r["review_status"] for r in records)
     stage_counts: Counter[str] = Counter()
-    uni_set: set[str] = set()
+    field_counts: Counter[str] = Counter()
+    uni_codes: set[str] = set()
+    renewal_cnt = 0
+    commitment_cnt = 0
 
     for r in records:
         for st in r.get("target_stage", []):
             stage_counts[st] += 1
-        for u in r.get("university_names", []):
-            uni_set.add(u)
+        for af in r.get("academic_fields", []):
+            field_counts[af] += 1
+        for code in r.get("university_codes", []):
+            if code != "ALL":
+                uni_codes.add(code)
+        if r.get("renewal_condition"):
+            renewal_cnt += 1
+        if r.get("obligation_commitment"):
+            commitment_cnt += 1
 
-    print("=" * 68)
+    print("=" * 72)
     print(" KẾT QUẢ KIỂM TRA BỘ DỮ LIỆU MẪU HỌC BỔNG (SPRINT 1 - HOCGI.VN)")
-    print("=" * 68)
-    print(f"- Tổng số bản ghi mẫu         : {len(records)} bản ghi (Yêu cầu PM: >= 10)")
-    print(f"- Số trường ĐH trong nước phủ : {len(uni_set)} trường (Yêu cầu PM: >= 5)")
-    print(f"- Phân bổ theo Phạm vi (scope): {dict(scope_counts)}")
-    print(f"- Phân bổ theo Đối tượng      : {dict(stage_counts)}")
-    print(f"- Phân bổ theo Loại học bổng  : {dict(type_counts)}")
-    print(f"- Phân bổ theo Cách nộp       : {dict(method_counts)}")
-    print(f"- Trạng thái kiểm chứng       : {dict(review_counts)}")
-    print("=" * 68)
+    print("=" * 72)
+    print(f"- Tổng số bản ghi mẫu          : {len(records)} bản ghi (Yêu cầu PM: >= 10)")
+    print(f"- Số trường ĐH trong nước phủ  : {len(uni_codes)} trường ({sorted(uni_codes)})")
+    print(f"- Phân bổ theo Khu vực (region): {dict(region_counts)}")
+    print(f"- Phân bổ theo Khối ngành      : {dict(field_counts)}")
+    print(f"- Phân bổ theo Phạm vi (scope) : {dict(scope_counts)}")
+    print(f"- Phân bổ theo Đối tượng       : {dict(stage_counts)}")
+    print(f"- Phân bổ theo Loại học bổng   : {dict(type_counts)}")
+    print(f"- Có điều kiện duy trì / cam kết: {renewal_cnt} duy trì | {commitment_cnt} cam kết công tác")
+    print(f"- Trạng thái kiểm chứng        : {dict(review_counts)}")
+    print("=" * 72)
 
 
 def main() -> int:
@@ -298,7 +320,7 @@ def main() -> int:
     records = json.loads(SAMPLE_JSON_PATH.read_text(encoding="utf-8"))
 
     if not isinstance(records, list):
-        print("[LỖI] File dữ liệu mẫu phải là một mảng JSON (list of objects).", file=sys.stderr)
+        print("[LỖI] File dữ liệu mẫu phải là một mảng JSON.", file=sys.stderr)
         return 1
 
     all_errors: list[str] = []
@@ -315,7 +337,7 @@ def main() -> int:
 
     print_summary(records)
     export_to_csv(records, SAMPLE_CSV_PATH)
-    print(f"[PASSED] 0 lỗi! Đã tự động xuất bảng phẳng CSV tại: {SAMPLE_CSV_PATH.relative_to(ROOT_DIR)}")
+    print(f"[PASSED] 0 lỗi! Đã đồng bộ CSV tại: {SAMPLE_CSV_PATH.relative_to(ROOT_DIR)}")
     return 0
 
 

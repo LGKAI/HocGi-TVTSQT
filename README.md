@@ -1,10 +1,12 @@
 # HocGi.vn — Module Dữ liệu Học bổng (Team Data)
 
-Kho lưu trữ kết quả Research, Thiết kế Cấu trúc Dữ liệu (Schema), Bộ Dữ liệu Mẫu và Công cụ Kiểm chứng của **Team Data (`[TVTS.27] DEV`)** cho dự án Học bổng trên **hocgi.vn**.
+Kho lưu trữ kết quả Research, Thiết kế Cấu trúc Dữ liệu (Schema), Bộ Dữ liệu Mẫu và Công cụ Kiểm chứng của **Team Data (`[TVTS.27] DEV`)** cho dự án Học bổng trên [**hocgi.vn**](https://hocgi.vn/).
 
 - **Team Data Lead:** Gia Khánh
 - **Phối hợp Ban Dev:** Team Engineer (Lead: Trình) & Team UX / User Experiment (Lead: Khánh Ly)
+- **Website sản phẩm:** [hocgi.vn](https://hocgi.vn/)
 - **Checklist tiến độ chung (PM):** [Google Sheets Ban Dev](https://docs.google.com/spreadsheets/d/1CHCwGqnVPTX3k5uJVppNGqKeQx67Rg_U07v7DMU6P1c/edit)
+- **Slide báo cáo Sprint 1 (03/01):** [Bản PDF (`docs/Slide_HocGi_TVTSQT_Sprint1.pdf`)](docs/Slide_HocGi_TVTSQT_Sprint1.pdf)
 
 ---
 
@@ -15,17 +17,18 @@ HocGi-TVTSQT/
 ├── README.md                                 # Hướng dẫn nhanh cho thành viên Team Data
 ├── docs/
 │   ├── PLAN_TEAM_DATA.md                     # Kế hoạch tổng thể & chi tiết Sprint 1 -> Sprint 4
-│   ├── SPRINT1_RESEARCH_REPORT.md            # [Đầu ra Sprint 1] Báo cáo research ma trận 14 trường (3 vùng x 4 khối ngành + 2 tư thục)
+│   ├── SPRINT1_RESEARCH_REPORT.md            # [Đầu ra Sprint 1] Báo cáo research 14 trường ĐH + 5 Quỹ độc lập + Du học
 │   ├── DATA_DICTIONARY.md                    # [Đầu ra Sprint 1] Đặc tả Schema v1.0 & gợi ý thiết kế DB cho Team Engineer
 │   ├── VERIFICATION_CHECKLIST.md             # [Đầu ra Sprint 1] Checklist kiểm chứng thông tin 5 bước
-│   └── MEETING_03_01_PITCH.md                # Kịch bản trình bày 10 phút ngày CN (03/01) & điểm chốt 3 team
+│   ├── MEETING_03_01_PITCH.md                # Kịch bản trình bày 10 phút ngày CN (03/01) & điểm chốt 3 team
+│   └── Slide_HocGi_TVTSQT_Sprint1.pdf        # Bản PDF bộ slide báo cáo Sprint 1 (xuất từ Canva)
 ├── schemas/
 │   └── scholarship_schema_v1.json            # JSON Schema chuẩn hóa cấu trúc học bổng (v1.0)
 ├── data/
 │   ├── raw_notes/
 │   │   └── school_research_template.md       # Phiếu ghi chép nhanh khi khảo sát 1 trường
 │   └── samples/
-│       ├── scholarships_sample_v1.json       # [Đầu ra Sprint 1] 16 bản ghi mẫu thực tế từ nguồn chính thống
+│       ├── scholarships_sample_v1.json       # [Đầu ra Sprint 1] 20 bản ghi mẫu thực tế từ nguồn chính thống
 │       └── scholarships_sample_v1.csv        # Bảng phẳng UTF-8 tự động sinh ra để mở Excel / Google Sheets
 └── scripts/
     └── validate_samples.py                   # Script Python chuẩn kiểm tra hợp lệ dữ liệu, thống kê & xuất CSV

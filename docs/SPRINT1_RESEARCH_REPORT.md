@@ -1,7 +1,7 @@
 # BÁO CÁO RESEARCH DỮ LIỆU HỌC BỔNG THỰC TẾ (SPRINT 1)
 
 - **Thực hiện:** Team Data (Lead: Gia Khánh)
-- **Phương pháp lấy mẫu:** Khảo sát có hệ thống **14 trường Đại học** theo ma trận **3 Khu vực (Hà Nội – Huế/Đà Nẵng – TP.HCM) × 4 Khối ngành (Kỹ thuật – Kinh tế – Sư phạm – Y tế) + 2 Trường Tư thục tiêu biểu (FPT, VinUni)**, kèm **02 nguồn đối chứng mở rộng** (Quỹ xã hội ngoài trường & Du học Chính phủ).
+- **Phương pháp lấy mẫu:** Khảo sát toàn diện **4 trụ cột nguồn học bổng** gồm: **14 trường Đại học** (3 Khu vực × 4 Khối ngành + 2 Tư thục), **nhóm Quỹ học bổng Tổ chức Độc lập** (*VietSeeds, VietHope, Odon Vallet, Lương Văn Can, Tiếp sức đến trường, Nâng bước thủ khoa, Lawrence S. Ting...*) và **Du học Chính phủ** (*MEXT*).
 
 ---
 
@@ -39,13 +39,24 @@
 | **Trường ĐH Y – Dược, ĐH Huế** | `DHY` / `Hue-UMP` | `huemed-univ.edu.vn` | • **HB KKHT** trích từ nguồn thu học phí & ngân sách.<br/>• **HB Cựu SV Y khoa Huế, Quỹ Huế Hiếu Học** & tổ chức y tế quốc tế (Operation International cho SV Điều dưỡng, Phuc's Fond...). |
 | **ĐH Y Dược TP.HCM** | `YDS` / `UMP` | `ump.edu.vn` | • **HB Tân SV / Thủ khoa** (50%–100% học phí năm đầu) nhằm chia sẻ mức học phí tự chủ.<br/>• **HB KKHT theo Khoa** (Y, Dược, RHM, YHCT, Điều dưỡng...) & **HB tài trợ lớn** (Sen Hồng cho nữ SV, Kumho Asiana, cựu SV Y Dược...). |
 
-### 1.5. Hai Trường Tư thục Tiêu biểu & Nguồn Đối chứng Mở rộng
+### 1.5. Hai Trường Tư thục Tiêu biểu (FPT – VinUni)
 
-| Trường / Nguồn | Mã / Phạm vi | Nguồn chính thống | Điểm đặc trưng |
+| Trường | Mã TS | Nguồn chính thống | Điểm đặc trưng |
 | :--- | :---: | :--- | :--- |
 | **Trường Đại học FPT** | `FPT` | `daihoc.fpt.edu.vn` | • **HB Tài năng 50% – 70% – 100% toàn khóa 4 năm** (~140–290 triệu VNĐ).<br/>• **Học sinh lớp 12 phải nộp hồ sơ (bài luận/video) hoặc dự thi học bổng sớm** trước kỳ thi THPT; có điều kiện duy trì hàng năm. |
 | **Trường Đại học VinUni** | `VIN` | `vinuni.edu.vn` | • **Tài trợ mặc định 35% toàn khóa** cho 100% SV + **HB Tài năng 50%–100%** + **Financial Aid** + cộng 5% cho nữ sinh STEM.<br/>• Đánh giá toàn diện AACC ngay từ lớp 12; yêu cầu **CGPA duy trì** mỗi năm. |
-| **Đối chứng ngoài trường & Du học** | `ALL` / `JP` | `tiepsucdentruong.tuoitre.vn`, `vn.emb-japan.go.jp` | • **Tiếp sức đến trường:** Không gắn 1 trường ĐH cố định, xét riêng cho tân SV vượt khó từng tỉnh (có Quảng Trị).<br/>• **MEXT Nhật Bản:** Đa tiền tệ (`JPY`), gói toàn phần gồm học phí + sinh hoạt phí + vé máy bay. |
+
+### 1.6. Nhóm Quỹ Học bổng Tổ chức Độc lập & Du học (Không gắn 1 trường ĐH cố định)
+
+| Quỹ / Tổ chức | Đối tượng áp dụng | Nguồn chính thống | Giá trị & Quyền lợi đặc thù |
+| :--- | :--- | :--- | :--- |
+| **Quỹ VietSeeds** | Tân SV vượt khó học tại HN, Huế, TP.HCM | `vietseeds.org` | • **1.200 USD/năm (Huế)** đến **1.500 USD/năm (HN/TP.HCM)** suốt 4 năm ĐH.<br/>• Gói **Mentoring 1:1**, đào tạo kỹ năng mềm & ngoại ngữ. |
+| **VietHope (VSDP / USP)** | Tân SV vượt khó cụm ĐH đối tác tại Huế, TP.HCM, Cần Thơ | `viethope.org` | • Gói hỗ trợ **1.000 – 1.450+ USD** (tài chính trực tiếp USP + trại hè kỹ năng, định hướng nghề nghiệp & sức khỏe tinh thần). |
+| **Odon Vallet (Gặp Gỡ VN)** | HS THPT xuất sắc (trường Chuyên/SOS/DTNT) & SV ĐH từ năm 2 | `fondationvallet.org` | • **15 triệu VNĐ/suất (THPT)** và **29 – 34 triệu VNĐ/suất (SV ĐH)**.<br/>• Ưu tiên khối KHTN – Kỹ thuật – Công nghệ và thành tích NCKH. |
+| **Quỹ Lương Văn Can (LVC)** | HS lớp 12 & SV ĐH chính quy toàn quốc | `lvcfoundation.org.vn` | • Bán phần đến **Toàn phần (100% học phí + sinh hoạt phí + học ngoại ngữ)** + Mentoring & đào tạo kỹ năng; xét 3 vòng độc lập. |
+| **Tiếp sức đến trường** | Tân SV hoàn cảnh đặc biệt khó khăn (có đợt trao riêng Quảng Trị) | `tiepsucdentruong.tuoitre.vn` | • **15 triệu VNĐ/suất** tiêu chuẩn và **suất đặc biệt 50 triệu VNĐ/4 năm**; áp dụng mọi trường ĐH/CĐ. |
+| **Quỹ mở rộng (Sprint 2)** | Tân SV thủ khoa / SV vượt khó toàn quốc | `tienphong.vn`, `lsts.edu.vn` | • **Nâng bước thủ khoa** (Báo Tiền Phong: 10 triệu + tâm thư viết tay), **Lawrence S. Ting** (~14 triệu/năm), **AmCham**, **Hội Khuyến học Quảng Trị**. |
+| **Du học Chính phủ (MEXT)** | HS lớp 12 & SV năm 1–2 | `vn.emb-japan.go.jp`, `icd.edu.vn` | • Gói toàn phần đa tiền tệ (`JPY`): **100% học phí + ~117.000 JPY/tháng + vé máy bay khứ hồi**. |
 
 ---
 
@@ -60,4 +71,4 @@
 4. **Khác biệt thời điểm hành động của Học sinh lớp 12:** Khối công lập đa số **xét tự động khi nhập học** (`auto_on_admission`); khối tư thục/quỹ/du học bắt buộc **nộp đơn, viết luận hoặc dự thi riêng trước hạn chót** ngay khi đang học lớp 12.
 5. **Khác biệt cách tính điểm & giới hạn chuyên ngành:** Nhiều trường xét điểm thi THPT **không tính điểm ưu tiên** (`HCE`, `UEH`); nhiều gói hỗ trợ chỉ áp dụng cho **ngành hẹp** (đào tạo giáo viên ở trường Sư phạm; chuyên ngành Lao/Tâm thần/Pháp y ở trường Y; ngành Bán dẫn/Kỹ thuật ở trường Bách khoa).
 6. **Phân hóa rõ theo Vùng & Khối ngành:** Học sinh thường tìm học bổng theo tổ hợp **Khu vực (`Hà Nội`, `Huế/Đà Nẵng`, `TP.HCM`) × Khối ngành (`Kỹ thuật`, `Kinh tế`, `Sư phạm`, `Y Dược`)** trước khi chọn trường cụ thể -> Cần trường `region` và `academic_fields` ngay ở cấp bản ghi.
-7. **Quan hệ Trường – Học bổng không phải 1–1 cứng:** Học bổng quỹ xã hội (*Tiếp sức đến trường*) áp dụng cho tân SV mọi trường (`["ALL"]`), du học không có mã trường trong nước (`[]`) -> Database cần quan hệ linh hoạt thay vì khóa ngoại đơn `NOT NULL`.
+7. **Quan hệ Trường – Học bổng không phải 1–1 cứng & Quyền lợi phi tài chính:** Các quỹ độc lập (*VietSeeds, VietHope, Vallet, Lương Văn Can, Tiếp sức đến trường*) không gắn với 1 trường ĐH duy nhất (`["ALL"]`), có thể áp dụng cho cả HS THPT lớp 12 lẫn SV năm 2–4, và nổi bật với quyền lợi **Mentoring 1:1 / đào tạo kỹ năng (`mentoring_ky_nang`)** bên cạnh tiền mặt/học phí -> Cần quan hệ linh hoạt trong Database và trường `benefits` mở rộng.

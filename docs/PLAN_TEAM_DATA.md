@@ -18,7 +18,7 @@
 
 ```mermaid
 flowchart LR
-    S1["Sprint 1 (Tới 03/01): Research 14 trường, Schema & 16 Sample"] --> M1["Họp 03/01: Chốt thiết kế 3 Team"]
+    S1["Sprint 1 (Tới 03/01): Research 14 trường + Quỹ độc lập, Schema & 20 Sample"] --> M1["Họp 03/01: Chốt thiết kế 3 Team"]
     M1 --> S2["Sprint 2: Staging & Thu thập Core Data"]
     S2 --> S3["Sprint 3: Mở rộng Data & Logic Suggest"]
     S3 --> S4["Sprint 4: Data QA, Testing & Go-live"]
@@ -32,10 +32,10 @@ flowchart LR
 
 | STT | Yêu cầu của PM | Mục tiêu thực hiện của Team Data | Sản phẩm bàn giao |
 | :-: | :--- | :--- | :--- |
-| **1** | Research học bổng từ **≥ 5 trường**, phân tích các dạng dữ liệu & điểm khác nhau | Khảo sát **ma trận 14 trường ĐH** (3 khu vực × 4 khối ngành + 2 tư thục) + đối chứng Quỹ ngoài trường & Du học | [SPRINT1_RESEARCH_REPORT.md](SPRINT1_RESEARCH_REPORT.md) |
-| **2** | Đề xuất **cấu trúc dữ liệu & các trường thông tin** để khớp với Engineer | Thiết kế **Data Schema v1.0** chuẩn hóa cho mọi khối ngành, tách rõ trường lõi & trường lọc/gợi ý | [DATA_DICTIONARY.md](DATA_DICTIONARY.md) & [scholarship_schema_v1.json](../schemas/scholarship_schema_v1.json) |
-| **3** | Chuẩn bị **≥ 10 bản ghi mẫu từ nguồn chính thức** cho Engineer thiết kế DB | Xây dựng **16 bản ghi mẫu chính thống** (14 bản ghi phủ đủ 14 trường + 1 Quỹ Quảng Trị + 1 Du học) | [scholarships_sample_v1.json](../data/samples/scholarships_sample_v1.json) & bản `.csv` |
-| **4** | **Checklist kiểm chứng thông tin** & bài trình bày **10 phút ngày CN (03/01)** | Quy trình kiểm chứng 5 bước (nguyên tắc 4 mắt + script validate) & kịch bản trình bày 10 phút | [VERIFICATION_CHECKLIST.md](VERIFICATION_CHECKLIST.md) & [MEETING_03_01_PITCH.md](MEETING_03_01_PITCH.md) |
+| **1** | Research học bổng từ **≥ 5 trường**, phân tích các dạng dữ liệu & điểm khác nhau | Khảo sát **ma trận 14 trường ĐH** (3 khu vực × 4 khối ngành + 2 tư thục) + **nhóm Quỹ tổ chức độc lập** (*VietSeeds, VietHope, Vallet, Lương Văn Can, Tiếp sức đến trường...*) & Du học | [SPRINT1_RESEARCH_REPORT.md](SPRINT1_RESEARCH_REPORT.md) |
+| **2** | Đề xuất **cấu trúc dữ liệu & các trường thông tin** để khớp với Engineer | Thiết kế **Data Schema v1.0** chuẩn hóa cho cả trường ĐH, chính sách Nhà nước, quỹ độc lập & du học | [DATA_DICTIONARY.md](DATA_DICTIONARY.md) & [scholarship_schema_v1.json](../schemas/scholarship_schema_v1.json) |
+| **3** | Chuẩn bị **≥ 10 bản ghi mẫu từ nguồn chính thức** cho Engineer thiết kế DB | Xây dựng **20 bản ghi mẫu chính thống** (14 Trường ĐH + 5 Quỹ độc lập + 1 Du học) | [scholarships_sample_v1.json](../data/samples/scholarships_sample_v1.json) & bản `.csv` |
+| **4** | **Checklist kiểm chứng thông tin** & bài trình bày **10 phút ngày CN (03/01)** | Quy trình kiểm chứng 5 bước (nguyên tắc 4 mắt + script validate) & bộ slide trình bày 10 phút | [VERIFICATION_CHECKLIST.md](VERIFICATION_CHECKLIST.md), [MEETING_03_01_PITCH.md](MEETING_03_01_PITCH.md) & [Slide PDF](Slide_HocGi_TVTSQT_Sprint1.pdf) |
 
 ### 2.2. Ma trận Lấy mẫu 14 Trường Đại học (Khoa học & Đại diện Toàn diện)
 
@@ -46,7 +46,7 @@ flowchart LR
 | **Hà Nội** | **HUST** – ĐH Bách khoa HN (`BKA`) | **NEU** – ĐH Kinh tế Quốc dân (`KHA`) | **HNUE** – ĐH Sư phạm HN (`SPH`) | **HMU** – ĐH Y Hà Nội (`YHB`) |
 | **Huế / Đà Nẵng** | **DUT** – ĐH Bách khoa, ĐHĐN (`DDK`) | **HCE** – ĐH Kinh tế, ĐH Huế (`DHK`) | **DHS** – ĐH Sư phạm, ĐH Huế (`DHS`) | **Hue-UMP** – ĐH Y Dược, ĐH Huế (`DHY`) |
 | **TP. Hồ Chí Minh** | **HCMUT** – ĐH Bách khoa, ĐHQG-HCM (`QSB`) | **UEH** – ĐH Kinh tế TP.HCM (`KSA`) | **HCMUE** – ĐH Sư phạm TP.HCM (`SPS`) | **UMP** – ĐH Y Dược TP.HCM (`YDS`) |
-| **Tư thục tiêu biểu** | **FPT** – Trường ĐH FPT (`FPT`) *(Công nghệ/Đa ngành, xét sớm lớp 12)* | **VinUni** – Trường ĐH VinUni (`VIN`) *(Tinh hoa quốc tế, xét toàn diện AACC)* | *(Đối chứng mở rộng: Quỹ Tiếp sức đến trường)* | *(Đối chứng mở rộng: Học bổng MEXT Nhật Bản)* |
+| **Tư thục tiêu biểu** | **FPT** – Trường ĐH FPT (`FPT`) *(Công nghệ/Đa ngành, xét sớm lớp 12)* | **VinUni** – Trường ĐH VinUni (`VIN`) *(Tinh hoa quốc tế, xét toàn diện AACC)* | **Quỹ Tổ chức Độc lập** (*VietSeeds, VietHope, Odon Vallet, Lương Văn Can, Tiếp sức đến trường...*) | **Du học Chính phủ** (*MEXT Nhật Bản / Hiệp định `icd.edu.vn`*) |
 
 **Ý nghĩa khoa học của ma trận này đối với thiết kế Schema:**
 - **Khối Kỹ thuật (`HUST`, `DUT`, `HCMUT`):** Bóc tách dạng học bổng quỹ nội bộ (*Trần Đại Nghĩa*), mạng lưới cựu SV – doanh nghiệp công nghiệp theo khoa, và chính sách ngành chiến lược/bán dẫn.
@@ -54,6 +54,7 @@ flowchart LR
 - **Khối Sư phạm (`HNUE`, `DHS`, `HCMUE`):** Bóc tách chính sách Nhà nước (**Nghị định 116** — miễn 100% học phí + 3,63 triệu/tháng sinh hoạt phí) gắn liền với **cam kết phục vụ ngành giáo dục / bồi hoàn kinh phí** (`obligation_commitment`).
 - **Khối Y – Dược (`HMU`, `Hue-UMP`, `UMP`):** Bóc tách chương trình đào tạo dài hạn **6 năm**, miễn giảm 70%–100% học phí cho chuyên ngành Y đặc thù (Lao, Phong, Tâm thần, Pháp y, Giải phẫu bệnh) và quỹ học bổng y tế/cựu sinh viên.
 - **Khối Tư thục (`FPT`, `VinUni`):** Bóc tách học bổng toàn khóa 4–6 năm yêu cầu **học sinh lớp 12 thi hoặc nộp bài luận/phỏng vấn sớm** kèm **điều kiện GPA duy trì hàng năm** (`renewal_condition`).
+- **Quỹ Tổ chức Độc lập (*VietSeeds, VietHope, Odon Vallet, Lương Văn Can, Tiếp sức đến trường, Nâng bước thủ khoa, Lawrence S. Ting...*):** Mở rộng phạm vi ra khỏi 1 trường ĐH cố định (`university_codes: ["ALL"]`), đồng thời bóc tách nhóm **quyền lợi phi tài chính (`mentoring_ky_nang`)** gồm Mentoring 1:1, trại hè kỹ năng, hỗ trợ ngoại ngữ và cơ chế xét đa bậc (từ HS lớp 12 đến SV năm 2–4).
 
 ### 2.3. Phân công theo Chuyên đề Khối ngành & Lịch chạy (31/12 – 03/01)
 
@@ -64,8 +65,8 @@ Chia theo **Khối ngành** giúp mỗi thành viên so sánh trực tiếp 3 mi
 | **Cụm Kỹ thuật & FPT:** Research `HUST`, `DUT`, `HCMUT`, `FPT` + hoàn thiện 4 bản ghi mẫu | Thành viên 1 | 21:00 - 01/01 | Mục Kỹ thuật/FPT trong báo cáo + 4 sample chuẩn |
 | **Cụm Kinh tế & VinUni:** Research `NEU`, `HCE`, `UEH`, `VinUni` + hoàn thiện 4 bản ghi mẫu | Thành viên 2 | 21:00 - 01/01 | Mục Kinh tế/VinUni trong báo cáo + 4 sample chuẩn |
 | **Cụm Sư phạm 3 miền:** Research `HNUE`, `DHS`, `HCMUE` (Nghị định 116, KKHT & tài trợ) + 3 bản ghi mẫu | Thành viên 3 | 21:00 - 01/01 | Mục Sư phạm trong báo cáo + 3 sample chuẩn |
-| **Cụm Y – Dược 3 miền:** Research `HMU`, `Hue-UMP`, `UMP` + đối chứng Quỹ/Du học + 5 bản ghi mẫu | Thành viên 4 / Gia Khánh | 21:00 - 01/01 | Mục Y Dược trong báo cáo + 5 sample chuẩn |
-| **Kiểm chứng chéo & Chốt Schema:** Duyệt 16 bản ghi theo `VERIFICATION_CHECKLIST.md`, chạy `validate_samples.py`, gửi trước cho Trình & Khánh Ly | **Gia Khánh** + Cả team review chéo | 21:00 - 02/01 | `0 lỗi` validate; gửi Schema & Sample cho Engineer, UX |
+| **Cụm Y – Dược 3 miền & Quỹ Độc lập:** Research `HMU`, `Hue-UMP`, `UMP` + 5 Quỹ độc lập (*VietSeeds, VietHope, Vallet, Lương Văn Can, Tiếp sức đến trường*) + Du học | Thành viên 4 / Gia Khánh | 21:00 - 01/01 | Mục Y Dược & Quỹ độc lập + 9 sample chuẩn |
+| **Kiểm chứng chéo & Chốt Schema:** Duyệt 20 bản ghi theo `VERIFICATION_CHECKLIST.md`, chạy `validate_samples.py`, gửi trước cho Trình & Khánh Ly | **Gia Khánh** + Cả team review chéo | 21:00 - 02/01 | `0 lỗi` validate; gửi Schema & Sample cho Engineer, UX |
 | **Trình bày Sprint 1 (10 phút):** Cập nhật link kết quả lên Sheet PM & báo cáo chốt hướng chung | **Gia Khánh (Lead)** | CN - 03/01 | Chốt DB Schema & danh sách nguồn Sprint 2 |
 
 *(Nếu team có 3 người: gộp Cụm Sư phạm và Cụm Y – Dược cho thành viên thứ 3 cùng Gia Khánh phụ trách.)*

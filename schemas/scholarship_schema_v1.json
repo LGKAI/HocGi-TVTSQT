@@ -149,6 +149,7 @@
           "nu_sinh_stem",
           "gpa_dai_hoc_cao",
           "nganh_dac_thu_uu_tien",
+          "nghien_cuu_khoa_hoc",
           "dai_tra"
         ]
       }
@@ -203,7 +204,8 @@
           "tien_mat",
           "ky_tuc_xa",
           "ve_may_bay",
-          "bao_hiem"
+          "bao_hiem",
+          "mentoring_ky_nang"
         ]
       }
     },

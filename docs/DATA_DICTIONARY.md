@@ -43,7 +43,7 @@
 | `academic_fields` | `array[enum]` | Có | `ky_thuat_cong_nghe` \| `kinh_te_quan_ly` \| `su_pham_giao_duc` \| `y_duoc_suc_khoe` \| `da_nganh` | Khối ngành chuẩn hóa (khớp 4 trụ cột Kỹ thuật – Kinh tế – Sư phạm – Y tế + Đa ngành) |
 | `applicable_majors` | `array[string]` | Có | `["ALL"]` hoặc danh sách ngành cụ thể | Giới hạn ngành hẹp (VD: chỉ ngành đào tạo giáo viên, hoặc chuyên ngành Lao/Tâm thần/Bán dẫn) |
 | `scholarship_type` | `enum` | Có | `dau_vao_tsv` \| `tai_nang` \| `khuyen_khich_ht` \| `vuot_kho` \| `chinh_sach_nha_nuoc` \| `doanh_nghiep_quy` \| `du_hoc` | Loại hình học bổng trên bộ lọc UI |
-| `target_tags` | `array[enum]` | Có | `diem_thi_thpt_cao`, `hoc_ba_tot`, `hsg_quoc_gia_tinh`, `thu_khoa`, `hoan_canh_kho_khan`, `hoc_sinh_quang_tri`, `ngoai_ngu_tot`, `hoat_dong_ngoai_khoa`, `nu_sinh_stem`, `gpa_dai_hoc_cao`, `nganh_dac_thu_uu_tien`, `dai_tra` | Nhãn đặc trưng để chấm điểm gợi ý & hiển thị tag lý do phù hợp |
+| `target_tags` | `array[enum]` | Có | `diem_thi_thpt_cao`, `hoc_ba_tot`, `hsg_quoc_gia_tinh`, `thu_khoa`, `hoan_canh_kho_khan`, `hoc_sinh_quang_tri`, `ngoai_ngu_tot`, `hoat_dong_ngoai_khoa`, `nu_sinh_stem`, `gpa_dai_hoc_cao`, `nganh_dac_thu_uu_tien`, `nghien_cuu_khoa_hoc`, `dai_tra` | Nhãn đặc trưng để chấm điểm gợi ý & hiển thị tag lý do phù hợp |
 | `education_level` | `array[enum]` | Có | `thpt_lop_12` \| `dai_hoc` \| `sau_dai_hoc` \| `trao_doi_ngan_han` | Bậc học được tài trợ |
 
 ### Nhóm 3: Giá trị & Các Bậc Thưởng
@@ -54,7 +54,7 @@
 | `currency` | `string` | Có | `"VND"`, `"JPY"`, `"USD"`... | Tiền tệ gốc trên thông báo |
 | `value_min_vnd` / `value_max_vnd` | `int \| null` | Không | `15000000` / `50000000` | Khoảng giá trị quy đổi VNĐ ước tính để sort/filter |
 | `tuition_coverage_pct` | `int \| null` | Không | `50`, `70`, `100` | Tỷ lệ % miễn giảm học phí tối đa (`0`–`100`) |
-| `benefits` | `array[enum]` | Có | `hoc_phi` \| `sinh_hoat_phi` \| `tien_mat` \| `ky_tuc_xa` \| `ve_may_bay` \| `bao_hiem` | Các hạng mục quyền lợi đi kèm |
+| `benefits` | `array[enum]` | Có | `hoc_phi` \| `sinh_hoat_phi` \| `tien_mat` \| `ky_tuc_xa` \| `ve_may_bay` \| `bao_hiem` \| `mentoring_ky_nang` | Các hạng mục quyền lợi (bao gồm Mentoring 1:1 & đào tạo kỹ năng của các quỹ độc lập) |
 | `value_tiers` | `array[object]` | Không | `[{"tier_name", "value_text", "condition_text"}]` | Danh sách từng bậc thưởng trong cùng một chương trình |
 | `value_display_text` | `string` | Có | Chuỗi tóm tắt ≤ 110 ký tự | Hiển thị nổi bật trên thẻ học bổng (Card UI) |
 | `duration` | `string` | Có | `"1 học kỳ"`, `"Toàn khóa 4 năm"`, `"Toàn khóa 6 năm"` | Thời hạn hưởng học bổng |

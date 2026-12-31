@@ -1,12 +1,13 @@
 # KỊCH BẢN TRÌNH BÀY 10 PHÚT — TEAM DATA (CHỦ NHẬT 03/01/2027)
 
 - **Trình bày:** Gia Khánh (Lead Team Data)
-- **Mục tiêu:** Trình bày kết quả research hệ thống trên ma trận **14 trường ĐH**, đề xuất **Data Schema v1.0 + 16 bản ghi mẫu chính thống + Checklist kiểm chứng**, và chốt thiết kế chung với Team Engineer (Trình) & Team UX (Khánh Ly).
+- **Mục tiêu:** Trình bày kết quả research hệ thống trên **4 trụ cột nguồn** (ma trận **14 trường ĐH** + **nhóm Quỹ tổ chức độc lập** + **Du học**), đề xuất **Data Schema v1.0 + 20 bản ghi mẫu chính thống + Checklist kiểm chứng**, và chốt thiết kế chung với Team Engineer (Trình) & Team UX (Khánh Ly).
+- **Slide trình bày:** [Slide_HocGi_TVTSQT_Sprint1.pdf](Slide_HocGi_TVTSQT_Sprint1.pdf) (đồng bộ trực tiếp trên Canva `Slide HocGi-TVTSQT`).
 
 ---
 
 ## 1. Phút 0:00 – 3:00 | Kết quả Research Ma trận 14 Trường Đại học
-- **Cách lấy mẫu khoa học:** Khảo sát **3 Khu vực (Hà Nội – Huế/Đà Nẵng – TP.HCM) × 4 Khối ngành (Kỹ thuật – Kinh tế – Sư phạm – Y Dược) + 2 Trường Tư thục (`FPT`, `VinUni`)** kèm đối chứng Quỹ ngoài trường & Du học:
+- **Cách lấy mẫu khoa học:** Khảo sát **3 Khu vực (Hà Nội – Huế/Đà Nẵng – TP.HCM) × 4 Khối ngành (Kỹ thuật – Kinh tế – Sư phạm – Y Dược) + 2 Trường Tư thục (`FPT`, `VinUni`) + 5 Quỹ Tổ chức Độc lập tiêu biểu (*VietSeeds, VietHope, Odon Vallet, Lương Văn Can, Tiếp sức đến trường*) + Du học (`MEXT`)**:
   - *Hà Nội:* `HUST`, `NEU`, `HNUE`, `HMU`
   - *Huế / Đà Nẵng:* `DUT`, `HCE`, `DHS`, `Hue-UMP`
   - *TP.HCM:* `HCMUT`, `UEH`, `HCMUE`, `UMP`
@@ -16,17 +17,17 @@
   2. **Cùng "100% học phí" nhưng giá trị chênh gấp 8–12 lần:** Có trường chỉ miễn **1 học kỳ đầu** (`HCE`, `UEH`), có trường miễn **toàn khóa 4–6 năm** (`FPT`, `VinUni`) kèm **điều kiện GPA duy trì hàng năm**.
   3. **Khác biệt thời điểm nộp:** Trường công lập đa số **xét tự động khi nhập học**; trường tư thục/quỹ/du học yêu cầu **học sinh lớp 12 nộp bài luận/thi riêng từ sớm**.
   4. **Nguồn dữ liệu phân mảnh:** Đa số nằm trong PDF Đề án tuyển sinh và tin tức Phòng CTSV -> Sprint đầu chuẩn hóa bán tự động có kiểm chứng sẽ hiệu quả và chính xác hơn viết crawler tự động hàng loạt.
-  5. **Quan hệ Trường – Học bổng linh hoạt:** Học bổng quỹ (*Tiếp sức đến trường*) áp dụng cho mọi trường ĐH, không gắn cứng 1 `university_id` đơn lẻ.
+  5. **Quan hệ Trường – Học bổng linh hoạt & Quyền lợi phi tài chính:** Các quỹ độc lập (*VietSeeds, VietHope, Vallet, Lương Văn Can, Tiếp sức đến trường*) không gắn cứng 1 `university_id`, áp dụng đa cấp học (từ lớp 12 đến SV năm 2–4) và có thêm gói **Mentoring 1:1 / đào tạo kỹ năng (`mentoring_ky_nang`)**.
 
 ---
 
-## 2. Phút 3:00 – 6:30 | Đề xuất Data Schema v1.0 & Demo 16 Bản ghi Mẫu
+## 2. Phút 3:00 – 6:30 | Đề xuất Data Schema v1.0 & Demo 20 Bản ghi Mẫu
 *(Mở trực tiếp `docs/DATA_DICTIONARY.md` và bảng `data/samples/scholarships_sample_v1.csv`)*
 - **Cấu trúc 6 nhóm trường khoa học:**
   - Hỗ trợ lọc & gợi ý đa chiều theo **Vùng (`region`) × Khối ngành (`academic_fields`) × Đối tượng (`lop_12`, `tan_sinh_vien`, `sinh_vien_dai_hoc`)**.
   - Lưu được chương trình **nhiều bậc thưởng (`value_tiers`)** song song với khoảng tiền quy đổi `value_min_vnd`–`value_max_vnd`.
   - Tách bạch **3 lớp điều kiện**: `eligibility_criteria` (điều kiện đạt) – `renewal_condition` (điều kiện giữ học bổng) – `obligation_commitment` (cam kết phục vụ sau tốt nghiệp).
-- **Demo nhanh 4 bản ghi đại diện 4 thái cực:** `HCE` (điểm THPT không ưu tiên, 1 kỳ) – `HNUE` (Nghị định 116 Sư phạm, có cam kết phục vụ) – `FPT/VinUni` (nộp sớm từ lớp 12, toàn khóa có GPA duy trì) – `Tiếp sức đến trường` (quỹ áp dụng mọi trường ĐH).
+- **Demo nhanh 4 bản ghi đại diện 4 thái cực:** `HCE` (điểm THPT không ưu tiên, 1 kỳ) – `HNUE` (Nghị định 116 Sư phạm, có cam kết phục vụ) – `FPT/VinUni` (nộp sớm từ lớp 12, toàn khóa có GPA duy trì) – `VietSeeds / Odon Vallet` (quỹ độc lập đa trường, có Mentoring 1:1 hoặc phân bậc THPT/ĐH).
 
 ---
 

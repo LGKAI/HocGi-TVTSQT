@@ -1,0 +1,322 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "HocGiScholarshipSchemaV1",
+  "description": "Cấu trúc dữ liệu chuẩn cho học bổng trên hệ thống hocgi.vn (Draft v1.0 - Sprint 1 Team Data)",
+  "type": "object",
+  "required": [
+    "slug",
+    "title",
+    "scope",
+    "provider_type",
+    "provider_name",
+    "university_codes",
+    "university_names",
+    "destination_country",
+    "academic_year",
+    "target_stage",
+    "scholarship_type",
+    "target_tags",
+    "applicable_majors",
+    "education_level",
+    "value_type",
+    "currency",
+    "benefits",
+    "value_display_text",
+    "duration",
+    "eligibility_summary",
+    "eligibility_criteria",
+    "application_method",
+    "is_recurring",
+    "status",
+    "short_description",
+    "source_url",
+    "source_type",
+    "verified_by",
+    "verified_at",
+    "review_status"
+  ],
+  "properties": {
+    "slug": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+    },
+    "title": {
+      "type": "string",
+      "maxLength": 140
+    },
+    "scope": {
+      "type": "string",
+      "enum": [
+        "domestic_university",
+        "domestic_external_fund",
+        "study_abroad"
+      ]
+    },
+    "provider_type": {
+      "type": "string",
+      "enum": [
+        "university",
+        "enterprise_foundation",
+        "government_policy",
+        "foreign_gov_org"
+      ]
+    },
+    "provider_name": {
+      "type": "string"
+    },
+    "university_codes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "university_names": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "destination_country": {
+      "type": "string"
+    },
+    "academic_year": {
+      "type": "string"
+    },
+    "target_stage": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "enum": [
+          "lop_12",
+          "tan_sinh_vien",
+          "sinh_vien_dai_hoc"
+        ]
+      }
+    },
+    "scholarship_type": {
+      "type": "string",
+      "enum": [
+        "dau_vao_tsv",
+        "tai_nang",
+        "khuyen_khich_ht",
+        "vuot_kho",
+        "doanh_nghiep_quy",
+        "chinh_sach_nganh",
+        "du_hoc"
+      ]
+    },
+    "target_tags": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "diem_thi_thpt_cao",
+          "hoc_ba_tot",
+          "hsg_quoc_gia_tinh",
+          "thu_khoa",
+          "hoan_canh_kho_khan",
+          "hoc_sinh_quang_tri",
+          "ngoai_ngu_tot",
+          "hoat_dong_ngoai_khoa",
+          "nu_sinh_stem",
+          "gpa_dai_hoc_cao",
+          "nganh_ky_thuat_chien_luoc",
+          "dai_tra"
+        ]
+      }
+    },
+    "applicable_majors": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string"
+      }
+    },
+    "education_level": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "enum": [
+          "thpt_lop_12",
+          "dai_hoc",
+          "sau_dai_hoc",
+          "trao_doi_ngan_han"
+        ]
+      }
+    },
+    "value_type": {
+      "type": "string",
+      "enum": [
+        "tuition_percentage",
+        "fixed_amount",
+        "monthly_stipend",
+        "full_package",
+        "range"
+      ]
+    },
+    "currency": {
+      "type": "string"
+    },
+    "value_min_vnd": {
+      "type": ["integer", "null"],
+      "minimum": 0
+    },
+    "value_max_vnd": {
+      "type": ["integer", "null"],
+      "minimum": 0
+    },
+    "tuition_coverage_pct": {
+      "type": ["integer", "null"],
+      "minimum": 0,
+      "maximum": 100
+    },
+    "benefits": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "enum": [
+          "hoc_phi",
+          "sinh_hoat_phi",
+          "tien_mat",
+          "ky_tuc_xa",
+          "ve_may_bay",
+          "bao_hiem"
+        ]
+      }
+    },
+    "value_tiers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["tier_name", "value_text", "condition_text"],
+        "properties": {
+          "tier_name": { "type": "string" },
+          "value_text": { "type": "string" },
+          "condition_text": { "type": "string" }
+        }
+      }
+    },
+    "value_display_text": {
+      "type": "string",
+      "maxLength": 110
+    },
+    "duration": {
+      "type": "string"
+    },
+    "quantity": {
+      "type": ["string", "null"]
+    },
+    "eligibility_summary": {
+      "type": "string"
+    },
+    "eligibility_criteria": {
+      "type": "object",
+      "required": [
+        "min_thpt_score",
+        "excludes_priority_bonus",
+        "min_hs_gpa_10",
+        "min_uni_gpa_4",
+        "ielts_min",
+        "other_language",
+        "hsg_level",
+        "requires_financial_need",
+        "allowed_provinces",
+        "score_note"
+      ],
+      "properties": {
+        "min_thpt_score": { "type": ["number", "null"] },
+        "excludes_priority_bonus": { "type": "boolean" },
+        "min_hs_gpa_10": { "type": ["number", "null"] },
+        "min_uni_gpa_4": { "type": ["number", "null"] },
+        "ielts_min": { "type": ["number", "null"] },
+        "other_language": { "type": ["string", "null"] },
+        "hsg_level": {
+          "type": ["string", "null"],
+          "enum": ["quoc_te", "quoc_gia", "tinh", null]
+        },
+        "requires_financial_need": { "type": "boolean" },
+        "allowed_provinces": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "score_note": { "type": ["string", "null"] }
+      }
+    },
+    "renewal_condition": {
+      "type": ["string", "null"]
+    },
+    "required_documents": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "application_method": {
+      "type": "string",
+      "enum": [
+        "auto_on_admission",
+        "online_form",
+        "offline_school_ctsv",
+        "separate_exam_dossier",
+        "via_embassy_org"
+      ]
+    },
+    "open_date": {
+      "type": ["string", "null"]
+    },
+    "deadline_date": {
+      "type": ["string", "null"]
+    },
+    "is_recurring": {
+      "type": "boolean"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "open",
+        "upcoming",
+        "closed",
+        "annual_reference"
+      ]
+    },
+    "short_description": {
+      "type": "string",
+      "maxLength": 240
+    },
+    "keywords": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "source_url": {
+      "type": "string"
+    },
+    "source_type": {
+      "type": "string",
+      "enum": [
+        "official_website",
+        "admission_scheme_pdf",
+        "official_fanpage",
+        "gov_embassy_portal"
+      ]
+    },
+    "verified_by": {
+      "type": "string"
+    },
+    "verified_at": {
+      "type": "string"
+    },
+    "review_status": {
+      "type": "string",
+      "enum": [
+        "draft",
+        "verified",
+        "published",
+        "archived"
+      ]
+    },
+    "verification_notes": {
+      "type": ["string", "null"]
+    }
+  }
+}

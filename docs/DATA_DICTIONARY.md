@@ -1,11 +1,11 @@
 # ĐẶC TẢ CẤU TRÚC DỮ LIỆU HỌC BỔNG (DATA DICTIONARY — v1.0)
 
-- **Đơn vị thiết kế:** Team Data (Lead: Gia Khánh)
-- **Phối hợp chốt thiết kế (CN 03/01):** Team Engineer (Lead: Trình) & Team UX / User Experiment (Lead: Khánh Ly)
+- **Đơn vị thiết kế:** Team Data (**Gia Khánh** – Lead & **Ngọc Sĩ**)
+- **Phối hợp chốt thiết kế (CN 03/01):** Team Engineer (Lead: **Tiến Trình**) & Team UX / User Experiment (Lead: **Khánh Ly**)
 
 ---
 
-## 1. Kiến trúc Database Đề xuất cho Team Engineer (Trình)
+## 1. Kiến trúc Database Đề xuất cho Team Engineer (Tiến Trình)
 
 ### 1.1. Thiết kế Bảng & Quan hệ (ERD Mapping)
 1. **Bảng chính `scholarships`:** Lưu định danh, nguồn cấp, phân loại lọc nhanh, giá trị quy đổi VNĐ, điều kiện duy trì/cam kết, phương thức nộp, thời hạn và thông tin QA.

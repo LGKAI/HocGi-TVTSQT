@@ -1,44 +1,68 @@
-# CHECKLIST KIỂM CHỨNG THÔNG TIN HỌC BỔNG (v1.0)
+# CHECKLIST KIỂM CHỨNG THÔNG TIN HỌC BỔNG (v1.1 — KIẾN TRÚC 2 CỔNG QA)
 
-- **Đơn vị ban hành:** Team Data (Lead: Gia Khánh) — Dự án Học bổng [hocgi.vn](https://hocgi.vn/)
-- **Nguyên tắc bắt buộc:** Mọi bản ghi (Trường ĐH, Quỹ tổ chức độc lập, Chính sách Nhà nước hay Du học) trước khi chuyển `review_status` sang `"verified"` phải đạt **100% tiêu chí** qua **Peer Review 4 mắt** (người nhập không tự duyệt) + chạy script validate `0 lỗi`.
-
----
-
-## 1. Phân hạng Độ tin cậy Nguồn (Source Trust Hierarchy)
-
-- **Cấp 1 (Ưu tiên cao nhất):** PDF Đề án tuyển sinh chính thức của trường, Văn bản Nghị định Nhà nước (NĐ 116, NĐ 81/97), Trang chủ chính thức của Quỹ học bổng (`vietseeds.org`, `viethope.org`, `fondationvallet.org`, `lvcfoundation.org.vn`, `tiepsucdentruong.tuoitre.vn`, `lsts.edu.vn`), Cổng Bộ GD&ĐT (`icd.edu.vn`) & Đại sứ quán.
-- **Cấp 2:** Website chính thức của trường (`.edu.vn`), chuyên trang Tuyển sinh / Phòng CTSV, báo chính thống đồng tổ chức (*Báo Tuổi Trẻ*, *Báo Tiền Phong*).
-- **Cấp 3:** Fanpage có dấu xác thực của Trường / Đoàn trường / Quỹ học bổng (chỉ dùng khi chưa có bản tin web, ghi rõ ngày đăng vào `verification_notes`).
-- **Cấp 4 (CẤM):** Blog tổng hợp trôi nổi, bài viết không có link thông báo gốc hoặc không xác định được năm áp dụng.
+- **Đơn vị ban hành:** Team Data (**Gia Khánh** – Lead & **Ngọc Sĩ**) — Dự án Học bổng [hocgi.vn](https://hocgi.vn/)
+- **Mục tiêu thiết kế:** Tối ưu hóa cho đội ngũ tinh gọn **2 thành viên**: tách biệt hoàn toàn **lỗi kỹ thuật cho máy bắt tự động (Gate 1 — 1 giây)** và **lỗi nghiệp vụ tuyển sinh cho người kiểm chéo 1–1 (Gate 2 — ≤ 90 giây/bản ghi)**.
 
 ---
 
-## 2. Quy trình Kiểm chứng 5 Bước Bắt buộc Cho Mỗi Bản ghi
+## 1. Cơ chế Đối soát Chéo 1–1 (`Gia Khánh ⇄ Ngọc Sĩ`)
 
-### Bước 1 — Nguồn gốc, Thời hiệu & Năm học
-- [ ] `source_url` hoạt động bình thường, thuộc nguồn Cấp 1–3, đúng đơn vị tài trợ.
-- [ ] Điền đúng `academic_year` theo văn bản nguồn; nếu chương trình thường niên chưa ra thông báo năm 2027 thì bắt buộc đặt `is_recurring = true` và `status = "annual_reference"` (không gắn nhầm thành `"open"` khi chưa mở đơn).
+Nguyên tắc bất di bất dịch: **Người thu thập không tự duyệt bản ghi của mình.**
 
-### Bước 2 — Phạm vi, Trường / Khu vực & Đối tượng
-- [ ] Đúng `scope` (`domestic_university` / `domestic_external_fund` / `study_abroad`), đúng `university_codes` (mã Bộ GD&ĐT như `BKA`, `DDK`, `YDS`, hoặc `["ALL"]` cho Quỹ độc lập, `[]` cho Du học), đúng `region` và `academic_fields`.
-- [ ] **Kiểm tra phạm vi đặc thù của Quỹ độc lập & Ngành hẹp:**
-  - *Nghị định 116:* Chỉ áp dụng nhóm **ngành đào tạo giáo viên**, không áp dụng ngành ngoài sư phạm tại cùng trường.
-  - *VietSeeds:* Ghi rõ chỉ áp dụng tân SV nhập học tại **Hà Nội, Huế, TP.HCM**.
-  - *VietHope (VSDP):* Ghi rõ áp dụng cụm trường đối tác tại **Huế, TP.HCM, Cần Thơ**.
-  - *Odon Vallet:* Gắn đúng cả 2 bậc `thpt_lop_12` (15 triệu) và `dai_hoc` từ năm 2 (29–34 triệu).
-- [ ] Gắn đúng `target_stage` (`lop_12`, `tan_sinh_vien`, `sinh_vien_dai_hoc`).
+```mermaid
+flowchart LR
+    A["Người nhập (Gia Khánh hoặc Ngọc Sĩ)"] --> G1["Gate 1: validate_samples.py (0 lỗi kỹ thuật)"]
+    G1 --> G2["Gate 2: Đối phương kiểm chéo S-V-C-A trên nguồn gốc"]
+    G2 --> P["Đạt 100%: Ghi verified_by & chuyển status = verified"]
+```
 
-### Bước 3 — Giá trị, Tiền tệ, Thời hạn & Quyền lợi Phi tài chính
-- [ ] Ghi rõ `duration`: **1 học kỳ**, **1 năm học**, hay **toàn khóa 4–6 năm** (không ghi "100% học phí" chung chung khi chỉ miễn học kỳ I).
-- [ ] Giữ nguyên tiền tệ gốc trong `currency` (`VND`, `USD`, `JPY`...) và quy đổi ước lượng hợp lý sang `value_min_vnd <= value_max_vnd` để phục vụ sắp xếp/lọc.
-- [ ] Khớp đầy đủ từng bậc thưởng trong `value_tiers` và gắn đủ `benefits` (đặc biệt thẻ **`mentoring_ky_nang`** cho các quỹ có Mentoring 1:1 / đào tạo kỹ năng như *VietSeeds, VietHope, Lương Văn Can*).
+- **Lô A (`Gia Khánh` thu thập → `Ngọc Sĩ` kiểm chứng):** Khối Kỹ thuật (`HUST, DUT, HCMUT`), 2 Trường Tư (`FPT, VinUni`), 5 Quỹ độc lập (`VietSeeds, VietHope, Odon Vallet, Lương Văn Can, Tiếp sức đến trường`) & Du học (`MEXT`).
+- **Lô B (`Ngọc Sĩ` thu thập → `Gia Khánh` kiểm chứng):** Khối Kinh tế (`NEU, HCE, UEH`), Sư phạm (`HNUE, DHS, HCMUE`), Y Dược (`HMU, Hue-UMP, UMP`) & 2 Quỹ (`Nâng bước thủ khoa, Lawrence S. Ting`).
 
-### Bước 4 — Điều kiện Xét, Điều kiện Duy trì, Cam kết & Hồ sơ Đặc thù
-- [ ] Kiểm tra điểm thi THPT: có cộng điểm ưu tiên hay **không cộng điểm ưu tiên** (`excludes_priority_bonus`).
-- [ ] Kiểm tra **Điều kiện duy trì (`renewal_condition`)** đối với học bổng nhiều kỳ/toàn khóa (GPA, tín chỉ, tham gia chương trình Mentoring).
-- [ ] Kiểm tra **Cam kết sau tốt nghiệp (`obligation_commitment`)**: Bắt buộc ghi rõ nghĩa vụ công tác / bồi hoàn nếu có (VD: Nghị định 116 Sư phạm); ghi `null` nếu không ràng buộc.
-- [ ] Kiểm tra `application_method` và **hồ sơ đặc thù** trong `required_documents` (VD: *Tâm thư viết tay* của *Nâng bước thủ khoa*, bài luận/video của *ĐH FPT*, *VietSeeds*, *Lương Văn Can*).
+---
 
-### Bước 5 — Kiểm tra Kỹ thuật Tự động
-- [ ] Chạy `python scripts/validate_samples.py` đạt **`[PASSED] 0 lỗi`**, rà soát chính tả tiếng Việt, cập nhật tên người kiểm chéo (`verified_by`) và ngày duyệt (`verified_at`).
+## 2. Thang Phân hạng Nguồn Hợp lệ (Chỉ dùng Cấp 1 – 3)
+
+| Cấp | Nguồn hợp lệ | Ví dụ thực tế | Quy tắc |
+| :-: | :--- | :--- | :--- |
+| **Cấp 1** | Văn bản pháp quy / PDF Đề án tuyển sinh / Trang chủ Quỹ & Cổng Chính phủ | Nghị định 116, PDF Đề án trên `.edu.vn`, `vietseeds.org`, `viethope.org`, `fondationvallet.org`, `lvcfoundation.org.vn`, `icd.edu.vn` | **Căn cứ gốc cao nhất** khi đối chiếu số liệu. |
+| **Cấp 2** | Chuyên trang Tuyển sinh / Phòng CTSV trường ĐH / Báo chính thống đồng tổ chức | `tuyensinh.dut.udn.vn`, `tuyensinh.hce.edu.vn`, `tiepsucdentruong.tuoitre.vn`, `tienphong.vn` | Dùng trực tiếp, kiểm tra rõ năm đăng bài. |
+| **Cấp 3** | Fanpage chính thức có xác thực của Trường / Đoàn trường / Quỹ học bổng | Fanpage Tuyển sinh tích xanh của trường | Chỉ dùng khi web chưa đăng văn bản; ghi rõ ngày đăng vào `verification_notes`. |
+| **Cấp 4** | Blog cá nhân, bài tổng hợp trôi nổi không dẫn link gốc / không ghi năm | Các bài "Top học bổng..." copy lại không nguồn | **CẤM TUYỆT ĐỐI.** |
+
+---
+
+## 3. Hai Cổng Kiểm chứng Bắt buộc Cho Mỗi Bản ghi
+
+### Cổng 1 (Automated Gate) — Máy tự động kiểm tra 100%
+Chạy lệnh `python scripts/validate_samples.py` bắt buộc báo **`[PASSED] 0 lỗi`** trước khi gửi người kia review:
+- [x] Đủ 32 trường theo `schemas/scholarship_schema_v1.json`, đúng kiểu dữ liệu và danh mục `enum`.
+- [x] Không trùng `slug` (kebab-case), thỏa mãn `0 <= value_min_vnd <= value_max_vnd`, `tuition_coverage_pct` trong `0..100`.
+- [x] Giới hạn ký tự UI không làm vỡ Card Mobile (`title <= 140`, `value_display_text <= 110`, `short_description <= 240`).
+- [x] Ngày tháng chuẩn ISO `YYYY-MM-DD` và `source_url` đúng giao thức `https://`.
+
+### Cổng 2 (Human Semantic Gate) — Khung Kiểm chứng S-V-C-A (8 tiêu chí trọng tâm)
+Người review chéo mở trực tiếp `source_url` và tick đủ **4 nhóm S-V-C-A**:
+
+#### [S] Source & Status — Nguồn gốc & Thời hiệu
+- [ ] **S1.** Link `source_url` mở được thực tế (không 404), thuộc Cấp 1–3 và trỏ đúng thông báo của đơn vị cấp.
+- [ ] **S2.** Đúng `academic_year` trên văn bản gốc; nếu học bổng thường niên chưa ra thông báo 2027 thì bắt buộc đặt `is_recurring = true` & `status = "annual_reference"` (không để nhầm thành `"open"`).
+
+#### [V] Value & Benefits — Giá trị, Thời hạn & Quyền lợi (Dễ sai lệch nhất)
+- [ ] **V1.** Chính xác thời hạn `duration`: phân biệt rạch ròi **1 học kỳ** (`HCE`, `UEH`) với **1 năm học** (`UMP`, `LVC`) và **toàn khóa 4–6 năm** (`FPT`, `VinUni`, `VietSeeds`, `NĐ 116`).
+- [ ] **V2.** Đúng tiền tệ gốc `currency` (`VND` / `USD` / `JPY`), khớp đủ các bậc trong `value_tiers` và gắn thẻ `mentoring_ky_nang` nếu quỹ có Mentoring 1:1 / đào tạo kỹ năng (*VietSeeds, VietHope, Lương Văn Can*).
+
+#### [C] Conditions & Obligations — Ba Tầng Điều kiện
+- [ ] **C1.** Đúng điều kiện đầu vào & phạm vi hẹp: cờ *không cộng điểm ưu tiên* (`excludes_priority_bonus`); giới hạn ngành/vùng (*NĐ 116 chỉ ngành đào tạo giáo viên; Y đặc thù Lao/Tâm thần/Pháp y; VietSeeds chỉ HN/Huế/TP.HCM; VietHope cụm Huế/TP.HCM/Cần Thơ; Odon Vallet tách bậc THPT & SV năm 2+*).
+- [ ] **C2.** Tách đúng **Điều kiện duy trì (`renewal_condition`)** trong lúc học và **Cam kết sau tốt nghiệp (`obligation_commitment`)** (bắt buộc ghi rõ nghĩa vụ công tác / bồi hoàn kinh phí với Nghị định 116 Sư phạm).
+
+#### [A] Application & Dossier — Phương thức Nộp & Hồ sơ Đặc thù
+- [ ] **A1.** Đúng `application_method`: phân biệt `auto_on_admission` (xét tự động khi trúng tuyển) với nhóm HS lớp 12 / Tân SV phải chủ động nộp đơn, thi hoặc phỏng vấn riêng trước `deadline_date`.
+- [ ] **A2.** Ghi đủ thành phần hồ sơ đặc thù bắt buộc trong `required_documents` (VD: *Tâm thư viết tay* của *Nâng bước thủ khoa*, bài luận/video của *FPT, VinUni, VietSeeds, Lương Văn Can*).
+
+---
+
+## 4. Phân loại Mức độ Lỗi Khi Review (Severity Triage)
+
+- **Lỗi Chặn (`BLOCKER` — Trả về `draft`, cấm publish):** Nguồn Cấp 4 hoặc link chết; sai số tiền / % học phí; ghi nhầm `1 học kỳ` thành `toàn khóa`; bỏ sót cam kết bồi hoàn (`obligation_commitment`); gắn nhầm đối tượng hoặc ngành áp dụng.
+- **Lỗi Nhẹ (`MINOR` — Người review sửa trực tiếp rồi chốt `verified`):** Lỗi chính tả, câu văn dài dòng, thiếu từ khóa viết tắt tên trường/quỹ trong `keywords`.

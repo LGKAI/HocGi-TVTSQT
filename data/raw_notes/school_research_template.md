@@ -1,7 +1,7 @@
-# PHIẾU KHẢO SÁT NGUỒN HỌC BỔNG (TRƯỜNG ĐH / QUỸ ĐỘC LẬP / DU HỌC)
+# PHIẾU KHẢO SÁT NGUỒN HỌC BỔNG (TEAM DATA: GIA KHÁNH & NGỌC SĨ)
 
-- **Người thực hiện:** `[Tên thành viên]` | **Ngày:** `2027-01-01`
-- **Loại nguồn (`scope`):** `Trường ĐH (domestic_university)` / `Quỹ Tổ chức Độc lập (domestic_external_fund)` / `Du học (study_abroad)`
+- **Người khảo sát:** `Gia Khánh` / `Ngọc Sĩ` | **Người review chéo:** `Ngọc Sĩ` / `Gia Khánh` | **Ngày:** `2027-01-01`
+- **Loại nguồn (`scope`):** `domestic_university` / `domestic_external_fund` / `study_abroad`
 - **Tên Trường / Quỹ:** `[VD: ĐH Bách khoa HN (BKA) hoặc Quỹ VietSeeds]`
 - **Khu vực & Khối ngành:** `[Hà Nội / Huế–Đà Nẵng / TP.HCM / Toàn quốc]` • `[Kỹ thuật / Kinh tế / Sư phạm / Y Dược / Đa ngành]`
 
@@ -18,6 +18,9 @@
 | 2 | | | | | |
 | 3 | | | | | |
 
-## 3. Điểm Đặc thù & Lưu ý Kiểm chứng
-- *(VD: Không cộng điểm ưu tiên; chỉ áp dụng ngành đào tạo giáo viên / chuyên ngành Y đặc thù; yêu cầu tâm thư viết tay / bài luận / phỏng vấn; giới hạn cụm trường đối tác tại HN/Huế/TP.HCM; có cam kết bồi hoàn NĐ 116...)*
-- **Mã `slug` bản ghi đã nhập vào `data/samples/scholarships_sample_v1.json`:** `...`
+## 3. Kiểm tra Nhanh theo Khung S-V-C-A Trước Khi Đưa Vào JSON
+- **[S] Nguồn & Năm học:** Đã đúng nguồn Cấp 1–3 và gắn `annual_reference` nếu chưa có đề án 2027?
+- **[V] Giá trị & Thời hạn:** Đã ghi rõ `1 học kỳ` / `1 năm` / `toàn khóa 4–6 năm` và quyền lợi `mentoring_ky_nang` (nếu có)?
+- **[C] 3 Tầng điều kiện:** Có không cộng điểm ưu tiên? Giới hạn ngành/vùng hẹp? Điều kiện GPA duy trì? Cam kết bồi hoàn NĐ 116?
+- **[A] Hồ sơ đặc thù:** Xét tự động hay nộp riêng (bài luận / video / tâm thư viết tay)?
+- **Mã `slug` trong `data/samples/scholarships_sample_v1.json`:** `...`

@@ -5,23 +5,41 @@
     "scope": "domestic_university",
     "provider_type": "university",
     "provider_name": "Đại học Bách khoa Hà Nội (HUST)",
-    "university_codes": ["BKA"],
-    "university_names": ["Đại học Bách khoa Hà Nội"],
+    "university_codes": [
+      "BKA"
+    ],
+    "university_names": [
+      "Đại học Bách khoa Hà Nội"
+    ],
     "region": "ha_noi_mien_bac",
     "destination_country": "VN",
     "academic_year": "2025-2026",
-    "target_stage": ["tan_sinh_vien", "sinh_vien_dai_hoc"],
-    "academic_fields": ["ky_thuat_cong_nghe"],
-    "applicable_majors": ["ALL"],
+    "target_stage": [
+      "tan_sinh_vien",
+      "sinh_vien_dai_hoc"
+    ],
+    "academic_fields": [
+      "ky_thuat_cong_nghe"
+    ],
+    "applicable_majors": [
+      "ALL"
+    ],
     "scholarship_type": "vuot_kho",
-    "target_tags": ["hoan_canh_kho_khan", "gpa_dai_hoc_cao"],
-    "education_level": ["dai_hoc"],
+    "target_tags": [
+      "hoan_canh_kho_khan",
+      "gpa_dai_hoc_cao"
+    ],
+    "education_level": [
+      "dai_hoc"
+    ],
     "value_type": "tuition_percentage",
     "currency": "VND",
     "value_min_vnd": 7500000,
     "value_max_vnd": 18000000,
     "tuition_coverage_pct": 100,
-    "benefits": ["hoc_phi"],
+    "benefits": [
+      "hoc_phi"
+    ],
     "value_tiers": [
       {
         "tier_name": "Mức 100% học phí học kỳ",
@@ -47,25 +65,36 @@
       "other_language": null,
       "hsg_level": null,
       "requires_financial_need": true,
-      "allowed_provinces": ["ALL"],
+      "allowed_provinces": [
+        "ALL"
+      ],
       "score_note": "Xét hồ sơ hoàn cảnh gia đình kết hợp kết quả học tập/điểm đầu vào theo đợt thông báo của Ban CTSV HUST"
     },
     "renewal_condition": "Sinh viên đăng ký xét lại theo từng học kỳ và phải duy trì chuẩn điểm học tập, rèn luyện của trường.",
     "obligation_commitment": null,
-    "required_documents": ["Đơn đăng ký trực tuyến trên cổng CTSV HUST", "Giấy chứng nhận hộ nghèo/cận nghèo hoặc xác nhận hoàn cảnh khó khăn"],
+    "required_documents": [
+      "Đơn đăng ký trực tuyến trên cổng CTSV HUST",
+      "Giấy chứng nhận hộ nghèo/cận nghèo hoặc xác nhận hoàn cảnh khó khăn"
+    ],
     "application_method": "online_form",
     "open_date": null,
     "deadline_date": null,
     "is_recurring": true,
     "status": "annual_reference",
     "short_description": "Quỹ học bổng truyền thống tiêu biểu của ĐH Bách khoa Hà Nội hỗ trợ 50%–100% học phí cho tân sinh viên và sinh viên khó khăn học tốt.",
-    "keywords": ["hust", "bka", "bach khoa ha noi", "tran dai nghia", "vuot kho"],
+    "keywords": [
+      "hust",
+      "bka",
+      "bach khoa ha noi",
+      "tran dai nghia",
+      "vuot kho"
+    ],
     "source_url": "https://hust.edu.vn/",
     "source_type": "official_website",
-    "verified_by": "Gia Khanh",
+    "verified_by": "Ngọc Sĩ",
     "verified_at": "2026-12-31",
     "review_status": "verified",
-    "verification_notes": "Mẫu đại diện Khối Kỹ thuật – Hà Nội (HUST)."
+    "verification_notes": "[Lô A: Gia Khánh thu thập • Ngọc Sĩ review] Mẫu đại diện Khối Kỹ thuật – Hà Nội (HUST)."
   },
   {
     "slug": "neu-hoc-bong-khuyen-khich-hoc-tap-sinh-vien",
@@ -73,23 +102,39 @@
     "scope": "domestic_university",
     "provider_type": "university",
     "provider_name": "Đại học Kinh tế Quốc dân (NEU)",
-    "university_codes": ["KHA"],
-    "university_names": ["Đại học Kinh tế Quốc dân"],
+    "university_codes": [
+      "KHA"
+    ],
+    "university_names": [
+      "Đại học Kinh tế Quốc dân"
+    ],
     "region": "ha_noi_mien_bac",
     "destination_country": "VN",
     "academic_year": "2025-2026",
-    "target_stage": ["sinh_vien_dai_hoc"],
-    "academic_fields": ["kinh_te_quan_ly"],
-    "applicable_majors": ["ALL"],
+    "target_stage": [
+      "sinh_vien_dai_hoc"
+    ],
+    "academic_fields": [
+      "kinh_te_quan_ly"
+    ],
+    "applicable_majors": [
+      "ALL"
+    ],
     "scholarship_type": "khuyen_khich_ht",
-    "target_tags": ["gpa_dai_hoc_cao"],
-    "education_level": ["dai_hoc"],
+    "target_tags": [
+      "gpa_dai_hoc_cao"
+    ],
+    "education_level": [
+      "dai_hoc"
+    ],
     "value_type": "tuition_percentage",
     "currency": "VND",
     "value_min_vnd": 9000000,
     "value_max_vnd": 18000000,
     "tuition_coverage_pct": 100,
-    "benefits": ["hoc_phi"],
+    "benefits": [
+      "hoc_phi"
+    ],
     "value_tiers": [
       {
         "tier_name": "Học bổng loại Xuất sắc",
@@ -120,25 +165,35 @@
       "other_language": null,
       "hsg_level": null,
       "requires_financial_need": false,
-      "allowed_provinces": ["ALL"],
+      "allowed_provinces": [
+        "ALL"
+      ],
       "score_note": "Xét tự động từ cao xuống thấp dựa trên điểm học tập lần 1, số tín chỉ tối thiểu và điểm rèn luyện"
     },
     "renewal_condition": "Xét lại độc lập mỗi học kỳ dựa trên kết quả của học kỳ liền trước.",
     "obligation_commitment": null,
-    "required_documents": ["Nhà trường xét tự động từ dữ liệu điểm học tập và rèn luyện trên hệ thống"],
+    "required_documents": [
+      "Nhà trường xét tự động từ dữ liệu điểm học tập và rèn luyện trên hệ thống"
+    ],
     "application_method": "auto_on_admission",
     "open_date": null,
     "deadline_date": null,
     "is_recurring": true,
     "status": "annual_reference",
     "short_description": "Học bổng KKHT hàng kỳ tại ĐH Kinh tế Quốc dân với quy định rõ về số tín chỉ tối thiểu và điểm thi học phần lần đầu.",
-    "keywords": ["neu", "kha", "kinh te quoc dan", "kkht", "sinh vien"],
+    "keywords": [
+      "neu",
+      "kha",
+      "kinh te quoc dan",
+      "kkht",
+      "sinh vien"
+    ],
     "source_url": "https://www.neu.edu.vn/",
     "source_type": "official_website",
-    "verified_by": "Gia Khanh",
+    "verified_by": "Ngọc Sĩ",
     "verified_at": "2026-12-31",
     "review_status": "draft",
-    "verification_notes": "Mẫu đại diện Khối Kinh tế – Hà Nội (NEU). Thành viên Cụm Kinh tế bổ sung link thông báo KKHT chi tiết của Phòng CTSV NEU."
+    "verification_notes": "[Lô B: Ngọc Sĩ phụ trách • Gia Khánh review] Mẫu đại diện Khối Kinh tế – Hà Nội (NEU). Ngọc Sĩ (Lô B) bổ sung link thông báo KKHT chi tiết của Phòng CTSV NEU."
   },
   {
     "slug": "hnue-chinh-sach-ho-tro-sinh-vien-su-pham-nghi-dinh-116",
@@ -146,23 +201,43 @@
     "scope": "domestic_university",
     "provider_type": "government_policy",
     "provider_name": "Ngân sách Nhà nước thực hiện tại Trường Đại học Sư phạm Hà Nội (HNUE)",
-    "university_codes": ["SPH"],
-    "university_names": ["Trường Đại học Sư phạm Hà Nội"],
+    "university_codes": [
+      "SPH"
+    ],
+    "university_names": [
+      "Trường Đại học Sư phạm Hà Nội"
+    ],
     "region": "ha_noi_mien_bac",
     "destination_country": "VN",
     "academic_year": "2025-2026",
-    "target_stage": ["lop_12", "tan_sinh_vien", "sinh_vien_dai_hoc"],
-    "academic_fields": ["su_pham_giao_duc"],
-    "applicable_majors": ["Cac nganh dao tao giao vien he chinh quy"],
+    "target_stage": [
+      "lop_12",
+      "tan_sinh_vien",
+      "sinh_vien_dai_hoc"
+    ],
+    "academic_fields": [
+      "su_pham_giao_duc"
+    ],
+    "applicable_majors": [
+      "Cac nganh dao tao giao vien he chinh quy"
+    ],
     "scholarship_type": "chinh_sach_nha_nuoc",
-    "target_tags": ["nganh_dac_thu_uu_tien", "dai_tra"],
-    "education_level": ["dai_hoc"],
+    "target_tags": [
+      "nganh_dac_thu_uu_tien",
+      "dai_tra"
+    ],
+    "education_level": [
+      "dai_hoc"
+    ],
     "value_type": "full_package",
     "currency": "VND",
     "value_min_vnd": 45000000,
     "value_max_vnd": 55000000,
     "tuition_coverage_pct": 100,
-    "benefits": ["hoc_phi", "sinh_hoat_phi"],
+    "benefits": [
+      "hoc_phi",
+      "sinh_hoat_phi"
+    ],
     "value_tiers": [
       {
         "tier_name": "Hỗ trợ tiền đóng học phí",
@@ -188,25 +263,35 @@
       "other_language": null,
       "hsg_level": null,
       "requires_financial_need": false,
-      "allowed_provinces": ["ALL"],
+      "allowed_provinces": [
+        "ALL"
+      ],
       "score_note": "Áp dụng theo chỉ tiêu trúng tuyển vào nhóm ngành đào tạo giáo viên chính quy"
     },
     "renewal_condition": "Đảm bảo tiến độ học tập, không bị kỷ luật buộc thôi học hoặc tự ý bỏ học giữa chừng.",
     "obligation_commitment": "Phải công tác trong ngành giáo dục sau khi tốt nghiệp với thời gian tối thiểu gấp 2 lần thời gian hưởng hỗ trợ (kể từ trong vòng 2 năm sau quyết định tốt nghiệp); nếu không thực hiện đúng phải bồi hoàn kinh phí.",
-    "required_documents": ["Đơn đề nghị hưởng và cam kết bồi hoàn học phí, chi phí sinh hoạt (Mẫu theo Nghị định 116/2020/NĐ-CP và NĐ 60/2025/NĐ-CP)"],
+    "required_documents": [
+      "Đơn đề nghị hưởng và cam kết bồi hoàn học phí, chi phí sinh hoạt (Mẫu theo Nghị định 116/2020/NĐ-CP và NĐ 60/2025/NĐ-CP)"
+    ],
     "application_method": "offline_school_ctsv",
     "open_date": null,
     "deadline_date": null,
     "is_recurring": true,
     "status": "annual_reference",
     "short_description": "Chính sách hỗ trợ đặc thù lớn nhất của Nhà nước cho sinh viên ngành đào tạo giáo viên tại ĐH Sư phạm Hà Nội, đi kèm cam kết công tác sau tốt nghiệp.",
-    "keywords": ["hnue", "sph", "su pham ha noi", "nghi dinh 116", "3.63 trieu"],
+    "keywords": [
+      "hnue",
+      "sph",
+      "su pham ha noi",
+      "nghi dinh 116",
+      "3.63 trieu"
+    ],
     "source_url": "https://hnue.edu.vn/",
     "source_type": "government_decree",
-    "verified_by": "Gia Khanh",
+    "verified_by": "Gia Khánh",
     "verified_at": "2026-12-31",
     "review_status": "verified",
-    "verification_notes": "Mẫu đại diện Khối Sư phạm – Hà Nội (HNUE), minh họa trực tiếp lý do cần trường obligation_commitment trong Schema."
+    "verification_notes": "[Lô B: Ngọc Sĩ phụ trách • Gia Khánh review] Mẫu đại diện Khối Sư phạm – Hà Nội (HNUE), minh họa trực tiếp lý do cần trường obligation_commitment trong Schema."
   },
   {
     "slug": "hmu-mien-giam-hoc-phi-chuyen-nganh-y-dac-thu-va-hoc-bong-tai-tro",
@@ -214,23 +299,43 @@
     "scope": "domestic_university",
     "provider_type": "enterprise_foundation",
     "provider_name": "Trường Đại học Y Hà Nội phối hợp Quỹ cựu SV & Đối tác Y tế (B.Braun, SympaMed...)",
-    "university_codes": ["YHB"],
-    "university_names": ["Trường Đại học Y Hà Nội"],
+    "university_codes": [
+      "YHB"
+    ],
+    "university_names": [
+      "Trường Đại học Y Hà Nội"
+    ],
     "region": "ha_noi_mien_bac",
     "destination_country": "VN",
     "academic_year": "2025-2026",
-    "target_stage": ["tan_sinh_vien", "sinh_vien_dai_hoc"],
-    "academic_fields": ["y_duoc_suc_khoe"],
-    "applicable_majors": ["ALL"],
+    "target_stage": [
+      "tan_sinh_vien",
+      "sinh_vien_dai_hoc"
+    ],
+    "academic_fields": [
+      "y_duoc_suc_khoe"
+    ],
+    "applicable_majors": [
+      "ALL"
+    ],
     "scholarship_type": "doanh_nghiep_quy",
-    "target_tags": ["hoan_canh_kho_khan", "gpa_dai_hoc_cao", "nganh_dac_thu_uu_tien"],
-    "education_level": ["dai_hoc"],
+    "target_tags": [
+      "hoan_canh_kho_khan",
+      "gpa_dai_hoc_cao",
+      "nganh_dac_thu_uu_tien"
+    ],
+    "education_level": [
+      "dai_hoc"
+    ],
     "value_type": "range",
     "currency": "VND",
     "value_min_vnd": 10000000,
     "value_max_vnd": 30000000,
     "tuition_coverage_pct": null,
-    "benefits": ["tien_mat", "hoc_phi"],
+    "benefits": [
+      "tien_mat",
+      "hoc_phi"
+    ],
     "value_tiers": [
       {
         "tier_name": "Học bổng đối tác Y tế & Cựu sinh viên (B.Braun, SympaMed, Tôi yêu ĐH Y Hà Nội...)",
@@ -256,25 +361,38 @@
       "other_language": null,
       "hsg_level": null,
       "requires_financial_need": false,
-      "allowed_provinces": ["ALL"],
+      "allowed_provinces": [
+        "ALL"
+      ],
       "score_note": "Xét hồ sơ theo từng thông báo của quỹ tài trợ tại Phòng CTHVSV ĐH Y Hà Nội"
     },
     "renewal_condition": "Xét duyệt hàng năm dựa trên bảng điểm năm học trước và hoàn cảnh thực tế.",
     "obligation_commitment": null,
-    "required_documents": ["Đơn xin học bổng", "Bảng điểm năm học gần nhất", "Giấy xác nhận hoàn cảnh gia đình / thành tích NCKH"],
+    "required_documents": [
+      "Đơn xin học bổng",
+      "Bảng điểm năm học gần nhất",
+      "Giấy xác nhận hoàn cảnh gia đình / thành tích NCKH"
+    ],
     "application_method": "offline_school_ctsv",
     "open_date": null,
     "deadline_date": null,
     "is_recurring": true,
     "status": "annual_reference",
     "short_description": "Các nguồn học bổng đồng hành dài hạn (B.Braun, SympaMed, Cựu SV) giúp sinh viên ĐH Y Hà Nội trang trải chi phí trong lộ trình đào tạo 4–6 năm.",
-    "keywords": ["hmu", "yhb", "dai hoc y ha noi", "bbraun", "sympamed", "y khoa"],
+    "keywords": [
+      "hmu",
+      "yhb",
+      "dai hoc y ha noi",
+      "bbraun",
+      "sympamed",
+      "y khoa"
+    ],
     "source_url": "https://hmu.edu.vn/",
     "source_type": "official_website",
-    "verified_by": "Gia Khanh",
+    "verified_by": "Ngọc Sĩ",
     "verified_at": "2026-12-31",
     "review_status": "draft",
-    "verification_notes": "Mẫu đại diện Khối Y Dược – Hà Nội (HMU). Thành viên Cụm Y Dược có thể tách riêng bản ghi Nghị định giảm 70% học phí chuyên ngành đặc thù ở Sprint 2."
+    "verification_notes": "[Lô B: Ngọc Sĩ phụ trách • Gia Khánh review] Mẫu đại diện Khối Y Dược – Hà Nội (HMU). Ngọc Sĩ (Lô B) có thể tách riêng bản ghi Nghị định giảm 70% học phí chuyên ngành đặc thù ở Sprint 2."
   },
   {
     "slug": "dut-hoc-bong-tuyen-sinh-tan-sinh-vien-xuat-sac",
@@ -282,23 +400,43 @@
     "scope": "domestic_university",
     "provider_type": "university",
     "provider_name": "Trường Đại học Bách khoa – Đại học Đà Nẵng",
-    "university_codes": ["DDK"],
-    "university_names": ["Trường Đại học Bách khoa – Đại học Đà Nẵng"],
+    "university_codes": [
+      "DDK"
+    ],
+    "university_names": [
+      "Trường Đại học Bách khoa – Đại học Đà Nẵng"
+    ],
     "region": "hue_da_nang_mien_trung",
     "destination_country": "VN",
     "academic_year": "2025-2026",
-    "target_stage": ["lop_12", "tan_sinh_vien"],
-    "academic_fields": ["ky_thuat_cong_nghe"],
-    "applicable_majors": ["ALL"],
+    "target_stage": [
+      "lop_12",
+      "tan_sinh_vien"
+    ],
+    "academic_fields": [
+      "ky_thuat_cong_nghe"
+    ],
+    "applicable_majors": [
+      "ALL"
+    ],
     "scholarship_type": "dau_vao_tsv",
-    "target_tags": ["hsg_quoc_gia_tinh", "thu_khoa", "diem_thi_thpt_cao"],
-    "education_level": ["dai_hoc"],
+    "target_tags": [
+      "hsg_quoc_gia_tinh",
+      "thu_khoa",
+      "diem_thi_thpt_cao"
+    ],
+    "education_level": [
+      "dai_hoc"
+    ],
     "value_type": "range",
     "currency": "VND",
     "value_min_vnd": 10000000,
     "value_max_vnd": 40000000,
     "tuition_coverage_pct": null,
-    "benefits": ["tien_mat", "hoc_phi"],
+    "benefits": [
+      "tien_mat",
+      "hoc_phi"
+    ],
     "value_tiers": [
       {
         "tier_name": "Thí sinh đạt giải Quốc tế / Nhất, Nhì, Ba HSG Quốc gia",
@@ -324,25 +462,36 @@
       "other_language": null,
       "hsg_level": "quoc_gia",
       "requires_financial_need": false,
-      "allowed_provinces": ["ALL"],
+      "allowed_provinces": [
+        "ALL"
+      ],
       "score_note": "Xét tự động dựa trên danh sách trúng tuyển thẳng và điểm đầu vào cao nhất"
     },
     "renewal_condition": null,
     "obligation_commitment": null,
-    "required_documents": ["Giấy báo trúng tuyển", "Bản sao công chứng Giấy chứng nhận giải thưởng"],
+    "required_documents": [
+      "Giấy báo trúng tuyển",
+      "Bản sao công chứng Giấy chứng nhận giải thưởng"
+    ],
     "application_method": "auto_on_admission",
     "open_date": null,
     "deadline_date": null,
     "is_recurring": true,
     "status": "annual_reference",
     "short_description": "Học bổng khen thưởng đầu vào hàng năm của ĐH Bách khoa Đà Nẵng dành cho học sinh giỏi Quốc gia và Thủ khoa trúng tuyển.",
-    "keywords": ["dut", "ddk", "bach khoa da nang", "thu khoa", "hsg quoc gia"],
+    "keywords": [
+      "dut",
+      "ddk",
+      "bach khoa da nang",
+      "thu khoa",
+      "hsg quoc gia"
+    ],
     "source_url": "https://tuyensinh.dut.udn.vn/",
     "source_type": "official_website",
-    "verified_by": "Gia Khanh",
+    "verified_by": "Ngọc Sĩ",
     "verified_at": "2026-12-31",
     "review_status": "verified",
-    "verification_notes": "Mẫu đại diện Khối Kỹ thuật – Huế/Đà Nẵng (DUT)."
+    "verification_notes": "[Lô A: Gia Khánh thu thập • Ngọc Sĩ review] Mẫu đại diện Khối Kỹ thuật – Huế/Đà Nẵng (DUT)."
   },
   {
     "slug": "hce-hoc-bong-tan-sinh-vien-diem-thi-thpt",
@@ -350,23 +499,40 @@
     "scope": "domestic_university",
     "provider_type": "university",
     "provider_name": "Trường Đại học Kinh tế – Đại học Huế",
-    "university_codes": ["DHK"],
-    "university_names": ["Trường Đại học Kinh tế – Đại học Huế"],
+    "university_codes": [
+      "DHK"
+    ],
+    "university_names": [
+      "Trường Đại học Kinh tế – Đại học Huế"
+    ],
     "region": "hue_da_nang_mien_trung",
     "destination_country": "VN",
     "academic_year": "2025-2026",
-    "target_stage": ["lop_12", "tan_sinh_vien"],
-    "academic_fields": ["kinh_te_quan_ly"],
-    "applicable_majors": ["ALL"],
+    "target_stage": [
+      "lop_12",
+      "tan_sinh_vien"
+    ],
+    "academic_fields": [
+      "kinh_te_quan_ly"
+    ],
+    "applicable_majors": [
+      "ALL"
+    ],
     "scholarship_type": "dau_vao_tsv",
-    "target_tags": ["diem_thi_thpt_cao"],
-    "education_level": ["dai_hoc"],
+    "target_tags": [
+      "diem_thi_thpt_cao"
+    ],
+    "education_level": [
+      "dai_hoc"
+    ],
     "value_type": "tuition_percentage",
     "currency": "VND",
     "value_min_vnd": 4000000,
     "value_max_vnd": 10000000,
     "tuition_coverage_pct": 100,
-    "benefits": ["hoc_phi"],
+    "benefits": [
+      "hoc_phi"
+    ],
     "value_tiers": [
       {
         "tier_name": "Mức 100% học phí học kỳ I",
@@ -392,25 +558,35 @@
       "other_language": null,
       "hsg_level": null,
       "requires_financial_need": false,
-      "allowed_provinces": ["ALL"],
+      "allowed_provinces": [
+        "ALL"
+      ],
       "score_note": "Tính điểm 3 môn thi THPT theo tổ hợp trúng tuyển, không tính điểm ưu tiên khu vực/đối tượng"
     },
     "renewal_condition": null,
     "obligation_commitment": null,
-    "required_documents": ["Xét tự động trên dữ liệu điểm trúng tuyển khi nhập học"],
+    "required_documents": [
+      "Xét tự động trên dữ liệu điểm trúng tuyển khi nhập học"
+    ],
     "application_method": "auto_on_admission",
     "open_date": null,
     "deadline_date": null,
     "is_recurring": true,
     "status": "annual_reference",
     "short_description": "Chính sách miễn 50%–100% học phí kỳ đầu cho tân sinh viên ĐH Kinh tế Huế đạt điểm thi THPT cao.",
-    "keywords": ["hce", "dhk", "kinh te hue", "dai hoc hue", "tan sinh vien"],
+    "keywords": [
+      "hce",
+      "dhk",
+      "kinh te hue",
+      "dai hoc hue",
+      "tan sinh vien"
+    ],
     "source_url": "https://tuyensinh.hce.edu.vn/",
     "source_type": "official_website",
-    "verified_by": "Gia Khanh",
+    "verified_by": "Gia Khánh",
     "verified_at": "2026-12-31",
     "review_status": "verified",
-    "verification_notes": "Mẫu đại diện Khối Kinh tế – Huế/Đà Nẵng (HCE)."
+    "verification_notes": "[Lô B: Ngọc Sĩ phụ trách • Gia Khánh review] Mẫu đại diện Khối Kinh tế – Huế/Đà Nẵng (HCE)."
   },
   {
     "slug": "dhs-chinh-sach-nghi-dinh-116-va-hoc-bong-khuyen-hoc-su-pham-hue",
@@ -418,23 +594,44 @@
     "scope": "domestic_university",
     "provider_type": "government_policy",
     "provider_name": "Ngân sách Nhà nước & Quỹ học bổng đối tác tại Trường ĐH Sư phạm – ĐH Huế",
-    "university_codes": ["DHS"],
-    "university_names": ["Trường Đại học Sư phạm – Đại học Huế"],
+    "university_codes": [
+      "DHS"
+    ],
+    "university_names": [
+      "Trường Đại học Sư phạm – Đại học Huế"
+    ],
     "region": "hue_da_nang_mien_trung",
     "destination_country": "VN",
     "academic_year": "2025-2026",
-    "target_stage": ["lop_12", "tan_sinh_vien", "sinh_vien_dai_hoc"],
-    "academic_fields": ["su_pham_giao_duc"],
-    "applicable_majors": ["Cac nganh dao tao giao vien he chinh quy"],
+    "target_stage": [
+      "lop_12",
+      "tan_sinh_vien",
+      "sinh_vien_dai_hoc"
+    ],
+    "academic_fields": [
+      "su_pham_giao_duc"
+    ],
+    "applicable_majors": [
+      "Cac nganh dao tao giao vien he chinh quy"
+    ],
     "scholarship_type": "chinh_sach_nha_nuoc",
-    "target_tags": ["nganh_dac_thu_uu_tien", "hoc_sinh_quang_tri", "dai_tra"],
-    "education_level": ["dai_hoc"],
+    "target_tags": [
+      "nganh_dac_thu_uu_tien",
+      "hoc_sinh_quang_tri",
+      "dai_tra"
+    ],
+    "education_level": [
+      "dai_hoc"
+    ],
     "value_type": "full_package",
     "currency": "VND",
     "value_min_vnd": 45000000,
     "value_max_vnd": 52000000,
     "tuition_coverage_pct": 100,
-    "benefits": ["hoc_phi", "sinh_hoat_phi"],
+    "benefits": [
+      "hoc_phi",
+      "sinh_hoat_phi"
+    ],
     "value_tiers": [
       {
         "tier_name": "Chế độ Nghị định 116 (Ngành đào tạo giáo viên)",
@@ -460,25 +657,35 @@
       "other_language": null,
       "hsg_level": null,
       "requires_financial_need": false,
-      "allowed_provinces": ["ALL"],
+      "allowed_provinces": [
+        "ALL"
+      ],
       "score_note": "Áp dụng cho thí sinh trúng tuyển các ngành đào tạo giáo viên trong chỉ tiêu được giao"
     },
     "renewal_condition": "Đảm bảo kết quả học tập, rèn luyện theo quy chế đào tạo tín chỉ của Đại học Huế.",
     "obligation_commitment": "Cam kết công tác trong ngành giáo dục sau khi tốt nghiệp tối thiểu gấp 2 lần thời gian hưởng hỗ trợ theo Nghị định 116; nếu vi phạm phải bồi hoàn kinh phí.",
-    "required_documents": ["Đơn đề nghị hưởng và cam kết bồi hoàn kinh phí theo mẫu Nghị định 116 khi nhập học"],
+    "required_documents": [
+      "Đơn đề nghị hưởng và cam kết bồi hoàn kinh phí theo mẫu Nghị định 116 khi nhập học"
+    ],
     "application_method": "offline_school_ctsv",
     "open_date": null,
     "deadline_date": null,
     "is_recurring": true,
     "status": "annual_reference",
     "short_description": "Chính sách hỗ trợ 100% học phí và sinh hoạt phí hàng tháng cho sinh viên sư phạm tại ĐH Sư phạm Huế – lựa chọn rất phổ biến của học sinh Quảng Trị.",
-    "keywords": ["dhs", "su pham hue", "nghi dinh 116", "dai hoc hue", "quang tri"],
+    "keywords": [
+      "dhs",
+      "su pham hue",
+      "nghi dinh 116",
+      "dai hoc hue",
+      "quang tri"
+    ],
     "source_url": "https://dhsphue.edu.vn/",
     "source_type": "official_website",
-    "verified_by": "Gia Khanh",
+    "verified_by": "Ngọc Sĩ",
     "verified_at": "2026-12-31",
     "review_status": "draft",
-    "verification_notes": "Mẫu đại diện Khối Sư phạm – Huế/Đà Nẵng (DHS). Thành viên Cụm Sư phạm gắn thêm link hướng dẫn nộp hồ sơ NĐ 116 trên dhsphue.edu.vn."
+    "verification_notes": "[Lô B: Ngọc Sĩ phụ trách • Gia Khánh review] Mẫu đại diện Khối Sư phạm – Huế/Đà Nẵng (DHS). Ngọc Sĩ (Lô B) gắn thêm link hướng dẫn nộp hồ sơ NĐ 116 trên dhsphue.edu.vn."
   },
   {
     "slug": "hue-ump-hoc-bong-kkht-va-quy-ho-tro-sinh-vien-y-duoc-hue",
@@ -486,23 +693,43 @@
     "scope": "domestic_university",
     "provider_type": "university",
     "provider_name": "Trường Đại học Y – Dược, Đại học Huế & Mạng lưới Cựu sinh viên / Quỹ đối tác",
-    "university_codes": ["DHY"],
-    "university_names": ["Trường Đại học Y – Dược, Đại học Huế"],
+    "university_codes": [
+      "DHY"
+    ],
+    "university_names": [
+      "Trường Đại học Y – Dược, Đại học Huế"
+    ],
     "region": "hue_da_nang_mien_trung",
     "destination_country": "VN",
     "academic_year": "2025-2026",
-    "target_stage": ["tan_sinh_vien", "sinh_vien_dai_hoc"],
-    "academic_fields": ["y_duoc_suc_khoe"],
-    "applicable_majors": ["ALL"],
+    "target_stage": [
+      "tan_sinh_vien",
+      "sinh_vien_dai_hoc"
+    ],
+    "academic_fields": [
+      "y_duoc_suc_khoe"
+    ],
+    "applicable_majors": [
+      "ALL"
+    ],
     "scholarship_type": "khuyen_khich_ht",
-    "target_tags": ["gpa_dai_hoc_cao", "hoan_canh_kho_khan", "hoc_sinh_quang_tri"],
-    "education_level": ["dai_hoc"],
+    "target_tags": [
+      "gpa_dai_hoc_cao",
+      "hoan_canh_kho_khan",
+      "hoc_sinh_quang_tri"
+    ],
+    "education_level": [
+      "dai_hoc"
+    ],
     "value_type": "range",
     "currency": "VND",
     "value_min_vnd": 5000000,
     "value_max_vnd": 25000000,
     "tuition_coverage_pct": 100,
-    "benefits": ["hoc_phi", "tien_mat"],
+    "benefits": [
+      "hoc_phi",
+      "tien_mat"
+    ],
     "value_tiers": [
       {
         "tier_name": "Học bổng Khuyến khích học tập (Khá / Giỏi / Xuất sắc)",
@@ -528,25 +755,35 @@
       "other_language": null,
       "hsg_level": null,
       "requires_financial_need": false,
-      "allowed_provinces": ["ALL"],
+      "allowed_provinces": [
+        "ALL"
+      ],
       "score_note": "Xét điểm học tập và rèn luyện theo học kỳ cho KKHT; ưu tiên gia cảnh khó khăn cho học bổng tài trợ"
     },
     "renewal_condition": "Xét định kỳ hàng học kỳ hoặc năm học dựa trên kết quả thực tế.",
     "obligation_commitment": null,
-    "required_documents": ["Xét tự động (với KKHT) hoặc nộp đơn + minh chứng hoàn cảnh qua Phòng CTSV (với học bổng tài trợ)"],
+    "required_documents": [
+      "Xét tự động (với KKHT) hoặc nộp đơn + minh chứng hoàn cảnh qua Phòng CTSV (với học bổng tài trợ)"
+    ],
     "application_method": "offline_school_ctsv",
     "open_date": null,
     "deadline_date": null,
     "is_recurring": true,
     "status": "annual_reference",
     "short_description": "Hệ thống học bổng KKHT và quỹ cựu sinh viên Y khoa Huế đồng hành cùng sinh viên ngành sức khỏe khu vực miền Trung.",
-    "keywords": ["hue-ump", "dhy", "y duoc hue", "cuu sinh vien y khoa hue", "kkht"],
+    "keywords": [
+      "hue-ump",
+      "dhy",
+      "y duoc hue",
+      "cuu sinh vien y khoa hue",
+      "kkht"
+    ],
     "source_url": "https://huemed-univ.edu.vn/",
     "source_type": "official_website",
-    "verified_by": "Gia Khanh",
+    "verified_by": "Ngọc Sĩ",
     "verified_at": "2026-12-31",
     "review_status": "draft",
-    "verification_notes": "Mẫu đại diện Khối Y Dược – Huế/Đà Nẵng (Hue-UMP). Thành viên Cụm Y Dược đính kèm link chuyên mục Học bổng trên huemed-univ.edu.vn."
+    "verification_notes": "[Lô B: Ngọc Sĩ phụ trách • Gia Khánh review] Mẫu đại diện Khối Y Dược – Huế/Đà Nẵng (Hue-UMP). Ngọc Sĩ (Lô B) đính kèm link chuyên mục Học bổng trên huemed-univ.edu.vn."
   },
   {
     "slug": "hcmut-hoc-bong-cuu-sinh-vien-bka-va-doanh-nghiep",
@@ -554,23 +791,44 @@
     "scope": "domestic_university",
     "provider_type": "enterprise_foundation",
     "provider_name": "Ban Đại diện Cựu SV Phú Thọ – Bách khoa (BKA) & Tập đoàn đối tác tại HCMUT",
-    "university_codes": ["QSB"],
-    "university_names": ["Trường Đại học Bách khoa – ĐHQG TP.HCM"],
+    "university_codes": [
+      "QSB"
+    ],
+    "university_names": [
+      "Trường Đại học Bách khoa – ĐHQG TP.HCM"
+    ],
     "region": "tphcm_mien_nam",
     "destination_country": "VN",
     "academic_year": "2025-2026",
-    "target_stage": ["tan_sinh_vien", "sinh_vien_dai_hoc"],
-    "academic_fields": ["ky_thuat_cong_nghe"],
-    "applicable_majors": ["ALL"],
+    "target_stage": [
+      "tan_sinh_vien",
+      "sinh_vien_dai_hoc"
+    ],
+    "academic_fields": [
+      "ky_thuat_cong_nghe"
+    ],
+    "applicable_majors": [
+      "ALL"
+    ],
     "scholarship_type": "doanh_nghiep_quy",
-    "target_tags": ["hoan_canh_kho_khan", "gpa_dai_hoc_cao", "thu_khoa", "ngoai_ngu_tot"],
-    "education_level": ["dai_hoc"],
+    "target_tags": [
+      "hoan_canh_kho_khan",
+      "gpa_dai_hoc_cao",
+      "thu_khoa",
+      "ngoai_ngu_tot"
+    ],
+    "education_level": [
+      "dai_hoc"
+    ],
     "value_type": "range",
     "currency": "VND",
     "value_min_vnd": 10000000,
     "value_max_vnd": 20000000,
     "tuition_coverage_pct": null,
-    "benefits": ["tien_mat", "hoc_phi"],
+    "benefits": [
+      "tien_mat",
+      "hoc_phi"
+    ],
     "value_tiers": [
       {
         "tier_name": "Học bổng Cựu sinh viên (Power On, Thắp sáng niềm tin, Tiếp sức tân SV...)",
@@ -596,25 +854,38 @@
       "other_language": null,
       "hsg_level": null,
       "requires_financial_need": false,
-      "allowed_provinces": ["ALL"],
+      "allowed_provinces": [
+        "ALL"
+      ],
       "score_note": "Đăng ký trực tuyến qua hệ thống CTSV của HCMUT và tham gia phỏng vấn với nhà tài trợ/cựu sinh viên"
     },
     "renewal_condition": "Một số chương trình như Power On đồng hành nhiều kỳ nếu sinh viên duy trì GPA và hoàn thành cam kết rèn luyện tiếng Anh/kỹ năng.",
     "obligation_commitment": null,
-    "required_documents": ["Đơn đăng ký online trên cổng CTSV HCMUT", "Bảng điểm / Giấy báo trúng tuyển", "Thư giới thiệu hoàn cảnh & mục tiêu"],
+    "required_documents": [
+      "Đơn đăng ký online trên cổng CTSV HCMUT",
+      "Bảng điểm / Giấy báo trúng tuyển",
+      "Thư giới thiệu hoàn cảnh & mục tiêu"
+    ],
     "application_method": "online_form",
     "open_date": null,
     "deadline_date": null,
     "is_recurring": true,
     "status": "annual_reference",
     "short_description": "Thế mạnh nổi bật của ĐH Bách khoa TP.HCM với quỹ học bổng và mentoring quy mô rất lớn từ cộng đồng cựu sinh viên BKA và tập đoàn đa quốc gia.",
-    "keywords": ["hcmut", "qsb", "bach khoa tphcm", "bka", "power on", "posco"],
+    "keywords": [
+      "hcmut",
+      "qsb",
+      "bach khoa tphcm",
+      "bka",
+      "power on",
+      "posco"
+    ],
     "source_url": "https://hcmut.edu.vn/",
     "source_type": "official_website",
-    "verified_by": "Gia Khanh",
+    "verified_by": "Gia Khánh",
     "verified_at": "2026-12-31",
     "review_status": "draft",
-    "verification_notes": "Mẫu đại diện Khối Kỹ thuật – TP.HCM (HCMUT). Thành viên Cụm Kỹ thuật cập nhật link trang Phòng CTSV HCMUT."
+    "verification_notes": "[Lô A: Gia Khánh thu thập • Ngọc Sĩ review] Mẫu đại diện Khối Kỹ thuật – TP.HCM (HCMUT). Gia Khánh (Lô A) cập nhật link trang Phòng CTSV HCMUT."
   },
   {
     "slug": "ueh-hoc-bong-tuyen-sinh-tan-sinh-vien",
@@ -622,23 +893,43 @@
     "scope": "domestic_university",
     "provider_type": "university",
     "provider_name": "Đại học Kinh tế TP. Hồ Chí Minh (UEH)",
-    "university_codes": ["KSA"],
-    "university_names": ["Đại học Kinh tế TP. Hồ Chí Minh"],
+    "university_codes": [
+      "KSA"
+    ],
+    "university_names": [
+      "Đại học Kinh tế TP. Hồ Chí Minh"
+    ],
     "region": "tphcm_mien_nam",
     "destination_country": "VN",
     "academic_year": "2025-2026",
-    "target_stage": ["lop_12", "tan_sinh_vien"],
-    "academic_fields": ["kinh_te_quan_ly", "ky_thuat_cong_nghe"],
-    "applicable_majors": ["ALL"],
+    "target_stage": [
+      "lop_12",
+      "tan_sinh_vien"
+    ],
+    "academic_fields": [
+      "kinh_te_quan_ly",
+      "ky_thuat_cong_nghe"
+    ],
+    "applicable_majors": [
+      "ALL"
+    ],
     "scholarship_type": "dau_vao_tsv",
-    "target_tags": ["diem_thi_thpt_cao", "hoc_ba_tot", "nganh_dac_thu_uu_tien"],
-    "education_level": ["dai_hoc"],
+    "target_tags": [
+      "diem_thi_thpt_cao",
+      "hoc_ba_tot",
+      "nganh_dac_thu_uu_tien"
+    ],
+    "education_level": [
+      "dai_hoc"
+    ],
     "value_type": "tuition_percentage",
     "currency": "VND",
     "value_min_vnd": 7500000,
     "value_max_vnd": 22500000,
     "tuition_coverage_pct": 100,
-    "benefits": ["hoc_phi"],
+    "benefits": [
+      "hoc_phi"
+    ],
     "value_tiers": [
       {
         "tier_name": "Học bổng Xuất sắc",
@@ -669,25 +960,35 @@
       "other_language": null,
       "hsg_level": null,
       "requires_financial_need": false,
-      "allowed_provinces": ["ALL"],
+      "allowed_provinces": [
+        "ALL"
+      ],
       "score_note": "Xét điểm đầu vào không tính điểm ưu tiên theo hạn ngạch suất của từng chương trình"
     },
     "renewal_condition": null,
     "obligation_commitment": null,
-    "required_documents": ["Xét tự động từ kết quả trúng tuyển đầu vào"],
+    "required_documents": [
+      "Xét tự động từ kết quả trúng tuyển đầu vào"
+    ],
     "application_method": "auto_on_admission",
     "open_date": null,
     "deadline_date": null,
     "is_recurring": true,
     "status": "annual_reference",
     "short_description": "Quỹ học bổng tuyển sinh quy mô lớn của UEH trao tự động cho tân sinh viên điểm cao, có ưu đãi đặc biệt cho khối ngành công nghệ số.",
-    "keywords": ["ueh", "ksa", "kinh te tphcm", "hoc bong tuyen sinh", "tan sinh vien"],
+    "keywords": [
+      "ueh",
+      "ksa",
+      "kinh te tphcm",
+      "hoc bong tuyen sinh",
+      "tan sinh vien"
+    ],
     "source_url": "https://tuyensinh.ueh.edu.vn/",
     "source_type": "official_website",
-    "verified_by": "Gia Khanh",
+    "verified_by": "Ngọc Sĩ",
     "verified_at": "2026-12-31",
     "review_status": "draft",
-    "verification_notes": "Mẫu đại diện Khối Kinh tế – TP.HCM (UEH)."
+    "verification_notes": "[Lô B: Ngọc Sĩ phụ trách • Gia Khánh review] Mẫu đại diện Khối Kinh tế – TP.HCM (UEH)."
   },
   {
     "slug": "hcmue-hoc-bong-phat-trien-tai-nang-va-nghi-dinh-116",
@@ -695,23 +996,47 @@
     "scope": "domestic_university",
     "provider_type": "university",
     "provider_name": "Trường Đại học Sư phạm TP. Hồ Chí Minh (HCMUE) & Ngân sách Nhà nước / Đối tác",
-    "university_codes": ["SPS"],
-    "university_names": ["Trường Đại học Sư phạm TP. Hồ Chí Minh"],
+    "university_codes": [
+      "SPS"
+    ],
+    "university_names": [
+      "Trường Đại học Sư phạm TP. Hồ Chí Minh"
+    ],
     "region": "tphcm_mien_nam",
     "destination_country": "VN",
     "academic_year": "2025-2026",
-    "target_stage": ["lop_12", "tan_sinh_vien", "sinh_vien_dai_hoc"],
-    "academic_fields": ["su_pham_giao_duc", "da_nganh"],
-    "applicable_majors": ["ALL"],
+    "target_stage": [
+      "lop_12",
+      "tan_sinh_vien",
+      "sinh_vien_dai_hoc"
+    ],
+    "academic_fields": [
+      "su_pham_giao_duc",
+      "da_nganh"
+    ],
+    "applicable_majors": [
+      "ALL"
+    ],
     "scholarship_type": "tai_nang",
-    "target_tags": ["hsg_quoc_gia_tinh", "thu_khoa", "gpa_dai_hoc_cao", "nganh_dac_thu_uu_tien"],
-    "education_level": ["dai_hoc"],
+    "target_tags": [
+      "hsg_quoc_gia_tinh",
+      "thu_khoa",
+      "gpa_dai_hoc_cao",
+      "nganh_dac_thu_uu_tien"
+    ],
+    "education_level": [
+      "dai_hoc"
+    ],
     "value_type": "range",
     "currency": "VND",
     "value_min_vnd": 5000000,
     "value_max_vnd": 50000000,
     "tuition_coverage_pct": 100,
-    "benefits": ["hoc_phi", "sinh_hoat_phi", "tien_mat"],
+    "benefits": [
+      "hoc_phi",
+      "sinh_hoat_phi",
+      "tien_mat"
+    ],
     "value_tiers": [
       {
         "tier_name": "Học bổng Phát triển tài năng & Học bổng đối tác (AEON Nhật Bản, TFA...)",
@@ -737,25 +1062,35 @@
       "other_language": null,
       "hsg_level": null,
       "requires_financial_need": false,
-      "allowed_provinces": ["ALL"],
+      "allowed_provinces": [
+        "ALL"
+      ],
       "score_note": "Phân biệt rõ quyền lợi dành riêng cho ngành đào tạo giáo viên (NĐ 116) và học bổng mở cho cả ngành ngoài sư phạm"
     },
     "renewal_condition": "Đạt chuẩn học lực và rèn luyện hàng kỳ theo quy chế của trường.",
     "obligation_commitment": "Chỉ áp dụng cam kết công tác ngành giáo dục đối với sinh viên đăng ký thụ hưởng Nghị định 116; các học bổng tài năng/AEON không ràng buộc.",
-    "required_documents": ["Hồ sơ xét học bổng theo thông báo Phòng CTCT&HSSV HCMUE"],
+    "required_documents": [
+      "Hồ sơ xét học bổng theo thông báo Phòng CTCT&HSSV HCMUE"
+    ],
     "application_method": "offline_school_ctsv",
     "open_date": null,
     "deadline_date": null,
     "is_recurring": true,
     "status": "annual_reference",
     "short_description": "Kết hợp chế độ Nghị định 116 cho ngành sư phạm cùng các gói học bổng phát triển tài năng và AEON Nhật Bản cho sinh viên ĐH Sư phạm TP.HCM.",
-    "keywords": ["hcmue", "sps", "su pham tphcm", "aeon", "nghi dinh 116"],
+    "keywords": [
+      "hcmue",
+      "sps",
+      "su pham tphcm",
+      "aeon",
+      "nghi dinh 116"
+    ],
     "source_url": "https://hcmue.edu.vn/",
     "source_type": "official_website",
-    "verified_by": "Gia Khanh",
+    "verified_by": "Ngọc Sĩ",
     "verified_at": "2026-12-31",
     "review_status": "draft",
-    "verification_notes": "Mẫu đại diện Khối Sư phạm – TP.HCM (HCMUE). Minh họa trường Sư phạm có cả ngành Sư phạm và ngành Ngoài sư phạm."
+    "verification_notes": "[Lô B: Ngọc Sĩ phụ trách • Gia Khánh review] Mẫu đại diện Khối Sư phạm – TP.HCM (HCMUE). Minh họa trường Sư phạm có cả ngành Sư phạm và ngành Ngoài sư phạm."
   },
   {
     "slug": "ump-hoc-bong-tan-sinh-vien-va-ho-tro-hoc-phi-y-duoc-tphcm",
@@ -763,23 +1098,45 @@
     "scope": "domestic_university",
     "provider_type": "university",
     "provider_name": "Đại học Y Dược TP. Hồ Chí Minh (UMP) & Các quỹ học bổng đồng hành",
-    "university_codes": ["YDS"],
-    "university_names": ["Đại học Y Dược TP. Hồ Chí Minh"],
+    "university_codes": [
+      "YDS"
+    ],
+    "university_names": [
+      "Đại học Y Dược TP. Hồ Chí Minh"
+    ],
     "region": "tphcm_mien_nam",
     "destination_country": "VN",
     "academic_year": "2025-2026",
-    "target_stage": ["lop_12", "tan_sinh_vien", "sinh_vien_dai_hoc"],
-    "academic_fields": ["y_duoc_suc_khoe"],
-    "applicable_majors": ["ALL"],
+    "target_stage": [
+      "lop_12",
+      "tan_sinh_vien",
+      "sinh_vien_dai_hoc"
+    ],
+    "academic_fields": [
+      "y_duoc_suc_khoe"
+    ],
+    "applicable_majors": [
+      "ALL"
+    ],
     "scholarship_type": "dau_vao_tsv",
-    "target_tags": ["thu_khoa", "diem_thi_thpt_cao", "hoan_canh_kho_khan", "gpa_dai_hoc_cao"],
-    "education_level": ["dai_hoc"],
+    "target_tags": [
+      "thu_khoa",
+      "diem_thi_thpt_cao",
+      "hoan_canh_kho_khan",
+      "gpa_dai_hoc_cao"
+    ],
+    "education_level": [
+      "dai_hoc"
+    ],
     "value_type": "tuition_percentage",
     "currency": "VND",
     "value_min_vnd": 15000000,
     "value_max_vnd": 80000000,
     "tuition_coverage_pct": 100,
-    "benefits": ["hoc_phi", "tien_mat"],
+    "benefits": [
+      "hoc_phi",
+      "tien_mat"
+    ],
     "value_tiers": [
       {
         "tier_name": "Học bổng Tân sinh viên xuất sắc / Thủ khoa",
@@ -805,25 +1162,36 @@
       "other_language": null,
       "hsg_level": null,
       "requires_financial_need": false,
-      "allowed_provinces": ["ALL"],
+      "allowed_provinces": [
+        "ALL"
+      ],
       "score_note": "Xét điểm đầu vào cao cho học bổng Tân SV hoặc nộp hồ sơ hoàn cảnh khó khăn đầu năm học tại Phòng CTSV UMP"
     },
     "renewal_condition": "Các năm tiếp theo sinh viên xét Học bổng KKHT hoặc học bổng tài trợ theo kết quả từng năm học.",
     "obligation_commitment": null,
-    "required_documents": ["Giấy báo trúng tuyển / Bảng điểm", "Đơn xin học bổng & xác nhận hoàn cảnh khó khăn (với diện hỗ trợ tài chính)"],
+    "required_documents": [
+      "Giấy báo trúng tuyển / Bảng điểm",
+      "Đơn xin học bổng & xác nhận hoàn cảnh khó khăn (với diện hỗ trợ tài chính)"
+    ],
     "application_method": "offline_school_ctsv",
     "open_date": null,
     "deadline_date": null,
     "is_recurring": true,
     "status": "annual_reference",
     "short_description": "Chính sách học bổng đầu vào và hỗ trợ học phí trọng điểm của ĐH Y Dược TP.HCM giúp giảm áp lực học phí tự chủ cho sinh viên ngành Y – Dược.",
-    "keywords": ["ump", "yds", "y duoc tphcm", "hoc bong y khoa", "sen hong"],
+    "keywords": [
+      "ump",
+      "yds",
+      "y duoc tphcm",
+      "hoc bong y khoa",
+      "sen hong"
+    ],
     "source_url": "https://ump.edu.vn/",
     "source_type": "official_website",
-    "verified_by": "Gia Khanh",
+    "verified_by": "Ngọc Sĩ",
     "verified_at": "2026-12-31",
     "review_status": "draft",
-    "verification_notes": "Mẫu đại diện Khối Y Dược – TP.HCM (UMP). Thành viên Cụm Y Dược đối chiếu tỷ lệ trích quỹ học bổng trong Đề án tuyển sinh UMP mới nhất."
+    "verification_notes": "[Lô B: Ngọc Sĩ phụ trách • Gia Khánh review] Mẫu đại diện Khối Y Dược – TP.HCM (UMP). Ngọc Sĩ (Lô B) đối chiếu tỷ lệ trích quỹ học bổng trong Đề án tuyển sinh UMP mới nhất."
   },
   {
     "slug": "fpt-hoc-bong-tai-nang-toan-khoa-lop-12",
@@ -831,23 +1199,45 @@
     "scope": "domestic_university",
     "provider_type": "university",
     "provider_name": "Trường Đại học FPT",
-    "university_codes": ["FPT"],
-    "university_names": ["Trường Đại học FPT"],
+    "university_codes": [
+      "FPT"
+    ],
+    "university_names": [
+      "Trường Đại học FPT"
+    ],
     "region": "toan_quoc",
     "destination_country": "VN",
     "academic_year": "2026-2027",
-    "target_stage": ["lop_12", "tan_sinh_vien"],
-    "academic_fields": ["ky_thuat_cong_nghe", "kinh_te_quan_ly", "da_nganh"],
-    "applicable_majors": ["ALL"],
+    "target_stage": [
+      "lop_12",
+      "tan_sinh_vien"
+    ],
+    "academic_fields": [
+      "ky_thuat_cong_nghe",
+      "kinh_te_quan_ly",
+      "da_nganh"
+    ],
+    "applicable_majors": [
+      "ALL"
+    ],
     "scholarship_type": "tai_nang",
-    "target_tags": ["hsg_quoc_gia_tinh", "hoc_ba_tot", "hoat_dong_ngoai_khoa", "diem_thi_thpt_cao"],
-    "education_level": ["dai_hoc"],
+    "target_tags": [
+      "hsg_quoc_gia_tinh",
+      "hoc_ba_tot",
+      "hoat_dong_ngoai_khoa",
+      "diem_thi_thpt_cao"
+    ],
+    "education_level": [
+      "dai_hoc"
+    ],
     "value_type": "tuition_percentage",
     "currency": "VND",
     "value_min_vnd": 140000000,
     "value_max_vnd": 290000000,
     "tuition_coverage_pct": 100,
-    "benefits": ["hoc_phi"],
+    "benefits": [
+      "hoc_phi"
+    ],
     "value_tiers": [
       {
         "tier_name": "Học bổng 100% học phí toàn khóa",
@@ -873,25 +1263,38 @@
       "other_language": null,
       "hsg_level": "tinh",
       "requires_financial_need": false,
-      "allowed_provinces": ["ALL"],
+      "allowed_provinces": [
+        "ALL"
+      ],
       "score_note": "Đạt chuẩn đầu vào SchoolRank của ĐH FPT và nộp hồ sơ tài năng hoặc dự thi học bổng ngay trong năm lớp 12"
     },
     "renewal_condition": "Đảm bảo tiến độ học tập và điểm trung bình/kỷ luật duy trì hàng năm theo quy chế học bổng ĐH FPT.",
     "obligation_commitment": null,
-    "required_documents": ["Đơn đăng ký học bổng", "Học bạ THPT / Chứng nhận SchoolRank", "Bài luận hoặc Video giới thiệu", "Minh chứng giải thưởng/hoạt động"],
+    "required_documents": [
+      "Đơn đăng ký học bổng",
+      "Học bạ THPT / Chứng nhận SchoolRank",
+      "Bài luận hoặc Video giới thiệu",
+      "Minh chứng giải thưởng/hoạt động"
+    ],
     "application_method": "separate_exam_dossier",
     "open_date": "2026-01-15",
     "deadline_date": "2026-05-31",
     "is_recurring": true,
     "status": "annual_reference",
     "short_description": "Học bổng 50%–100% học phí suốt 4 năm tại hệ thống ĐH FPT trên toàn quốc (có cơ sở Đà Nẵng gần Quảng Trị), mở xét sớm cho học sinh lớp 12.",
-    "keywords": ["fpt", "dai hoc fpt", "fpt da nang", "schoolrank", "lop 12"],
+    "keywords": [
+      "fpt",
+      "dai hoc fpt",
+      "fpt da nang",
+      "schoolrank",
+      "lop 12"
+    ],
     "source_url": "https://daihoc.fpt.edu.vn/",
     "source_type": "official_website",
-    "verified_by": "Gia Khanh",
+    "verified_by": "Ngọc Sĩ",
     "verified_at": "2026-12-31",
     "review_status": "verified",
-    "verification_notes": "Mẫu đại diện Trường Tư thục tiêu biểu #1 (ĐH FPT - đa cơ sở toàn quốc)."
+    "verification_notes": "[Lô A: Gia Khánh thu thập • Ngọc Sĩ review] Mẫu đại diện Trường Tư thục tiêu biểu #1 (ĐH FPT - đa cơ sở toàn quốc)."
   },
   {
     "slug": "vinuni-hoc-bong-tai-nang-merit-based",
@@ -899,23 +1302,47 @@
     "scope": "domestic_university",
     "provider_type": "university",
     "provider_name": "Trường Đại học VinUni (Tập đoàn Vingroup sáng lập)",
-    "university_codes": ["VIN"],
-    "university_names": ["Trường Đại học VinUni"],
+    "university_codes": [
+      "VIN"
+    ],
+    "university_names": [
+      "Trường Đại học VinUni"
+    ],
     "region": "ha_noi_mien_bac",
     "destination_country": "VN",
     "academic_year": "2026-2027",
-    "target_stage": ["lop_12", "tan_sinh_vien"],
-    "academic_fields": ["ky_thuat_cong_nghe", "kinh_te_quan_ly", "y_duoc_suc_khoe", "da_nganh"],
-    "applicable_majors": ["ALL"],
+    "target_stage": [
+      "lop_12",
+      "tan_sinh_vien"
+    ],
+    "academic_fields": [
+      "ky_thuat_cong_nghe",
+      "kinh_te_quan_ly",
+      "y_duoc_suc_khoe",
+      "da_nganh"
+    ],
+    "applicable_majors": [
+      "ALL"
+    ],
     "scholarship_type": "tai_nang",
-    "target_tags": ["hsg_quoc_gia_tinh", "ngoai_ngu_tot", "hoat_dong_ngoai_khoa", "nu_sinh_stem"],
-    "education_level": ["dai_hoc"],
+    "target_tags": [
+      "hsg_quoc_gia_tinh",
+      "ngoai_ngu_tot",
+      "hoat_dong_ngoai_khoa",
+      "nu_sinh_stem"
+    ],
+    "education_level": [
+      "dai_hoc"
+    ],
     "value_type": "tuition_percentage",
     "currency": "VND",
     "value_min_vnd": 1600000000,
     "value_max_vnd": 3200000000,
     "tuition_coverage_pct": 100,
-    "benefits": ["hoc_phi", "sinh_hoat_phi"],
+    "benefits": [
+      "hoc_phi",
+      "sinh_hoat_phi"
+    ],
     "value_tiers": [
       {
         "tier_name": "Học bổng Toàn phần 100% & Học bổng Chủ tịch",
@@ -941,25 +1368,39 @@
       "other_language": null,
       "hsg_level": null,
       "requires_financial_need": false,
-      "allowed_provinces": ["ALL"],
+      "allowed_provinces": [
+        "ALL"
+      ],
       "score_note": "Xét hồ sơ toàn diện AACC + phỏng vấn ngay trong các đợt tuyển sinh dành cho học sinh lớp 12"
     },
     "renewal_condition": "Duy trì điểm trung bình tích lũy (CGPA) hàng năm đạt ngưỡng quy định (thường từ 2.5 – 3.2/4.0 tùy mức học bổng) và đạt chuẩn rèn luyện.",
     "obligation_commitment": null,
-    "required_documents": ["Hồ sơ ứng tuyển trực tuyến VinUni", "Học bạ THPT", "Bài luận cá nhân", "Chứng chỉ IELTS/SAT & minh chứng ngoại khóa", "Thư giới thiệu"],
+    "required_documents": [
+      "Hồ sơ ứng tuyển trực tuyến VinUni",
+      "Học bạ THPT",
+      "Bài luận cá nhân",
+      "Chứng chỉ IELTS/SAT & minh chứng ngoại khóa",
+      "Thư giới thiệu"
+    ],
     "application_method": "online_form",
     "open_date": "2025-10-15",
     "deadline_date": "2026-05-15",
     "is_recurring": true,
     "status": "annual_reference",
     "short_description": "Học bổng tinh hoa 50%–100% học phí toàn khóa 4–6 năm tại VinUni dành cho học sinh lớp 12 xuất sắc toàn diện trên cả nước.",
-    "keywords": ["vinuni", "vin", "vingroup", "hoc bong toan phan", "aacc"],
+    "keywords": [
+      "vinuni",
+      "vin",
+      "vingroup",
+      "hoc bong toan phan",
+      "aacc"
+    ],
     "source_url": "https://vinuni.edu.vn/vi/hoc-phi-va-ho-tro-tai-chinh/",
     "source_type": "official_website",
-    "verified_by": "Gia Khanh",
+    "verified_by": "Ngọc Sĩ",
     "verified_at": "2026-12-31",
     "review_status": "verified",
-    "verification_notes": "Mẫu đại diện Trường Tư thục tiêu biểu #2 (VinUni)."
+    "verification_notes": "[Lô A: Gia Khánh thu thập • Ngọc Sĩ review] Mẫu đại diện Trường Tư thục tiêu biểu #2 (VinUni)."
   },
   {
     "slug": "quy-hoc-bong-tiep-suc-den-truong-quang-tri",
@@ -967,23 +1408,39 @@
     "scope": "domestic_external_fund",
     "provider_type": "enterprise_foundation",
     "provider_name": "Báo Tuổi Trẻ phối hợp Tỉnh đoàn Quảng Trị & các nhà tài trợ",
-    "university_codes": ["ALL"],
+    "university_codes": [
+      "ALL"
+    ],
     "university_names": [],
     "region": "toan_quoc",
     "destination_country": "VN",
     "academic_year": "2026-2027",
-    "target_stage": ["lop_12", "tan_sinh_vien"],
-    "academic_fields": ["da_nganh"],
-    "applicable_majors": ["ALL"],
+    "target_stage": [
+      "lop_12",
+      "tan_sinh_vien"
+    ],
+    "academic_fields": [
+      "da_nganh"
+    ],
+    "applicable_majors": [
+      "ALL"
+    ],
     "scholarship_type": "vuot_kho",
-    "target_tags": ["hoan_canh_kho_khan", "hoc_sinh_quang_tri"],
-    "education_level": ["dai_hoc"],
+    "target_tags": [
+      "hoan_canh_kho_khan",
+      "hoc_sinh_quang_tri"
+    ],
+    "education_level": [
+      "dai_hoc"
+    ],
     "value_type": "range",
     "currency": "VND",
     "value_min_vnd": 15000000,
     "value_max_vnd": 50000000,
     "tuition_coverage_pct": null,
-    "benefits": ["tien_mat"],
+    "benefits": [
+      "tien_mat"
+    ],
     "value_tiers": [
       {
         "tier_name": "Suất tiêu chuẩn",
@@ -1009,25 +1466,38 @@
       "other_language": null,
       "hsg_level": null,
       "requires_financial_need": true,
-      "allowed_provinces": ["quang_tri", "ALL"],
+      "allowed_provinces": [
+        "quang_tri",
+        "ALL"
+      ],
       "score_note": "Áp dụng cho tân sinh viên trúng tuyển mọi trường ĐH/CĐ trên toàn quốc"
     },
     "renewal_condition": "Riêng suất đặc biệt 50 triệu/4 năm cần báo cáo kết quả học tập hàng năm cho ban tổ chức.",
     "obligation_commitment": null,
-    "required_documents": ["Đơn đăng ký trực tuyến", "Tâm thư tự thuật hoàn cảnh", "Giấy báo trúng tuyển", "Xác nhận hộ nghèo/khó khăn"],
+    "required_documents": [
+      "Đơn đăng ký trực tuyến",
+      "Tâm thư tự thuật hoàn cảnh",
+      "Giấy báo trúng tuyển",
+      "Xác nhận hộ nghèo/khó khăn"
+    ],
     "application_method": "online_form",
     "open_date": "2026-08-01",
     "deadline_date": "2026-09-25",
     "is_recurring": true,
     "status": "annual_reference",
     "short_description": "Học bổng quỹ xã hội tiêu biểu nhất dành cho tân sinh viên vượt khó Quảng Trị, không giới hạn trường Đại học theo học.",
-    "keywords": ["tiep suc den truong", "bao tuoi tre", "quang tri", "tan sinh vien"],
+    "keywords": [
+      "tiep suc den truong",
+      "bao tuoi tre",
+      "quang tri",
+      "tan sinh vien"
+    ],
     "source_url": "https://tiepsucdentruong.tuoitre.vn/",
     "source_type": "official_website",
-    "verified_by": "Gia Khanh",
+    "verified_by": "Ngọc Sĩ",
     "verified_at": "2026-12-31",
     "review_status": "verified",
-    "verification_notes": "Mẫu đối chứng Quỹ ngoài trường (university_codes = ['ALL'])."
+    "verification_notes": "[Lô A: Gia Khánh thu thập • Ngọc Sĩ review] Mẫu đối chứng Quỹ ngoài trường (university_codes = ['ALL'])."
   },
   {
     "slug": "quy-hoc-bong-vietseeds-tan-sinh-vien-vuot-kho",
@@ -1035,23 +1505,42 @@
     "scope": "domestic_external_fund",
     "provider_type": "enterprise_foundation",
     "provider_name": "Quỹ Học bổng VietSeeds (VietSeeds Foundation)",
-    "university_codes": ["ALL"],
+    "university_codes": [
+      "ALL"
+    ],
     "university_names": [],
     "region": "toan_quoc",
     "destination_country": "VN",
     "academic_year": "2026-2027",
-    "target_stage": ["lop_12", "tan_sinh_vien"],
-    "academic_fields": ["da_nganh"],
-    "applicable_majors": ["ALL"],
+    "target_stage": [
+      "lop_12",
+      "tan_sinh_vien"
+    ],
+    "academic_fields": [
+      "da_nganh"
+    ],
+    "applicable_majors": [
+      "ALL"
+    ],
     "scholarship_type": "doanh_nghiep_quy",
-    "target_tags": ["hoan_canh_kho_khan", "hoc_ba_tot", "hoat_dong_ngoai_khoa"],
-    "education_level": ["dai_hoc"],
+    "target_tags": [
+      "hoan_canh_kho_khan",
+      "hoc_ba_tot",
+      "hoat_dong_ngoai_khoa"
+    ],
+    "education_level": [
+      "dai_hoc"
+    ],
     "value_type": "range",
     "currency": "USD",
     "value_min_vnd": 30000000,
     "value_max_vnd": 38000000,
     "tuition_coverage_pct": null,
-    "benefits": ["hoc_phi", "sinh_hoat_phi", "mentoring_ky_nang"],
+    "benefits": [
+      "hoc_phi",
+      "sinh_hoat_phi",
+      "mentoring_ky_nang"
+    ],
     "value_tiers": [
       {
         "tier_name": "Khu vực Hà Nội & TP. Hồ Chí Minh",
@@ -1077,25 +1566,40 @@
       "other_language": null,
       "hsg_level": null,
       "requires_financial_need": true,
-      "allowed_provinces": ["ALL"],
+      "allowed_provinces": [
+        "ALL"
+      ],
       "score_note": "Áp dụng cho tân sinh viên theo học đại học tại 3 khu vực: Hà Nội, Huế và TP.HCM"
     },
     "renewal_condition": "Duy trì kết quả học tập đại học tốt và tham gia đầy đủ chương trình đào tạo kỹ năng, Mentoring hàng năm của VietSeeds.",
     "obligation_commitment": null,
-    "required_documents": ["Đơn ứng tuyển trực tuyến", "Bài luận cá nhân", "Học bạ THPT & giấy báo trúng tuyển", "Minh chứng thu nhập/hoàn cảnh gia đình"],
+    "required_documents": [
+      "Đơn ứng tuyển trực tuyến",
+      "Bài luận cá nhân",
+      "Học bạ THPT & giấy báo trúng tuyển",
+      "Minh chứng thu nhập/hoàn cảnh gia đình"
+    ],
     "application_method": "online_form",
     "open_date": "2026-07-15",
     "deadline_date": "2026-09-15",
     "is_recurring": true,
     "status": "annual_reference",
     "short_description": "Quỹ học bổng đồng hành toàn diện 4 năm rất nổi bật cho tân sinh viên vượt khó học tại Hà Nội, Huế và TP.HCM (gồm tài chính + Mentoring 1:1).",
-    "keywords": ["vietseeds", "quy doc lap", "mentoring", "tan sinh vien", "hue", "ha noi", "tphcm"],
+    "keywords": [
+      "vietseeds",
+      "quy doc lap",
+      "mentoring",
+      "tan sinh vien",
+      "hue",
+      "ha noi",
+      "tphcm"
+    ],
     "source_url": "https://vietseeds.org/",
     "source_type": "official_website",
-    "verified_by": "Gia Khanh",
+    "verified_by": "Ngọc Sĩ",
     "verified_at": "2026-12-31",
     "review_status": "verified",
-    "verification_notes": "Quỹ tổ chức độc lập tiêu biểu (đa tiền tệ USD + quyền lợi phi tài chính mentoring_ky_nang)."
+    "verification_notes": "[Lô A: Gia Khánh thu thập • Ngọc Sĩ review] Quỹ tổ chức độc lập tiêu biểu (đa tiền tệ USD + quyền lợi phi tài chính mentoring_ky_nang)."
   },
   {
     "slug": "quy-hoc-bong-viethope-vsdp-usp-tan-sinh-vien",
@@ -1103,23 +1607,41 @@
     "scope": "domestic_external_fund",
     "provider_type": "enterprise_foundation",
     "provider_name": "Tổ chức Giáo dục Phi lợi nhuận VietHope",
-    "university_codes": ["ALL"],
+    "university_codes": [
+      "ALL"
+    ],
     "university_names": [],
     "region": "toan_quoc",
     "destination_country": "VN",
     "academic_year": "2026-2027",
-    "target_stage": ["tan_sinh_vien"],
-    "academic_fields": ["da_nganh"],
-    "applicable_majors": ["ALL"],
+    "target_stage": [
+      "tan_sinh_vien"
+    ],
+    "academic_fields": [
+      "da_nganh"
+    ],
+    "applicable_majors": [
+      "ALL"
+    ],
     "scholarship_type": "doanh_nghiep_quy",
-    "target_tags": ["hoan_canh_kho_khan", "hoc_ba_tot", "hoat_dong_ngoai_khoa"],
-    "education_level": ["dai_hoc"],
+    "target_tags": [
+      "hoan_canh_kho_khan",
+      "hoc_ba_tot",
+      "hoat_dong_ngoai_khoa"
+    ],
+    "education_level": [
+      "dai_hoc"
+    ],
     "value_type": "full_package",
     "currency": "USD",
     "value_min_vnd": 25000000,
     "value_max_vnd": 37000000,
     "tuition_coverage_pct": null,
-    "benefits": ["tien_mat", "sinh_hoat_phi", "mentoring_ky_nang"],
+    "benefits": [
+      "tien_mat",
+      "sinh_hoat_phi",
+      "mentoring_ky_nang"
+    ],
     "value_tiers": [
       {
         "tier_name": "Gói hỗ trợ tài chính trực tiếp (USP)",
@@ -1145,25 +1667,40 @@
       "other_language": null,
       "hsg_level": null,
       "requires_financial_need": true,
-      "allowed_provinces": ["ALL"],
+      "allowed_provinces": [
+        "ALL"
+      ],
       "score_note": "Tuyển chọn theo danh sách các trường đại học đối tác tại Huế, TP.HCM, Cần Thơ hằng năm"
     },
     "renewal_condition": "Hoàn thành các hoạt động phát triển kỹ năng của VSDP và duy trì kết quả học tập tốt để nhận tiếp hỗ trợ các năm sau.",
     "obligation_commitment": null,
-    "required_documents": ["Đơn đăng ký trực tuyến VietHope", "Bài luận chia sẻ hoàn cảnh & mục tiêu", "Giấy báo trúng tuyển", "Minh chứng hoàn cảnh gia đình"],
+    "required_documents": [
+      "Đơn đăng ký trực tuyến VietHope",
+      "Bài luận chia sẻ hoàn cảnh & mục tiêu",
+      "Giấy báo trúng tuyển",
+      "Minh chứng hoàn cảnh gia đình"
+    ],
     "application_method": "online_form",
     "open_date": "2026-08-15",
     "deadline_date": "2026-10-15",
     "is_recurring": true,
     "status": "annual_reference",
     "short_description": "Chương trình học bổng và phát triển kỹ năng VSDP/USP của VietHope hỗ trợ tài chính kết hợp trại hè và hướng nghiệp cho tân sinh viên vượt khó.",
-    "keywords": ["viethope", "vsdp", "usp", "quy doc lap", "hue", "tphcm", "can tho"],
+    "keywords": [
+      "viethope",
+      "vsdp",
+      "usp",
+      "quy doc lap",
+      "hue",
+      "tphcm",
+      "can tho"
+    ],
     "source_url": "https://viethope.org/",
     "source_type": "official_website",
-    "verified_by": "Gia Khanh",
+    "verified_by": "Ngọc Sĩ",
     "verified_at": "2026-12-31",
     "review_status": "verified",
-    "verification_notes": "Quỹ tổ chức độc lập tiêu biểu có độ phủ lớn tại cụm Đại học Huế và TP.HCM."
+    "verification_notes": "[Lô A: Gia Khánh thu thập • Ngọc Sĩ review] Quỹ tổ chức độc lập tiêu biểu có độ phủ lớn tại cụm Đại học Huế và TP.HCM."
   },
   {
     "slug": "quy-hoc-bong-odon-vallet-hoc-sinh-sinh-vien-xuat-sac",
@@ -1171,23 +1708,43 @@
     "scope": "domestic_external_fund",
     "provider_type": "enterprise_foundation",
     "provider_name": "Quỹ Odon Vallet (Pháp) & Tổ chức Khoa học Gặp Gỡ Việt Nam",
-    "university_codes": ["ALL"],
+    "university_codes": [
+      "ALL"
+    ],
     "university_names": [],
     "region": "toan_quoc",
     "destination_country": "VN",
     "academic_year": "2025-2026",
-    "target_stage": ["lop_12", "sinh_vien_dai_hoc"],
-    "academic_fields": ["ky_thuat_cong_nghe", "da_nganh"],
-    "applicable_majors": ["ALL"],
+    "target_stage": [
+      "lop_12",
+      "sinh_vien_dai_hoc"
+    ],
+    "academic_fields": [
+      "ky_thuat_cong_nghe",
+      "da_nganh"
+    ],
+    "applicable_majors": [
+      "ALL"
+    ],
     "scholarship_type": "tai_nang",
-    "target_tags": ["hsg_quoc_gia_tinh", "gpa_dai_hoc_cao", "nghien_cuu_khoa_hoc"],
-    "education_level": ["thpt_lop_12", "dai_hoc", "sau_dai_hoc"],
+    "target_tags": [
+      "hsg_quoc_gia_tinh",
+      "gpa_dai_hoc_cao",
+      "nghien_cuu_khoa_hoc"
+    ],
+    "education_level": [
+      "thpt_lop_12",
+      "dai_hoc",
+      "sau_dai_hoc"
+    ],
     "value_type": "range",
     "currency": "VND",
     "value_min_vnd": 15000000,
     "value_max_vnd": 34000000,
     "tuition_coverage_pct": null,
-    "benefits": ["tien_mat"],
+    "benefits": [
+      "tien_mat"
+    ],
     "value_tiers": [
       {
         "tier_name": "Suất dành cho Sinh viên Đại học (từ năm 2) & Học viên Cao học",
@@ -1213,25 +1770,38 @@
       "other_language": null,
       "hsg_level": "tinh",
       "requires_financial_need": false,
-      "allowed_provinces": ["ALL"],
+      "allowed_provinces": [
+        "ALL"
+      ],
       "score_note": "Xét đề cử thông qua trường THPT Chuyên/Phòng CTSV các trường đại học lớn hoặc cổng Gặp Gỡ Việt Nam"
     },
     "renewal_condition": null,
     "obligation_commitment": null,
-    "required_documents": ["Đơn đăng ký theo mẫu Quỹ Vallet", "Bảng điểm học tập xác nhận của trường", "Minh chứng giải thưởng HSG / bài báo NCKH"],
+    "required_documents": [
+      "Đơn đăng ký theo mẫu Quỹ Vallet",
+      "Bảng điểm học tập xác nhận của trường",
+      "Minh chứng giải thưởng HSG / bài báo NCKH"
+    ],
     "application_method": "offline_school_ctsv",
     "open_date": "2026-04-01",
     "deadline_date": "2026-06-30",
     "is_recurring": true,
     "status": "annual_reference",
     "short_description": "Học bổng khoa học tư nhân quy mô lớn và uy tín bậc nhất tại Việt Nam dành cho học sinh THPT xuất sắc và sinh viên đại học có thành tích học tập – NCKH nổi bật.",
-    "keywords": ["odon vallet", "vallet", "gap go viet nam", "hoc sinh gioi", "nckh", "quang tri"],
+    "keywords": [
+      "odon vallet",
+      "vallet",
+      "gap go viet nam",
+      "hoc sinh gioi",
+      "nckh",
+      "quang tri"
+    ],
     "source_url": "https://www.fondationvallet.org/",
     "source_type": "official_website",
-    "verified_by": "Gia Khanh",
+    "verified_by": "Ngọc Sĩ",
     "verified_at": "2026-12-31",
     "review_status": "verified",
-    "verification_notes": "Mẫu quỹ độc lập đặc biệt: có 2 tầng đối tượng cả HS THPT lớp 12 lẫn Sinh viên ĐH từ năm 2."
+    "verification_notes": "[Lô A: Gia Khánh thu thập • Ngọc Sĩ review] Mẫu quỹ độc lập đặc biệt: có 2 tầng đối tượng cả HS THPT lớp 12 lẫn Sinh viên ĐH từ năm 2."
   },
   {
     "slug": "quy-hoc-bong-luong-van-can-toan-quoc",
@@ -1239,23 +1809,44 @@
     "scope": "domestic_external_fund",
     "provider_type": "enterprise_foundation",
     "provider_name": "Quỹ Hỗ trợ Tài năng Lương Văn Can (LVC Foundation)",
-    "university_codes": ["ALL"],
+    "university_codes": [
+      "ALL"
+    ],
     "university_names": [],
     "region": "toan_quoc",
     "destination_country": "VN",
     "academic_year": "2026-2027",
-    "target_stage": ["lop_12", "tan_sinh_vien", "sinh_vien_dai_hoc"],
-    "academic_fields": ["da_nganh"],
-    "applicable_majors": ["ALL"],
+    "target_stage": [
+      "lop_12",
+      "tan_sinh_vien",
+      "sinh_vien_dai_hoc"
+    ],
+    "academic_fields": [
+      "da_nganh"
+    ],
+    "applicable_majors": [
+      "ALL"
+    ],
     "scholarship_type": "doanh_nghiep_quy",
-    "target_tags": ["hoc_ba_tot", "gpa_dai_hoc_cao", "hoan_canh_kho_khan", "hoat_dong_ngoai_khoa"],
-    "education_level": ["dai_hoc"],
+    "target_tags": [
+      "hoc_ba_tot",
+      "gpa_dai_hoc_cao",
+      "hoan_canh_kho_khan",
+      "hoat_dong_ngoai_khoa"
+    ],
+    "education_level": [
+      "dai_hoc"
+    ],
     "value_type": "full_package",
     "currency": "VND",
     "value_min_vnd": 15000000,
     "value_max_vnd": 60000000,
     "tuition_coverage_pct": 100,
-    "benefits": ["hoc_phi", "sinh_hoat_phi", "mentoring_ky_nang"],
+    "benefits": [
+      "hoc_phi",
+      "sinh_hoat_phi",
+      "mentoring_ky_nang"
+    ],
     "value_tiers": [
       {
         "tier_name": "Học bổng Toàn phần Lương Văn Can",
@@ -1281,25 +1872,38 @@
       "other_language": null,
       "hsg_level": null,
       "requires_financial_need": false,
-      "allowed_provinces": ["ALL"],
+      "allowed_provinces": [
+        "ALL"
+      ],
       "score_note": "Tuyển chọn độc lập toàn quốc qua 3 vòng: hồ sơ trực tuyến, bài luận và phỏng vấn hội đồng Quỹ"
     },
     "renewal_condition": "Duy trì kết quả học tập đạt chuẩn và tham gia tích cực các lớp kỹ năng, hoạt động cộng đồng của Quỹ LVC để gia hạn hàng năm.",
     "obligation_commitment": null,
-    "required_documents": ["Hồ sơ đăng ký trực tuyến trên cổng LVC", "Bài luận cá nhân", "Học bạ / Bảng điểm ĐH", "Minh chứng hoạt động cộng đồng & hoàn cảnh gia đình"],
+    "required_documents": [
+      "Hồ sơ đăng ký trực tuyến trên cổng LVC",
+      "Bài luận cá nhân",
+      "Học bạ / Bảng điểm ĐH",
+      "Minh chứng hoạt động cộng đồng & hoàn cảnh gia đình"
+    ],
     "application_method": "online_form",
     "open_date": "2026-04-01",
     "deadline_date": "2026-06-15",
     "is_recurring": true,
     "status": "annual_reference",
     "short_description": "Quỹ học bổng tài năng uy tín toàn quốc dành cho cả học sinh lớp 12 lẫn sinh viên đại học, tài trợ đến 100% học phí, sinh hoạt phí và chương trình cố vấn.",
-    "keywords": ["luong van can", "lvc", "quy doc lap", "mentoring", "toan phan"],
+    "keywords": [
+      "luong van can",
+      "lvc",
+      "quy doc lap",
+      "mentoring",
+      "toan phan"
+    ],
     "source_url": "https://lvcfoundation.org.vn/",
     "source_type": "official_website",
-    "verified_by": "Gia Khanh",
+    "verified_by": "Ngọc Sĩ",
     "verified_at": "2026-12-31",
     "review_status": "verified",
-    "verification_notes": "Mẫu quỹ độc lập mở toàn quốc cho cả 3 nhóm đối tượng (Lớp 12, Tân SV, SV ĐH)."
+    "verification_notes": "[Lô A: Gia Khánh thu thập • Ngọc Sĩ review] Mẫu quỹ độc lập mở toàn quốc cho cả 3 nhóm đối tượng (Lớp 12, Tân SV, SV ĐH)."
   },
   {
     "slug": "quy-hoc-bong-nang-buoc-thu-khoa-bao-tien-phong",
@@ -1307,23 +1911,40 @@
     "scope": "domestic_external_fund",
     "provider_type": "enterprise_foundation",
     "provider_name": "Báo Tiền Phong & Quỹ Hỗ trợ Tài năng trẻ Việt Nam (TW Đoàn TNCS HCM)",
-    "university_codes": ["ALL"],
+    "university_codes": [
+      "ALL"
+    ],
     "university_names": [],
     "region": "toan_quoc",
     "destination_country": "VN",
     "academic_year": "2026-2027",
-    "target_stage": ["tan_sinh_vien"],
-    "academic_fields": ["da_nganh"],
-    "applicable_majors": ["ALL"],
+    "target_stage": [
+      "tan_sinh_vien"
+    ],
+    "academic_fields": [
+      "da_nganh"
+    ],
+    "applicable_majors": [
+      "ALL"
+    ],
     "scholarship_type": "vuot_kho",
-    "target_tags": ["thu_khoa", "hoan_canh_kho_khan", "diem_thi_thpt_cao"],
-    "education_level": ["dai_hoc"],
+    "target_tags": [
+      "thu_khoa",
+      "hoan_canh_kho_khan",
+      "diem_thi_thpt_cao"
+    ],
+    "education_level": [
+      "dai_hoc"
+    ],
     "value_type": "fixed_amount",
     "currency": "VND",
     "value_min_vnd": 10000000,
     "value_max_vnd": 10000000,
     "tuition_coverage_pct": null,
-    "benefits": ["tien_mat", "mentoring_ky_nang"],
+    "benefits": [
+      "tien_mat",
+      "mentoring_ky_nang"
+    ],
     "value_tiers": [
       {
         "tier_name": "Suất Học bổng Nâng bước Thủ khoa",
@@ -1344,25 +1965,38 @@
       "other_language": null,
       "hsg_level": null,
       "requires_financial_need": true,
-      "allowed_provinces": ["ALL"],
+      "allowed_provinces": [
+        "ALL"
+      ],
       "score_note": "Xét chọn kết hợp danh hiệu Thủ khoa/Top đầu điểm trúng tuyển với hoàn cảnh khó khăn thực tế"
     },
     "renewal_condition": null,
     "obligation_commitment": null,
-    "required_documents": ["Đơn đăng ký theo mẫu Báo Tiền Phong", "Tâm thư viết tay bắt buộc", "Giấy báo trúng tuyển / xác nhận thứ hạng đầu vào", "Xác nhận hoàn cảnh gia đình khó khăn"],
+    "required_documents": [
+      "Đơn đăng ký theo mẫu Báo Tiền Phong",
+      "Tâm thư viết tay bắt buộc",
+      "Giấy báo trúng tuyển / xác nhận thứ hạng đầu vào",
+      "Xác nhận hoàn cảnh gia đình khó khăn"
+    ],
     "application_method": "online_form",
     "open_date": "2026-10-01",
     "deadline_date": "2026-11-30",
     "is_recurring": true,
     "status": "annual_reference",
     "short_description": "Chương trình thường niên của Báo Tiền Phong & TW Đoàn tôn vinh và tiếp sức các tân thủ khoa, sinh viên điểm cao vượt khó trên cả nước.",
-    "keywords": ["nang buoc thu khoa", "bao tien phong", "thu khoa", "vuot kho", "tw doan"],
+    "keywords": [
+      "nang buoc thu khoa",
+      "bao tien phong",
+      "thu khoa",
+      "vuot kho",
+      "tw doan"
+    ],
     "source_url": "https://tienphong.vn/",
     "source_type": "official_website",
-    "verified_by": "Gia Khanh",
+    "verified_by": "Gia Khánh",
     "verified_at": "2026-12-31",
     "review_status": "verified",
-    "verification_notes": "Quỹ độc lập đặc thù: yêu cầu kết hợp Thủ khoa/Top đầu + hoàn cảnh khó khăn + tâm thư viết tay."
+    "verification_notes": "[Lô B: Ngọc Sĩ phụ trách • Gia Khánh review] Quỹ độc lập đặc thù: yêu cầu kết hợp Thủ khoa/Top đầu + hoàn cảnh khó khăn + tâm thư viết tay."
   },
   {
     "slug": "quy-hoc-bong-lawrence-s-ting-sinh-vien-dai-hoc",
@@ -1370,23 +2004,39 @@
     "scope": "domestic_external_fund",
     "provider_type": "enterprise_foundation",
     "provider_name": "Quỹ Hỗ trợ Cộng đồng Đinh Thiện Lý (Lawrence S. Ting Foundation)",
-    "university_codes": ["ALL"],
+    "university_codes": [
+      "ALL"
+    ],
     "university_names": [],
     "region": "toan_quoc",
     "destination_country": "VN",
     "academic_year": "2025-2026",
-    "target_stage": ["sinh_vien_dai_hoc"],
-    "academic_fields": ["da_nganh"],
-    "applicable_majors": ["ALL"],
+    "target_stage": [
+      "sinh_vien_dai_hoc"
+    ],
+    "academic_fields": [
+      "da_nganh"
+    ],
+    "applicable_majors": [
+      "ALL"
+    ],
     "scholarship_type": "doanh_nghiep_quy",
-    "target_tags": ["gpa_dai_hoc_cao", "hoan_canh_kho_khan", "hoat_dong_ngoai_khoa"],
-    "education_level": ["dai_hoc"],
+    "target_tags": [
+      "gpa_dai_hoc_cao",
+      "hoan_canh_kho_khan",
+      "hoat_dong_ngoai_khoa"
+    ],
+    "education_level": [
+      "dai_hoc"
+    ],
     "value_type": "fixed_amount",
     "currency": "VND",
     "value_min_vnd": 14000000,
     "value_max_vnd": 14000000,
     "tuition_coverage_pct": null,
-    "benefits": ["tien_mat"],
+    "benefits": [
+      "tien_mat"
+    ],
     "value_tiers": [
       {
         "tier_name": "Suất Học bổng Sinh viên Đại học Lawrence S. Ting",
@@ -1407,25 +2057,38 @@
       "other_language": null,
       "hsg_level": null,
       "requires_financial_need": true,
-      "allowed_provinces": ["ALL"],
+      "allowed_provinces": [
+        "ALL"
+      ],
       "score_note": "Đề cử và xét chọn thông qua Phòng Công tác Sinh viên của các trường đại học đối tác hàng năm"
     },
     "renewal_condition": "Giải ngân theo 2 đợt mỗi năm học, yêu cầu giữ vững thành tích học tập và rèn luyện ở học kỳ tiếp theo.",
     "obligation_commitment": null,
-    "required_documents": ["Đơn đăng ký theo mẫu Quỹ Đinh Thiện Lý", "Bảng điểm ĐH có xác nhận của trường", "Giấy xác nhận hoàn cảnh khó khăn", "Minh chứng hoạt động xã hội/tình nguyện"],
+    "required_documents": [
+      "Đơn đăng ký theo mẫu Quỹ Đinh Thiện Lý",
+      "Bảng điểm ĐH có xác nhận của trường",
+      "Giấy xác nhận hoàn cảnh khó khăn",
+      "Minh chứng hoạt động xã hội/tình nguyện"
+    ],
     "application_method": "offline_school_ctsv",
     "open_date": "2025-09-01",
     "deadline_date": "2025-10-20",
     "is_recurring": true,
     "status": "annual_reference",
     "short_description": "Học bổng thường niên uy tín của Quỹ Đinh Thiện Lý dành cho sinh viên đại học vượt khó học giỏi và năng nổ hoạt động cộng đồng.",
-    "keywords": ["lawrence s ting", "dinh thien ly", "lsts", "quy doc lap", "sinh vien"],
+    "keywords": [
+      "lawrence s ting",
+      "dinh thien ly",
+      "lsts",
+      "quy doc lap",
+      "sinh vien"
+    ],
     "source_url": "https://lsts.edu.vn/",
     "source_type": "official_website",
-    "verified_by": "Gia Khanh",
+    "verified_by": "Gia Khánh",
     "verified_at": "2026-12-31",
     "review_status": "verified",
-    "verification_notes": "Quỹ tổ chức độc lập phân bổ qua hệ thống Phòng CTSV các trường đại học trọng điểm trên cả nước."
+    "verification_notes": "[Lô B: Ngọc Sĩ phụ trách • Gia Khánh review] Quỹ tổ chức độc lập phân bổ qua hệ thống Phòng CTSV các trường đại học trọng điểm trên cả nước."
   },
   {
     "slug": "du-hoc-hoc-bong-chinh-phu-nhat-ban-mext-dai-hoc",
@@ -1438,18 +2101,40 @@
     "region": "quoc_te",
     "destination_country": "JP",
     "academic_year": "2026-2027",
-    "target_stage": ["lop_12", "tan_sinh_vien", "sinh_vien_dai_hoc"],
-    "academic_fields": ["ky_thuat_cong_nghe", "kinh_te_quan_ly", "y_duoc_suc_khoe", "da_nganh"],
-    "applicable_majors": ["ALL"],
+    "target_stage": [
+      "lop_12",
+      "tan_sinh_vien",
+      "sinh_vien_dai_hoc"
+    ],
+    "academic_fields": [
+      "ky_thuat_cong_nghe",
+      "kinh_te_quan_ly",
+      "y_duoc_suc_khoe",
+      "da_nganh"
+    ],
+    "applicable_majors": [
+      "ALL"
+    ],
     "scholarship_type": "du_hoc",
-    "target_tags": ["hoc_ba_tot", "gpa_dai_hoc_cao", "ngoai_ngu_tot", "hsg_quoc_gia_tinh"],
-    "education_level": ["dai_hoc"],
+    "target_tags": [
+      "hoc_ba_tot",
+      "gpa_dai_hoc_cao",
+      "ngoai_ngu_tot",
+      "hsg_quoc_gia_tinh"
+    ],
+    "education_level": [
+      "dai_hoc"
+    ],
     "value_type": "full_package",
     "currency": "JPY",
     "value_min_vnd": 900000000,
     "value_max_vnd": 1200000000,
     "tuition_coverage_pct": 100,
-    "benefits": ["hoc_phi", "sinh_hoat_phi", "ve_may_bay"],
+    "benefits": [
+      "hoc_phi",
+      "sinh_hoat_phi",
+      "ve_may_bay"
+    ],
     "value_tiers": [
       {
         "tier_name": "Gói học bổng toàn phần MEXT bậc Đại học",
@@ -1470,24 +2155,36 @@
       "other_language": "Tiếng Anh hoặc Tiếng Nhật tốt để dự thi viết & phỏng vấn",
       "hsg_level": null,
       "requires_financial_need": false,
-      "allowed_provinces": ["ALL"],
+      "allowed_provinces": [
+        "ALL"
+      ],
       "score_note": "Thông báo sơ tuyển đăng công khai trên cổng icd.edu.vn và trang Đại sứ quán Nhật Bản"
     },
     "renewal_condition": "Đạt yêu cầu học tập, chuyên cần tại năm dự bị và suốt khóa đại học theo quy chế MEXT.",
     "obligation_commitment": null,
-    "required_documents": ["Đơn dự tuyển MEXT", "Học bạ THPT / Bảng điểm ĐH dịch công chứng", "Giấy khám sức khỏe theo mẫu", "Chứng chỉ ngoại ngữ (nếu có)"],
+    "required_documents": [
+      "Đơn dự tuyển MEXT",
+      "Học bạ THPT / Bảng điểm ĐH dịch công chứng",
+      "Giấy khám sức khỏe theo mẫu",
+      "Chứng chỉ ngoại ngữ (nếu có)"
+    ],
     "application_method": "via_embassy_org",
     "open_date": "2026-04-15",
     "deadline_date": "2026-05-30",
     "is_recurring": true,
     "status": "annual_reference",
     "short_description": "Mẫu đối chứng nhóm Học bổng Du học Chính phủ toàn phần dành cho học sinh lớp 12 và sinh viên năm đầu.",
-    "keywords": ["mext", "du hoc nhat ban", "icd", "hoc bong chinh phu"],
+    "keywords": [
+      "mext",
+      "du hoc nhat ban",
+      "icd",
+      "hoc bong chinh phu"
+    ],
     "source_url": "https://www.vn.emb-japan.go.jp/itpr_ja/vn_mext.html",
     "source_type": "gov_embassy_portal",
-    "verified_by": "Gia Khanh",
+    "verified_by": "Ngọc Sĩ",
     "verified_at": "2026-12-31",
     "review_status": "verified",
-    "verification_notes": "Mẫu đối chứng Học bổng Du học (đa tiền tệ JPY, university_codes rỗng)."
+    "verification_notes": "[Lô A: Gia Khánh thu thập • Ngọc Sĩ review] Mẫu đối chứng Học bổng Du học (đa tiền tệ JPY, university_codes rỗng)."
   }
 ]

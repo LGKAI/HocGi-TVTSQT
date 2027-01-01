@@ -1,6 +1,6 @@
 # BÁO CÁO RESEARCH DỮ LIỆU HỌC BỔNG THỰC TẾ (SPRINT 1)
 
-- **Đơn vị thực hiện:** Team Data (Lead: Gia Khánh) — Ban Dev TVTS Quảng Trị (`[TVTS.27] DEV`)
+- **Đơn vị thực hiện:** Team Data (**Gia Khánh** – Lead & **Ngọc Sĩ**) — Ban Dev TVTS Quảng Trị (`[TVTS.27] DEV`)
 - **Phạm vi khảo sát toàn diện (4 trụ cột nguồn):**
   1. **12 Trường ĐH Công lập** (Ma trận 3 Khu vực × 4 Khối ngành: Kỹ thuật – Kinh tế – Sư phạm – Y Dược)
   2. **02 Trường ĐH Tư thục tiêu biểu** (`FPT`, `VinUni`)

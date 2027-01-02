@@ -53,7 +53,7 @@
 - **Lời thoại gợi ý:**
   > "Để anh PM và Tiến Trình dễ hình dung và kiểm chứng thiết kế này chạy thực tế ra sao, bọn em đã dựng sẵn một bản mẫu CSDL mang tên **`SCHOLARSHIPS`** trên **SSMS 20** và nạp thử đủ 14 trường cùng 22 học bổng mẫu.
   > Như hình lược đồ bên trái, thiết kế gồm **3 bảng lõi và 2 bảng phụ**:
-  > 3 bảng lõi là `Universities`, `Scholarships` và bảng nối nhiều–nhiều `ScholarshipUniversities`.
+  > 3 bảng lõi là `Universities`, `Scholarships` (có sẵn 3 cột tùy chọn `DetailedDescription`, `ApplicationSteps`, `ApplyUrl` cho trang chi tiết và hướng dẫn nộp từng bước) và bảng nối nhiều–nhiều `ScholarshipUniversities`.
   > 2 bảng phụ là `ScholarshipValueTiers` (1–nhiều) lưu các bậc học bổng và `ScholarshipEligibility` (1–1) lưu điều kiện lọc.
   > Đây là bản Prototype đề xuất để Team Engineer tham khảo — khi triển khai thật trên hệ quản trị của `hocgi.vn`, Trình có thể giữ tách 5 bảng thuần SQL như thế này hoặc gộp 2 bảng phụ thành cột `JSONB` nếu dùng PostgreSQL."
 
@@ -72,7 +72,7 @@
 ### Slide 8 — Tổng quan Bộ 22 Bản ghi Mẫu Chính thống *(35 giây)*
 - **Mục tiêu:** Chứng minh độ phủ cân đối và chất lượng sạch của bộ dữ liệu mẫu.
 - **Lời thoại gợi ý:**
-  > "Về bộ dữ liệu mẫu bàn giao cho Team Engineer, bọn em đã chuẩn hóa hoàn chỉnh **22 bản ghi chính thống** gồm **14 trường Đại học**, **7 quỹ độc lập** và **1 học bổng du học MEXT**. Cả 22 bản ghi đều đã qua kiểm chứng chéo và đạt **0 lỗi**. Về độ phủ đối tượng, bộ mẫu bao quát đồng đều cả học sinh lớp 12 (14 mẫu), tân sinh viên (19 mẫu) và sinh viên đại học (13 mẫu), trong đó có 17 mẫu ghi rõ điều kiện duy trì và 3 mẫu có cảnh báo cam kết Nghị định 116."
+  > "Về bộ dữ liệu mẫu bàn giao cho Team Engineer, bọn em đã chuẩn hóa hoàn chỉnh **22 bản ghi chính thống** gồm **14 trường Đại học**, **7 quỹ độc lập** và **1 học bổng du học MEXT**. Cả 22 bản ghi đều đã qua kiểm chứng chéo và đạt **0 lỗi**. Về độ phủ đối tượng, bộ mẫu bao quát đồng đều cả học sinh lớp 12 (14 mẫu), tân sinh viên (19 mẫu) và sinh viên đại học (13 mẫu), trong đó có 17 mẫu ghi rõ điều kiện duy trì, 3 mẫu có cảnh báo cam kết Nghị định 116 và 13 mẫu thuộc nhóm tự nộp đơn đã điền sẵn mô tả sâu kèm hướng dẫn apply từng bước."
 
 ### Slide 9 — Danh mục Chi tiết 22 Học bổng Mẫu (JSON & CSV) *(35 giây)*
 - **Mục tiêu:** Điểm danh rõ từng trường, từng quỹ để mọi người thấy dữ liệu thật, không phải dữ liệu giả lập.
@@ -84,7 +84,7 @@
 - **Lời thoại gợi ý:**
   > "Vì thông tin học bổng liên quan trực tiếp đến định hướng của học sinh lớp 12 nên sai số liệu là rất nguy hiểm. Với quy mô 2 thành viên, bọn em thiết kế **quy trình kiểm chứng 2 cổng**:
   > Đầu tiên, chỉ thu thập từ **nguồn Cấp 1 đến Cấp 3** (văn bản pháp quy, Đề án tuyển sinh PDF, website trường/quỹ, fanpage chính thức) — cấm tuyệt đối nguồn blog trôi nổi.
-  > **Cổng 1** chạy tự động bằng script Python `validate_samples.py` để máy bắt 100% lỗi cấu trúc, kiểu dữ liệu, trùng khóa và độ dài hiển thị UI chỉ trong 1 giây.
+  > **Cổng 1** chạy tự động bằng script Python `validate_samples.py` để máy bắt 100% lỗi cấu trúc trên đủ 47 trường, kiểm tra kiểu dữ liệu, bộ Enum, URL (`source_url`, `apply_url`), trùng khóa và độ dài hiển thị UI chỉ trong 1 giây.
   > Sau khi qua Cổng 1 mới sang **Cổng 2**: hai thành viên kiểm duyệt chéo cho nhau, nguyên tắc là **không ai tự duyệt bài của mình**."
 
 ### Slide 11 — Bộ Tiêu chí Kiểm duyệt Ngữ nghĩa S-V-C-A *(40 giây)*
@@ -94,7 +94,7 @@
   > **S (Source):** Link còn sống, đúng năm học và gắn nhãn `annual_reference` nếu là học bổng thường niên chưa mở đợt mới.
   > **V (Value):** Đúng tiền tệ gốc và tuyệt đối không nhầm mức hỗ trợ 1 học kỳ thành toàn khóa.
   > **C (Conditions):** Đúng quy tắc điểm không ưu tiên, giới hạn chuyên ngành và ghi đủ cam kết Nghị định 116.
-  > **A (Application):** Đúng phương thức nộp và hồ sơ đặc thù.
+  > **A (Application):** Đúng phương thức nộp, đủ hồ sơ đặc thù, có hướng dẫn từng bước (`application_steps`) với nhóm tự nộp đơn và kiểm tra link `apply_url` (nếu tách riêng).
   > Bất kỳ bản ghi nào dính lỗi nghiêm trọng như sai số tiền, nhầm kỳ hạn hay thiếu cam kết bồi hoàn sẽ bị chặn lại ngay ở trạng thái nháp."
 
 ---
@@ -114,7 +114,7 @@
 - **Lời thoại gợi ý:**
   > "Để tuần sau cả 3 team chạy mượt và không bị lệch nhau, sau buổi họp hôm nay bọn em rất mong chốt sớm 2 nhóm đầu việc:
   > Với **Team Engineer (Tiến Trình):** Nhờ Trình xem lại lược đồ 5 bảng trên `scholarships_ssms.sql`, gửi giúp bọn em bảng mã trường/ngành hiện tại của `hocgi.vn` và chốt chuẩn định dạng file import lên Staging.
-  > Với **Team UX (Khánh Ly):** Rất mong khớp với Ly bộ lọc 5 nhóm, form gợi ý tối giản 5 câu dễ thao tác trên điện thoại, và thống nhất cách hiển thị nhãn *Tham khảo chu kỳ năm* cũng như hộp cảnh báo cam kết *Nghị định 116*."
+  > Với **Team UX (Khánh Ly):** Rất mong khớp với Ly bộ lọc 5 nhóm, form gợi ý tối giản 5 câu dễ thao tác trên điện thoại, cách trình bày trang chi tiết (mô tả sâu + hướng dẫn apply từng bước + nút nộp hồ sơ), cũng như nhãn *Tham khảo chu kỳ năm* và hộp cảnh báo cam kết *Nghị định 116*."
 
 ### Slide 14 — Phân công Công việc Team Data — Sprint 1 *(35 giây)*
 - **Mục tiêu:** Ghi nhận minh bạch đóng góp 50/50 của cả 2 thành viên trong Sprint 1.

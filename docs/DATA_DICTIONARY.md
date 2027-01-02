@@ -7,15 +7,22 @@
 
 ## 1. Kiến trúc Database Đề xuất cho Team Engineer (Tiến Trình)
 
-### 1.1. Thiết kế Bảng & Quan hệ (ERD Mapping)
-1. **Bảng chính `scholarships`:** Lưu định danh, nguồn cấp, phân loại lọc nhanh, giá trị quy đổi VNĐ, điều kiện duy trì/cam kết, phương thức nộp, thời hạn và thông tin QA.
-2. **Quan hệ `universities` ↔ `scholarships` (Linh hoạt, KHÔNG khóa cứng `university_id NOT NULL`):**
-   - Học bổng trường ĐH gắn 1 hoặc nhiều `university_id` (`BKA`, `DDK`, `DHK`...).
-   - 7 Quỹ độc lập (*VietSeeds, VietHope, Odon Vallet, Lương Văn Can, Tiếp sức đến trường, Nâng bước thủ khoa, Lawrence S. Ting*) áp dụng cho nhiều/mọi trường ĐH trong nước (`university_codes = ["ALL"]`).
-   - Học bổng Du học (*MEXT*) không gắn mã trường trong nước (`university_codes = []`).
-   - *Gợi ý SQL:* Bảng trung gian `scholarship_universities (scholarship_id, university_id)` + cột cờ `applies_to_all_domestic_universities BOOLEAN`.
-3. **Bậc thưởng (`value_tiers`) & Điều kiện cấu trúc (`eligibility_criteria`):**
-   - *Phương án khuyến nghị MVP (PostgreSQL / MongoDB):* Lưu dạng `JSONB` (hoặc tách bảng phụ `ScholarshipValueTiers` [1–N] & `ScholarshipEligibility` [1–1] nếu Engineer triển khai thuần quan hệ SQL — xem sẵn bản chạy thử T-SQL cho **SSMS 20** tại [database/scholarships_ssms.sql](../database/scholarships_ssms.sql), CSDL **`SCHOLARSHIPS`** nạp sẵn đủ 14 trường ĐH & 22 bản ghi mẫu Verified); đồng thời đánh **Index** trên các cột lọc tần suất cao: `(scope, region, status)`, `scholarship_type`, `target_stage` (GIN index), `academic_fields` (GIN index), `(value_min_vnd, value_max_vnd)`, `deadline_date`.
+### 1.1. Thiết kế Bảng & Quan hệ (ERD 3 Bảng Lõi + 2 Bảng Phụ — Đã Chạy Thật trên SSMS 20)
+
+![Lược đồ Database SCHOLARSHIPS trên SSMS 20](../database/db_diagram.png)
+
+*Lược đồ quan hệ 5 bảng tạo trực tiếp từ script [database/scholarships_ssms.sql](../database/scholarships_ssms.sql) trên SQL Server Management Studio 20 (CSDL `SCHOLARSHIPS`, đã nạp đủ 14 trường ĐH & 22 bản ghi Verified).*
+
+1. **3 Bảng Lõi (Quan hệ N–N linh hoạt, KHÔNG khóa cứng `university_id NOT NULL`):**
+   - **`Universities`** *(14 trường mẫu, mở rộng theo DB `hocgi.vn`)*: Lưu mã tuyển sinh Bộ GD&ĐT (`UniversityCode`), tên trường, khu vực, loại hình Công lập/Tư thục.
+   - **`Scholarships`** *(Bảng lõi trung tâm — 44 thuộc tính chuẩn hóa)*: Lưu định danh (`Slug` làm khóa Bulk Upsert), phạm vi `Scope`, cờ `AppliesToAllUnis`, khoảng giá trị VNĐ, thời hạn, điều kiện duy trì, cam kết công tác (Nghị định 116) và thông tin kiểm chứng QA.
+   - **`ScholarshipUniversities`** *(Bảng nối N–N)*: Gắn 1 trường cho học bổng nội bộ (`HUST, HCE...`), gắn N trường cho quỹ cụm trường (`VietHope`), và để 0 dòng kết hợp `AppliesToAllUnis = 1` cho 7 Quỹ độc lập toàn quốc (`VietSeeds, Odon Vallet, Tiếp sức...`) hoặc `0` cho Du học (`MEXT`).
+2. **2 Bảng Phụ (hoặc lưu dạng cột `JSONB` nếu Backend dùng PostgreSQL/MongoDB):**
+   - **`ScholarshipValueTiers` (1–N):** Lưu nhiều bậc thưởng trong 1 chương trình (VD: 50% / 70% / 100% học phí của FPT, VinUni, UEH).
+   - **`ScholarshipEligibility` (1–1):** Lưu điều kiện lọc có cấu trúc (`MinThptScore`, `ExcludesPriorityBonus`, `MinUniGpa4`, `IeltsMin`, `RequiresFinancialNeed`, `AllowedProvinces`, `TargetStages`, `AcademicFields`, `Benefits`).
+3. **Chiến lược Đánh Index Tối ưu Truy vấn:**
+   - **B-Tree Index** cho bộ lọc tần suất cao: `(Scope, Region, Status)`, `(ValueMinVND, ValueMaxVND)`, `(DeadlineDate)`.
+   - **GIN Index** (khi triển khai PostgreSQL `JSONB`/Array): `target_stage[]`, `academic_fields[]`, `eligibility_criteria`.
 
 ### 1.2. Bảng Tham chiếu Nhanh 22 Bản ghi Mẫu (Sprint 1)
 - **14 Trường ĐH (`domestic_university`):**

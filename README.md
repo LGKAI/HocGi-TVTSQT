@@ -6,7 +6,8 @@ Kho lưu trữ kết quả Research, Thiết kế Cấu trúc Dữ liệu (Schem
 - **Phối hợp Ban Dev:** Team Engineer (Lead: **Tiến Trình**) & Team UX / User Experiment (Lead: **Khánh Ly**)
 - **Website sản phẩm:** [hocgi.vn](https://hocgi.vn/)
 - **Checklist tiến độ chung (PM):** [Google Sheets Ban Dev](https://docs.google.com/spreadsheets/d/1CHCwGqnVPTX3k5uJVppNGqKeQx67Rg_U07v7DMU6P1c/edit)
-- **Slide báo cáo Sprint 1 (03/01):** [Bản PDF (`docs/Slide_HocGi_TVTSQT_Sprint1.pdf`)](docs/Slide_HocGi_TVTSQT_Sprint1.pdf)
+- **Slide báo cáo Sprint 1 (03/01):** [Bản PDF (`docs/SLIDE_SPRINT1.pdf`)](docs/SLIDE_SPRINT1.pdf)
+- **Lược đồ CSDL thực tế (SSMS 20):** [database/db_diagram.png](database/db_diagram.png) & [database/scholarships_ssms.sql](database/scholarships_ssms.sql)
 
 ---
 
@@ -20,11 +21,12 @@ HocGi-TVTSQT/
 │   ├── SPRINT1_RESEARCH_REPORT.md            # [Đầu ra Sprint 1] Báo cáo khảo sát 14 trường ĐH + 7 Quỹ độc lập + Du học
 │   ├── DATA_DICTIONARY.md                    # [Đầu ra Sprint 1] Đặc tả Schema v1.0, ERD & Indexing cho Team Engineer
 │   ├── VERIFICATION_CHECKLIST.md             # [Đầu ra Sprint 1] Checklist kiểm chứng 2 cổng (Auto-Gate & S-V-C-A 4 mắt)
-│   └── Slide_HocGi_TVTSQT_Sprint1.pdf        # Bản PDF bộ slide báo cáo Sprint 1 (xuất từ Canva)
+│   └── SLIDE_SPRINT1.pdf                     # Bản PDF bộ slide báo cáo Sprint 1 (15 trang, xuất từ Canva)
 ├── schemas/
 │   └── scholarship_schema_v1.json            # JSON Schema chuẩn hóa cấu trúc học bổng (v1.0 - 44 trường / 6 nhóm)
 ├── database/
-│   └── scholarships_ssms.sql                 # Prototype T-SQL (SSMS 20): tạo CSDL SCHOLARSHIPS, 5 bảng N–N (comment tiếng Việt) & nạp 22 mẫu Verified
+│   ├── scholarships_ssms.sql                 # Prototype T-SQL (SSMS 20): tạo CSDL SCHOLARSHIPS, 5 bảng N–N (comment tiếng Việt) & nạp 22 mẫu Verified
+│   └── db_diagram.png                        # Ảnh chụp Lược đồ Quan hệ thực tế 5 bảng từ SSMS 20 (CSDL SCHOLARSHIPS)
 ├── data/
 │   ├── raw_notes/
 │   │   └── school_research_template.md       # Phiếu ghi chép khảo sát dùng chung cho Trường ĐH & Quỹ độc lập

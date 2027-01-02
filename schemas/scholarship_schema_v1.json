@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "HocGiScholarshipSchemaV1",
-  "description": "Cấu trúc dữ liệu chuẩn cho học bổng trên hocgi.vn (Sprint 1 - Thiết kế từ ma trận 14 trường ĐH + Quỹ + Du học)",
+  "title": "HocGiScholarshipSchemaV1_1",
+  "description": "Cấu trúc dữ liệu chuẩn v1.1 (47 trường / 6 nhóm, gồm 3 trường tùy chọn mô tả chi tiết & hướng dẫn apply) cho học bổng trên hocgi.vn",
   "type": "object",
   "required": [
     "slug",
@@ -287,6 +287,15 @@
         "via_embassy_org"
       ]
     },
+    "application_steps": {
+      "type": ["array", "string", "null"],
+      "items": { "type": "string" },
+      "description": "Hướng dẫn nộp hồ sơ từng bước (Bước 1 -> Bước 2 -> Bước 3) dạng mảng hoặc Markdown; cho phép null với học bổng xét tự động"
+    },
+    "apply_url": {
+      "type": ["string", "null"],
+      "description": "Link trực tiếp tới form/cổng nộp hồ sơ khi khác source_url; nếu null thì giao diện mặc định dùng source_url"
+    },
     "open_date": {
       "type": ["string", "null"]
     },
@@ -308,6 +317,10 @@
     "short_description": {
       "type": "string",
       "maxLength": 240
+    },
+    "detailed_description": {
+      "type": ["string", "null"],
+      "description": "Mô tả chi tiết bối cảnh quỹ, tiêu chí ẩn hoặc lưu ý thực tế dạng Text/Markdown; cho phép null"
     },
     "keywords": {
       "type": "array",

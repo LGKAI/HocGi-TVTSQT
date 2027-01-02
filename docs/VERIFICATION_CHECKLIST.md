@@ -36,10 +36,10 @@ flowchart LR
 
 ### Cổng 1 (Automated Gate) — Máy tự động kiểm tra 100%
 Chạy lệnh `python scripts/validate_samples.py` bắt buộc báo **`[PASSED] 0 lỗi`** trước khi gửi người kia review:
-- [x] Đủ 44 trường (6 nhóm) theo `schemas/scholarship_schema_v1.json`, đúng kiểu dữ liệu và danh mục `enum`.
+- [x] Đủ 47 trường (6 nhóm, gồm 3 trường tùy chọn `NULL`) theo `schemas/scholarship_schema_v1.json`, đúng kiểu dữ liệu và danh mục `enum`.
 - [x] Không trùng `slug` (kebab-case), thỏa mãn `0 <= value_min_vnd <= value_max_vnd`, `tuition_coverage_pct` trong `0..100`.
 - [x] Giới hạn ký tự UI không làm vỡ Card Mobile (`title <= 140`, `value_display_text <= 110`, `short_description <= 240`).
-- [x] Ngày tháng chuẩn ISO `YYYY-MM-DD` và `source_url` đúng giao thức `https://`.
+- [x] Ngày tháng chuẩn ISO `YYYY-MM-DD`, `source_url` và `apply_url` (nếu khác `null`) đúng giao thức `https://`.
 
 ### Cổng 2 (Human Semantic Gate) — Khung Kiểm chứng S-V-C-A (8 tiêu chí trọng tâm)
 Người review chéo mở trực tiếp `source_url` và tick đủ **4 nhóm S-V-C-A**:
@@ -58,7 +58,7 @@ Người review chéo mở trực tiếp `source_url` và tick đủ **4 nhóm S
 
 #### [A] Application & Dossier — Phương thức Nộp & Hồ sơ Đặc thù
 - [ ] **A1.** Đúng `application_method`: phân biệt `auto_on_admission` (xét tự động khi trúng tuyển) với nhóm HS lớp 12 / Tân SV phải chủ động nộp đơn, thi hoặc phỏng vấn riêng trước `deadline_date`.
-- [ ] **A2.** Ghi đủ thành phần hồ sơ đặc thù bắt buộc trong `required_documents` (VD: *Tâm thư viết tay* của *Nâng bước thủ khoa*, bài luận/video của *FPT, VinUni, VietSeeds, Lương Văn Can*).
+- [ ] **A2.** Ghi đủ thành phần hồ sơ đặc thù bắt buộc trong `required_documents` (VD: *Tâm thư viết tay* của *Nâng bước thủ khoa*, bài luận/video của *FPT, VinUni, VietSeeds, Lương Văn Can*), bổ sung `application_steps` từng bước cho nhóm tự nộp đơn và kiểm tra `apply_url` (nếu tách riêng khỏi `source_url`) hoạt động bình thường.
 
 ---
 

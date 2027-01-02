@@ -1,4 +1,4 @@
-# ĐẶC TẢ CẤU TRÚC DỮ LIỆU HỌC BỔNG (DATA DICTIONARY — v1.0)
+# ĐẶC TẢ CẤU TRÚC DỮ LIỆU HỌC BỔNG (DATA DICTIONARY — v1.1)
 
 - **Đơn vị thiết kế:** Team Data (**Gia Khánh** – Lead & **Ngọc Sĩ**)
 - **Phối hợp chốt thiết kế (CN 03/01):** Team Engineer (Lead: **Tiến Trình**) & Team UX / User Experiment (Lead: **Khánh Ly**)
@@ -15,7 +15,7 @@
 
 1. **3 Bảng Lõi (Quan hệ N–N linh hoạt, KHÔNG khóa cứng `university_id NOT NULL`):**
    - **`Universities`** *(14 trường mẫu, mở rộng theo DB `hocgi.vn`)*: Lưu mã tuyển sinh Bộ GD&ĐT (`UniversityCode`), tên trường, khu vực, loại hình Công lập/Tư thục.
-   - **`Scholarships`** *(Bảng lõi trung tâm — 44 thuộc tính chuẩn hóa)*: Lưu định danh (`Slug` làm khóa Bulk Upsert), phạm vi `Scope`, cờ `AppliesToAllUnis`, khoảng giá trị VNĐ, thời hạn, điều kiện duy trì, cam kết công tác (Nghị định 116) và thông tin kiểm chứng QA.
+   - **`Scholarships`** *(Bảng lõi trung tâm — chuẩn hóa từ Schema v1.1 gồm 47 thuộc tính)*: Lưu định danh (`Slug` làm khóa Bulk Upsert), phạm vi `Scope`, cờ `AppliesToAllUnis`, khoảng giá trị VNĐ, thời hạn, điều kiện duy trì, cam kết công tác (Nghị định 116), **3 cột tùy chọn `NULL` cho trang chi tiết & hướng dẫn nộp (`DetailedDescription`, `ApplicationSteps`, `ApplyUrl`)** và thông tin kiểm chứng QA.
    - **`ScholarshipUniversities`** *(Bảng nối N–N)*: Gắn 1 trường cho học bổng nội bộ (`HUST, HCE...`), gắn N trường cho quỹ cụm trường (`VietHope`), và để 0 dòng kết hợp `AppliesToAllUnis = 1` cho 7 Quỹ độc lập toàn quốc (`VietSeeds, Odon Vallet, Tiếp sức...`) hoặc `0` cho Du học (`MEXT`).
 2. **2 Bảng Phụ (hoặc lưu dạng cột `JSONB` nếu Backend dùng PostgreSQL/MongoDB):**
    - **`ScholarshipValueTiers` (1–N):** Lưu nhiều bậc thưởng trong 1 chương trình (VD: 50% / 70% / 100% học phí của FPT, VinUni, UEH).
@@ -36,7 +36,7 @@
 
 ---
 
-## 2. Đặc tả Chi tiết 6 Nhóm Trường Dữ liệu (Tổng cộng 44 Trường)
+## 2. Đặc tả Chi tiết 6 Nhóm Trường Dữ liệu (Tổng cộng 47 Trường — 44 Lõi + 3 Tùy chọn `NULL`)
 
 ### Nhóm 1: Định danh, Đơn vị cấp & Khu vực
 
@@ -88,6 +88,8 @@
 | `obligation_commitment` | `string \| null` | Không | `"Cam kết công tác ngành giáo dục sau tốt nghiệp theo NĐ 116"` | Nghĩa vụ phục vụ hoặc bồi hoàn sau tốt nghiệp (`null` nếu không ràng buộc) |
 | `required_documents` | `array[string]` | Không | VD: `["Tâm thư viết tay", "Bài luận", "Xác nhận hộ nghèo"]` | Hồ sơ cần chuẩn bị |
 | `application_method` | `enum` | Có | `auto_on_admission` \| `online_form` \| `offline_school_ctsv` \| `separate_exam_dossier` \| `via_embassy_org` | Phân biệt xét tự động khi nhập học vs phải nộp đơn/thi/phỏng vấn riêng |
+| `application_steps` | `array[string] \| string \| null` | Không (`NULL`) | `["Bước 1: Tạo tài khoản...", "Bước 2: Nộp bài luận...", "Bước 3: Phỏng vấn..."]` | Hướng dẫn nộp hồ sơ từng bước (Markdown/JSON array). Ưu tiên điền cho nhóm tự nộp đơn; để `null` với học bổng xét tự động |
+| `apply_url` | `string \| null` | Không (`NULL`) | `"https://ctsv.hust.edu.vn/"` hoặc `null` | Link trực tiếp tới form/cổng nộp hồ sơ nếu khác `source_url` (link thông báo). Nếu `null`, giao diện mặc định dùng `source_url` |
 | `open_date` / `deadline_date` | `string \| null` | Không | `"YYYY-MM-DD"` | Thời gian mở đơn & hạn chót |
 | `is_recurring` | `boolean` | Có | `true` / `false` | Chương trình duy trì thường niên |
 | `status` | `enum` | Có | `open` \| `upcoming` \| `closed` \| `annual_reference` | `annual_reference`: Tham khảo chính thống năm gần nhất trong lúc chờ đợt mới |
@@ -97,6 +99,7 @@
 | Trường | Kiểu | Bắt buộc | Giá trị chuẩn / Ví dụ | Mục đích |
 | :--- | :--- | :---: | :--- | :--- |
 | `short_description` | `string` | Có | Mô tả ngắn 1–2 câu (≤ 240 ký tự) | Hiển thị tóm tắt trên trang danh sách |
+| `detailed_description` | `string \| null` | Không (`NULL`) | Văn bản Text/Markdown mô tả bối cảnh quỹ, tiêu chí ẩn, lưu ý thực tế | Mở rộng cho trang chi tiết các quỹ/học bổng phức tạp; để `null` nếu các khối cấu trúc đã đủ rõ |
 | `keywords` | `array[string]` | Không | `["vietseeds", "viethope", "vallet", "hust", "bka"]` | Tìm kiếm tức thì theo tên quỹ, mã trường, tên viết tắt |
 | `source_url` | `string` | Có | URL `https://...` chính thống | Link gốc bắt buộc để người dùng đối chiếu |
 | `source_type` | `enum` | Có | `official_website` \| `admission_scheme_pdf` \| `government_decree` \| `official_fanpage` \| `gov_embassy_portal` | Xếp hạng độ tin cậy nguồn |

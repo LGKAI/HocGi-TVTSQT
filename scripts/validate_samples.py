@@ -138,11 +138,31 @@ def validate_record(
                 f"[{label}] '{str_field}' dài {len(val)} ký tự (tối đa {max_len})"
             )
 
-    for opt_str_field in ("renewal_condition", "obligation_commitment"):
+    for opt_str_field in ("renewal_condition", "obligation_commitment", "detailed_description"):
         opt_val = rec.get(opt_str_field)
         if opt_val is not None and not isinstance(opt_val, str):
             errors.append(
                 f"[{label}] '{opt_str_field}' phải là chuỗi hoặc null"
+            )
+
+    steps = rec.get("application_steps")
+    if steps is not None:
+        if isinstance(steps, list):
+            for s_idx, step in enumerate(steps):
+                if not isinstance(step, str) or not step.strip():
+                    errors.append(
+                        f"[{label}] application_steps[{s_idx}] phải là chuỗi khác rỗng"
+                    )
+        elif not isinstance(steps, str):
+            errors.append(
+                f"[{label}] 'application_steps' phải là mảng chuỗi, chuỗi Markdown hoặc null"
+            )
+
+    apply_url = rec.get("apply_url")
+    if apply_url is not None:
+        if not isinstance(apply_url, str) or not is_valid_https_url(apply_url):
+            errors.append(
+                f"[{label}] 'apply_url' phải là URL hợp lệ hoặc null (hiện tại: '{apply_url}')"
             )
 
     tiers = rec.get("value_tiers", [])
@@ -215,6 +235,9 @@ def export_to_csv(records: list[dict], csv_path: Path) -> None:
         "duration",
         "tiers_count",
         "application_method",
+        "has_detailed_description",
+        "has_application_steps",
+        "apply_url",
         "deadline_date",
         "has_renewal_condition",
         "has_obligation_commitment",
@@ -252,6 +275,13 @@ def export_to_csv(records: list[dict], csv_path: Path) -> None:
                     "duration": r.get("duration", ""),
                     "tiers_count": len(r.get("value_tiers", [])),
                     "application_method": r.get("application_method", ""),
+                    "has_detailed_description": "Có"
+                    if r.get("detailed_description")
+                    else "Không",
+                    "has_application_steps": "Có"
+                    if r.get("application_steps")
+                    else "Không",
+                    "apply_url": r.get("apply_url") or "",
                     "deadline_date": r.get("deadline_date") or "",
                     "has_renewal_condition": "Có"
                     if r.get("renewal_condition")
@@ -277,6 +307,9 @@ def print_summary(records: list[dict]) -> None:
     uni_codes: set[str] = set()
     renewal_cnt = 0
     commitment_cnt = 0
+    detailed_cnt = 0
+    steps_cnt = 0
+    apply_url_cnt = 0
 
     for r in records:
         for st in r.get("target_stage", []):
@@ -290,6 +323,12 @@ def print_summary(records: list[dict]) -> None:
             renewal_cnt += 1
         if r.get("obligation_commitment"):
             commitment_cnt += 1
+        if r.get("detailed_description"):
+            detailed_cnt += 1
+        if r.get("application_steps"):
+            steps_cnt += 1
+        if r.get("apply_url"):
+            apply_url_cnt += 1
 
     print("=" * 72)
     print(" KẾT QUẢ KIỂM TRA BỘ DỮ LIỆU MẪU HỌC BỔNG (SPRINT 1 - HOCGI.VN)")
@@ -302,6 +341,7 @@ def print_summary(records: list[dict]) -> None:
     print(f"- Phân bổ theo Đối tượng       : {dict(stage_counts)}")
     print(f"- Phân bổ theo Loại học bổng   : {dict(type_counts)}")
     print(f"- Có điều kiện duy trì / cam kết: {renewal_cnt} duy trì | {commitment_cnt} cam kết công tác")
+    print(f"- Mô tả sâu / HD apply / Link  : {detailed_cnt} chi tiết | {steps_cnt} HD từng bước | {apply_url_cnt} apply_url riêng")
     print(f"- Trạng thái kiểm chứng        : {dict(review_counts)}")
     print("=" * 72)
 

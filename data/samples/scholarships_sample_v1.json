@@ -77,11 +77,18 @@
       "Giấy chứng nhận hộ nghèo/cận nghèo hoặc xác nhận hoàn cảnh khó khăn"
     ],
     "application_method": "online_form",
+    "application_steps": [
+      "Bước 1: Theo dõi thông báo mở đợt xét học bổng Trần Đại Nghĩa đầu mỗi học kỳ trên cổng CTSV HUST.",
+      "Bước 2: Khai báo thông tin trực tuyến trên hệ thống quản lý sinh viên (iCTSV) và tải lên sổ hộ nghèo/cận nghèo hoặc xác nhận hoàn cảnh khó khăn.",
+      "Bước 3: Hoàn tất xác nhận hồ sơ tại Khoa/Trường quản lý sinh viên và theo dõi danh sách xét duyệt công bố trên cổng CTSV."
+    ],
+    "apply_url": "https://ctsv.hust.edu.vn/",
     "open_date": null,
     "deadline_date": null,
     "is_recurring": true,
     "status": "annual_reference",
     "short_description": "Quỹ học bổng truyền thống tiêu biểu của ĐH Bách khoa Hà Nội hỗ trợ 50%–100% học phí cho tân sinh viên và sinh viên khó khăn học tốt.",
+    "detailed_description": "Quỹ học bổng Trần Đại Nghĩa do ĐH Bách khoa Hà Nội xây dựng từ nguồn tài trợ cựu sinh viên, doanh nghiệp và quỹ khuyến học nhằm bảo đảm không sinh viên nào phải bỏ học vì khó khăn kinh tế. Sinh viên thuộc hộ nghèo, cận nghèo hoặc gia đình gặp biến cố đột xuất cần nộp minh chứng mới nhất theo từng học kỳ; lưu ý không nhận trùng với các học bổng tài trợ toàn phần khác trong cùng kỳ.",
     "keywords": [
       "hust",
       "bka",
@@ -176,11 +183,14 @@
       "Nhà trường xét tự động từ dữ liệu điểm học tập và rèn luyện trên hệ thống"
     ],
     "application_method": "auto_on_admission",
+    "application_steps": null,
+    "apply_url": null,
     "open_date": null,
     "deadline_date": null,
     "is_recurring": true,
     "status": "annual_reference",
     "short_description": "Học bổng KKHT hàng kỳ tại ĐH Kinh tế Quốc dân với quy định rõ về số tín chỉ tối thiểu và điểm thi học phần lần đầu.",
+    "detailed_description": null,
     "keywords": [
       "neu",
       "kha",
@@ -274,11 +284,18 @@
       "Đơn đề nghị hưởng và cam kết bồi hoàn học phí, chi phí sinh hoạt (Mẫu theo Nghị định 116/2020/NĐ-CP và NĐ 60/2025/NĐ-CP)"
     ],
     "application_method": "offline_school_ctsv",
+    "application_steps": [
+      "Bước 1: Hoàn tất thủ tục xác nhận nhập học ngành đào tạo giáo viên tại Trường ĐH Sư phạm Hà Nội.",
+      "Bước 2: Tải mẫu Đơn đề nghị hưởng hỗ trợ và Cam kết phục vụ trong ngành giáo dục theo thông báo của Phòng CTSV HNUE.",
+      "Bước 3: Nộp hồ sơ bản cứng trực tiếp theo lịch tiếp nhận của Khoa/Phòng CTSV đầu khóa học và mở tài khoản ngân hàng nhận chi trả định kỳ."
+    ],
+    "apply_url": null,
     "open_date": null,
     "deadline_date": null,
     "is_recurring": true,
     "status": "annual_reference",
     "short_description": "Chính sách hỗ trợ đặc thù lớn nhất của Nhà nước cho sinh viên ngành đào tạo giáo viên tại ĐH Sư phạm Hà Nội, đi kèm cam kết công tác sau tốt nghiệp.",
+    "detailed_description": "Chính sách hỗ trợ theo Nghị định 116/2020/NĐ-CP chỉ áp dụng cho sinh viên trúng tuyển các ngành đào tạo giáo viên thuộc chỉ tiêu Bộ GD&ĐT giao hoặc chỉ tiêu đặt hàng của địa phương (không áp dụng cho các ngành cử nhân ngoài sư phạm). Sinh viên được tự nguyện lựa chọn đăng ký hoặc không đăng ký; nếu đăng ký bắt buộc ký cam kết công tác ngành giáo dục tối thiểu gấp 2 lần thời gian thụ hưởng, trường hợp vi phạm phải hoàn trả kinh phí cho Nhà nước.",
     "keywords": [
       "hnue",
       "sph",
@@ -374,11 +391,14 @@
       "Giấy xác nhận hoàn cảnh gia đình / thành tích NCKH"
     ],
     "application_method": "offline_school_ctsv",
+    "application_steps": null,
+    "apply_url": null,
     "open_date": null,
     "deadline_date": null,
     "is_recurring": true,
     "status": "annual_reference",
     "short_description": "Các nguồn học bổng đồng hành dài hạn (B.Braun, SympaMed, Cựu SV) giúp sinh viên ĐH Y Hà Nội trang trải chi phí trong lộ trình đào tạo 4–6 năm.",
+    "detailed_description": null,
     "keywords": [
       "hmu",
       "yhb",
@@ -474,11 +494,14 @@
       "Bản sao công chứng Giấy chứng nhận giải thưởng"
     ],
     "application_method": "auto_on_admission",
+    "application_steps": null,
+    "apply_url": null,
     "open_date": null,
     "deadline_date": null,
     "is_recurring": true,
     "status": "annual_reference",
     "short_description": "Học bổng khen thưởng đầu vào hàng năm của ĐH Bách khoa Đà Nẵng dành cho học sinh giỏi Quốc gia và Thủ khoa trúng tuyển.",
+    "detailed_description": null,
     "keywords": [
       "dut",
       "ddk",
@@ -569,11 +592,14 @@
       "Xét tự động trên dữ liệu điểm trúng tuyển khi nhập học"
     ],
     "application_method": "auto_on_admission",
+    "application_steps": null,
+    "apply_url": null,
     "open_date": null,
     "deadline_date": null,
     "is_recurring": true,
     "status": "annual_reference",
     "short_description": "Chính sách miễn 50%–100% học phí kỳ đầu cho tân sinh viên ĐH Kinh tế Huế đạt điểm thi THPT cao.",
+    "detailed_description": null,
     "keywords": [
       "hce",
       "dhk",
@@ -668,11 +694,18 @@
       "Đơn đề nghị hưởng và cam kết bồi hoàn kinh phí theo mẫu Nghị định 116 khi nhập học"
     ],
     "application_method": "offline_school_ctsv",
+    "application_steps": [
+      "Bước 1: Nhập học chính thức các ngành đào tạo giáo viên theo giấy báo trúng tuyển của Trường ĐH Sư phạm – ĐH Huế.",
+      "Bước 2: Điền Đơn đăng ký hưởng hỗ trợ tiền đóng học phí, chi phí sinh hoạt theo Nghị định 116 và xin xác nhận gia đình.",
+      "Bước 3: Nộp trực tiếp tại Phòng Công tác Sinh viên trong thời hạn quy định đầu năm nhất để lập danh sách chi trả."
+    ],
+    "apply_url": null,
     "open_date": null,
     "deadline_date": null,
     "is_recurring": true,
     "status": "annual_reference",
     "short_description": "Chính sách hỗ trợ 100% học phí và sinh hoạt phí hàng tháng cho sinh viên sư phạm tại ĐH Sư phạm Huế – lựa chọn rất phổ biến của học sinh Quảng Trị.",
+    "detailed_description": "Lựa chọn trọng điểm của đông đảo học sinh Quảng Trị theo học nhóm ngành đào tạo giáo viên tại Trường ĐH Sư phạm – ĐH Huế. Bên cạnh gói hỗ trợ 100% học phí và 3,63 triệu đồng/tháng sinh hoạt phí theo Nghị định 116, sinh viên còn có cơ hội xét thêm học bổng Khuyến khích học tập và các quỹ tài trợ quốc tế (Keidanren Nhật Bản, Nguyễn Trường Tộ). Cần đọc kỹ điều khoản cam kết công tác sau tốt nghiệp và quy định bồi hoàn trước khi ký đơn.",
     "keywords": [
       "dhs",
       "su pham hue",
@@ -766,11 +799,14 @@
       "Xét tự động (với KKHT) hoặc nộp đơn + minh chứng hoàn cảnh qua Phòng CTSV (với học bổng tài trợ)"
     ],
     "application_method": "offline_school_ctsv",
+    "application_steps": null,
+    "apply_url": null,
     "open_date": null,
     "deadline_date": null,
     "is_recurring": true,
     "status": "annual_reference",
     "short_description": "Hệ thống học bổng KKHT và quỹ cựu sinh viên Y khoa Huế đồng hành cùng sinh viên ngành sức khỏe khu vực miền Trung.",
+    "detailed_description": null,
     "keywords": [
       "hue-ump",
       "dhy",
@@ -867,11 +903,14 @@
       "Thư giới thiệu hoàn cảnh & mục tiêu"
     ],
     "application_method": "online_form",
+    "application_steps": null,
+    "apply_url": null,
     "open_date": null,
     "deadline_date": null,
     "is_recurring": true,
     "status": "annual_reference",
     "short_description": "Thế mạnh nổi bật của ĐH Bách khoa TP.HCM với quỹ học bổng và mentoring quy mô rất lớn từ cộng đồng cựu sinh viên BKA và tập đoàn đa quốc gia.",
+    "detailed_description": null,
     "keywords": [
       "hcmut",
       "qsb",
@@ -971,11 +1010,14 @@
       "Xét tự động từ kết quả trúng tuyển đầu vào"
     ],
     "application_method": "auto_on_admission",
+    "application_steps": null,
+    "apply_url": null,
     "open_date": null,
     "deadline_date": null,
     "is_recurring": true,
     "status": "annual_reference",
     "short_description": "Quỹ học bổng tuyển sinh quy mô lớn của UEH trao tự động cho tân sinh viên điểm cao, có ưu đãi đặc biệt cho khối ngành công nghệ số.",
+    "detailed_description": null,
     "keywords": [
       "ueh",
       "ksa",
@@ -1073,11 +1115,14 @@
       "Hồ sơ xét học bổng theo thông báo Phòng CTCT&HSSV HCMUE"
     ],
     "application_method": "offline_school_ctsv",
+    "application_steps": null,
+    "apply_url": null,
     "open_date": null,
     "deadline_date": null,
     "is_recurring": true,
     "status": "annual_reference",
     "short_description": "Kết hợp chế độ Nghị định 116 cho ngành sư phạm cùng các gói học bổng phát triển tài năng và AEON Nhật Bản cho sinh viên ĐH Sư phạm TP.HCM.",
+    "detailed_description": null,
     "keywords": [
       "hcmue",
       "sps",
@@ -1174,11 +1219,14 @@
       "Đơn xin học bổng & xác nhận hoàn cảnh khó khăn (với diện hỗ trợ tài chính)"
     ],
     "application_method": "offline_school_ctsv",
+    "application_steps": null,
+    "apply_url": null,
     "open_date": null,
     "deadline_date": null,
     "is_recurring": true,
     "status": "annual_reference",
     "short_description": "Chính sách học bổng đầu vào và hỗ trợ học phí trọng điểm của ĐH Y Dược TP.HCM giúp giảm áp lực học phí tự chủ cho sinh viên ngành Y – Dược.",
+    "detailed_description": null,
     "keywords": [
       "ump",
       "yds",
@@ -1277,11 +1325,18 @@
       "Minh chứng giải thưởng/hoạt động"
     ],
     "application_method": "separate_exam_dossier",
+    "application_steps": [
+      "Bước 1: Tra cứu điều kiện xét tuyển vào ĐH FPT (SchoolRank hoặc điểm thi THPT) và chọn hình thức Xét hồ sơ tài năng hoặc Thi học bổng.",
+      "Bước 2: Chuẩn bị hồ sơ gồm học bạ, minh chứng giải thưởng học thuật/văn hóa/thể thao và bài luận hoặc video giới thiệu bản thân.",
+      "Bước 3: Đăng ký và nộp hồ sơ trực tuyến trên cổng tuyển sinh ĐH FPT trước hạn chót, sau đó tham gia phỏng vấn hoặc kỳ thi học bổng theo lịch."
+    ],
+    "apply_url": "https://daihoc.fpt.edu.vn/",
     "open_date": "2026-01-15",
     "deadline_date": "2026-05-31",
     "is_recurring": true,
     "status": "annual_reference",
     "short_description": "Học bổng 50%–100% học phí suốt 4 năm tại hệ thống ĐH FPT trên toàn quốc (có cơ sở Đà Nẵng gần Quảng Trị), mở xét sớm cho học sinh lớp 12.",
+    "detailed_description": "Chương trình học bổng Nguyễn Văn Đạo / Tìm kiếm nhân tài của Trường ĐH FPT áp dụng cho tất cả các cơ sở đào tạo (gồm cơ sở Đà Nẵng rất thuận tiện cho học sinh Quảng Trị). Điểm quan trọng học sinh lớp 12 cần lưu ý là phải chủ động nộp hồ sơ hoặc đăng ký thi học bổng từ học kỳ 2 lớp 12 thay vì chờ sau kỳ thi tốt nghiệp THPT; học bổng có hiệu lực xuyên suốt chuyên ngành 4 năm nếu duy trì đúng tiến độ học tập.",
     "keywords": [
       "fpt",
       "dai hoc fpt",
@@ -1383,11 +1438,18 @@
       "Thư giới thiệu"
     ],
     "application_method": "online_form",
+    "application_steps": [
+      "Bước 1: Tạo tài khoản trên cổng tuyển sinh trực tuyến của VinUni ngay từ năm lớp 12 (ưu tiên nộp đợt Sớm để tối ưu cơ hội học bổng).",
+      "Bước 2: Hoàn thiện hồ sơ gồm học bạ THPT, chứng chỉ tiếng Anh (IELTS >= 6.5 hoặc tương đương), bài luận cá nhân, thư giới thiệu và minh chứng ngoại khóa.",
+      "Bước 3: Tham gia vòng phỏng vấn trực tiếp bằng tiếng Anh với Hội đồng tuyển sinh VinUni và nhận thư báo kết quả kèm mức học bổng."
+    ],
+    "apply_url": null,
     "open_date": "2025-10-15",
     "deadline_date": "2026-05-15",
     "is_recurring": true,
     "status": "annual_reference",
     "short_description": "Học bổng tinh hoa 50%–100% học phí toàn khóa 4–6 năm tại VinUni dành cho học sinh lớp 12 xuất sắc toàn diện trên cả nước.",
+    "detailed_description": "VinUni xét học bổng Tài năng (50%–100% học phí toàn khóa) song song với hồ sơ tuyển sinh theo 4 trụ cột AACC (Khả năng học thuật vượt trội, Khát vọng mãnh liệt, Tư duy sáng tạo và Bản lĩnh kiên cường). Ngoài ra, mọi sinh viên trúng tuyển hiện đều được Tập đoàn Vingroup hỗ trợ mặc định 35% học phí, nữ sinh nhóm ngành STEM có chính sách cộng thêm ưu đãi, và sinh viên khó khăn có thể nộp thêm gói Hỗ trợ tài chính (Financial Aid).",
     "keywords": [
       "vinuni",
       "vin",
@@ -1481,11 +1543,18 @@
       "Xác nhận hộ nghèo/khó khăn"
     ],
     "application_method": "online_form",
+    "application_steps": [
+      "Bước 1: Ngay sau khi có kết quả trúng tuyển ĐH/CĐ (tháng 8–9), chuẩn bị giấy báo trúng tuyển, thư tự thuật hoàn cảnh gia đình và xác nhận địa phương/Tỉnh đoàn.",
+      "Bước 2: Nộp hồ sơ trực tuyến tại cổng tiepsucdentruong.tuoitre.vn hoặc gửi qua Tỉnh đoàn Quảng Trị theo thông báo từng năm.",
+      "Bước 3: Phối hợp phóng viên Báo Tuổi Trẻ / cán bộ Tỉnh đoàn xác minh thực tế tại gia đình và tham dự lễ trao học bổng khu vực miền Trung."
+    ],
+    "apply_url": null,
     "open_date": "2026-08-01",
     "deadline_date": "2026-09-25",
     "is_recurring": true,
     "status": "annual_reference",
     "short_description": "Học bổng quỹ xã hội tiêu biểu nhất dành cho tân sinh viên vượt khó Quảng Trị, không giới hạn trường Đại học theo học.",
+    "detailed_description": "Chương trình do Báo Tuổi Trẻ khởi xướng phối hợp Tỉnh đoàn Quảng Trị và Câu lạc bộ Nghĩa tình Quảng Trị tổ chức thường niên, dành riêng cho tân sinh viên có hoàn cảnh đặc biệt khó khăn (mồ côi, hộ nghèo, cha mẹ bệnh nặng) vừa trúng tuyển đại học/cao đẳng. Không giới hạn trường theo học trên cả nước; các trường hợp nghị lực đặc biệt xuất sắc có cơ hội nhận suất 50 triệu đồng suốt 4 năm.",
     "keywords": [
       "tiep suc den truong",
       "bao tuoi tre",
@@ -1580,11 +1649,18 @@
       "Minh chứng thu nhập/hoàn cảnh gia đình"
     ],
     "application_method": "online_form",
+    "application_steps": [
+      "Bước 1: Theo dõi đợt mở đơn tuyển sinh (thường từ tháng 7–9 hàng năm) trên website vietseeds.org khi có kết quả thi THPT.",
+      "Bước 2: Điền đơn ứng tuyển trực tuyến gồm thông tin hoàn cảnh gia đình, kết quả học tập, giấy báo trúng tuyển (tại HN, Huế hoặc TP.HCM) và các câu hỏi tự luận.",
+      "Bước 3: Tham gia vòng thẩm định hoàn cảnh thực tế và phỏng vấn trực tiếp/trực tuyến cùng Hội đồng tuyển chọn VietSeeds."
+    ],
+    "apply_url": null,
     "open_date": "2026-07-15",
     "deadline_date": "2026-09-15",
     "is_recurring": true,
     "status": "annual_reference",
     "short_description": "Quỹ học bổng đồng hành toàn diện 4 năm rất nổi bật cho tân sinh viên vượt khó học tại Hà Nội, Huế và TP.HCM (gồm tài chính + Mentoring 1:1).",
+    "detailed_description": "VietSeeds là quỹ phi lợi nhuận tập trung trao cơ hội đại học bình đẳng cho tân sinh viên vượt khó theo học tại 3 địa bàn: Hà Nội, Huế và TP.HCM. Điểm khác biệt lớn nhất của VietSeeds là mô hình đồng hành toàn diện suốt 4 năm: bên cạnh tài trợ 1.200–1.500 USD/năm, mỗi sinh viên đều có Mentor 1:1 kèm cặp, được học tiếng Anh, kỹ năng mềm và kết nối cơ hội thực tập.",
     "keywords": [
       "vietseeds",
       "quy doc lap",
@@ -1681,11 +1757,18 @@
       "Minh chứng hoàn cảnh gia đình"
     ],
     "application_method": "online_form",
+    "application_steps": [
+      "Bước 1: Kiểm tra trường đại học mình trúng tuyển có thuộc mạng lưới đối tác VietHope (cụm ĐH Huế, TP.HCM, Cần Thơ) và xem lịch mở đơn tháng 8–10.",
+      "Bước 2: Nộp hồ sơ ứng tuyển trực tuyến trên cổng VietHope (hoặc qua Phòng CTSV trường đối tác) kèm minh chứng thu nhập gia đình và bài luận.",
+      "Bước 3: Tham gia vòng phỏng vấn xét chọn và cam kết tham dự các chương trình đào tạo kỹ năng VSDP nếu trúng tuyển."
+    ],
+    "apply_url": null,
     "open_date": "2026-08-15",
     "deadline_date": "2026-10-15",
     "is_recurring": true,
     "status": "annual_reference",
     "short_description": "Chương trình học bổng và phát triển kỹ năng VSDP/USP của VietHope hỗ trợ tài chính kết hợp trại hè và hướng nghiệp cho tân sinh viên vượt khó.",
+    "detailed_description": "Chương trình Phát triển Sinh viên VietHope (VSDP) kết hợp Học bổng Đại học (USP) hướng tới tân sinh viên năm nhất có hoàn cảnh kinh tế khó khăn tại mạng lưới các trường đại học đối tác ở Huế, TP.HCM và Cần Thơ. Học sinh Quảng Trị theo học các trường thành viên Đại học Huế là nhóm ứng viên rất thuận lợi; chương trình chú trọng song song hỗ trợ tài chính đầu khóa và trại hè phát triển kỹ năng lãnh đạo, sức khỏe tinh thần.",
     "keywords": [
       "viethope",
       "vsdp",
@@ -1783,11 +1866,18 @@
       "Minh chứng giải thưởng HSG / bài báo NCKH"
     ],
     "application_method": "offline_school_ctsv",
+    "application_steps": [
+      "Bước 1: Theo dõi thông báo đề cử học bổng Odon Vallet tại trường THPT Chuyên (đối với HS lớp 12) hoặc Phòng CTSV/Đoàn trường ĐH (đối với SV từ năm 2) vào tháng 4–6.",
+      "Bước 2: Nộp bảng điểm tích lũy (GPA >= 7.5/10 hoặc >= 3.0/4.0), minh chứng giải thưởng HSG hoặc công trình NCKH về trường để xét đề cử.",
+      "Bước 3: Hoàn thiện thông tin xác nhận theo danh sách được Hội đồng Gặp Gỡ Việt Nam phê duyệt và tham dự lễ trao thưởng theo khu vực."
+    ],
+    "apply_url": null,
     "open_date": "2026-04-01",
     "deadline_date": "2026-06-30",
     "is_recurring": true,
     "status": "annual_reference",
     "short_description": "Học bổng khoa học tư nhân quy mô lớn và uy tín bậc nhất tại Việt Nam dành cho học sinh THPT xuất sắc và sinh viên đại học có thành tích học tập – NCKH nổi bật.",
+    "detailed_description": "Học bổng Khoa học Odon Vallet (do Giáo sư Odon Vallet và Tổ chức Gặp Gỡ Việt Nam trao tặng) là một trong những quỹ học bổng tư nhân có quy mô lớn và danh giá nhất Việt Nam (hơn 2.000 suất/năm). Không thu hồ sơ tự do trên mạng mà xét chọn thông qua đề cử của các trường THPT Chuyên, Làng SOS, trường DTNT và Phòng Công tác Sinh viên các trường Đại học trọng điểm (có lễ trao lớn tại Huế).",
     "keywords": [
       "odon vallet",
       "vallet",
@@ -1886,11 +1976,18 @@
       "Minh chứng hoạt động cộng đồng & hoàn cảnh gia đình"
     ],
     "application_method": "online_form",
+    "application_steps": [
+      "Bước 1: Xem thông báo tuyển chọn thường niên (thường mở tháng 4–6) trên website lvcfoundation.org.vn.",
+      "Bước 2: Hoàn thành hồ sơ trực tuyến gồm bảng điểm, minh chứng hoạt động cộng đồng, thư giới thiệu và bài luận thể hiện mục tiêu phát triển bản thân.",
+      "Bước 3: Vượt qua vòng sơ loại hồ sơ để tham gia vòng phỏng vấn trực tiếp/trực tuyến với Hội đồng xét tuyển Quỹ Lương Văn Can."
+    ],
+    "apply_url": null,
     "open_date": "2026-04-01",
     "deadline_date": "2026-06-15",
     "is_recurring": true,
     "status": "annual_reference",
     "short_description": "Quỹ học bổng tài năng uy tín toàn quốc dành cho cả học sinh lớp 12 lẫn sinh viên đại học, tài trợ đến 100% học phí, sinh hoạt phí và chương trình cố vấn.",
+    "detailed_description": "Quỹ Hỗ trợ Tài năng Lương Văn Can xét chọn độc lập trên phạm vi toàn quốc cho cả học sinh lớp 12 chuẩn bị vào đại học lẫn sinh viên đang theo học, không ràng buộc trường học. Điểm mạnh của Quỹ là gói tài trợ linh hoạt từ bán phần đến toàn phần (100% học phí + sinh hoạt phí + học ngoại ngữ) và hệ thống câu lạc bộ rèn luyện kỹ năng, tinh thần doanh nhân phụng sự.",
     "keywords": [
       "luong van can",
       "lvc",
@@ -1979,11 +2076,18 @@
       "Xác nhận hoàn cảnh gia đình khó khăn"
     ],
     "application_method": "online_form",
+    "application_steps": [
+      "Bước 1: Theo dõi thông báo phát động chương trình trên Báo Tiền Phong (thường vào tháng 10–11 sau khi các trường công bố danh sách thủ khoa).",
+      "Bước 2: Chuẩn bị hồ sơ gồm giấy xác nhận thủ khoa/điểm đầu vào cao, xác nhận hoàn cảnh khó khăn và bắt buộc kèm tâm thư viết tay.",
+      "Bước 3: Gửi hồ sơ trực tuyến theo biểu mẫu của Ban tổ chức hoặc thông qua Đoàn Thanh niên/Phòng CTSV nhà trường và chờ danh sách công bố."
+    ],
+    "apply_url": null,
     "open_date": "2026-10-01",
     "deadline_date": "2026-11-30",
     "is_recurring": true,
     "status": "annual_reference",
     "short_description": "Chương trình thường niên của Báo Tiền Phong & TW Đoàn tôn vinh và tiếp sức các tân thủ khoa, sinh viên điểm cao vượt khó trên cả nước.",
+    "detailed_description": "Chương trình do Báo Tiền Phong và Quỹ Hỗ trợ Tài năng trẻ Việt Nam (Trung ương Đoàn) tổ chức nhằm vinh danh và hỗ trợ các tân thủ khoa hoặc sinh viên đạt thứ hạng đầu vào rất cao nhưng có hoàn cảnh gia đình khó khăn. Thành phần đặc thù bắt buộc của hồ sơ là một bức tâm thư viết tay chia sẻ câu chuyện vượt khó và ước mơ cống hiến.",
     "keywords": [
       "nang buoc thu khoa",
       "bao tien phong",
@@ -2071,11 +2175,18 @@
       "Minh chứng hoạt động xã hội/tình nguyện"
     ],
     "application_method": "offline_school_ctsv",
+    "application_steps": [
+      "Bước 1: Theo dõi thông báo phân bổ chỉ tiêu học bổng Đinh Thiện Lý tại Phòng CTSV trường Đại học vào đầu năm học (tháng 9–10).",
+      "Bước 2: Nộp đơn đề nghị cấp học bổng, bảng điểm năm học trước, minh chứng hoàn cảnh gia đình và giấy chứng nhận hoạt động cộng đồng tại Phòng CTSV.",
+      "Bước 3: Tham gia xét duyệt cấp trường/quỹ và nhận giải ngân theo 2 đợt trong năm học nếu duy trì tốt kết quả học kỳ."
+    ],
+    "apply_url": null,
     "open_date": "2025-09-01",
     "deadline_date": "2025-10-20",
     "is_recurring": true,
     "status": "annual_reference",
     "short_description": "Học bổng thường niên uy tín của Quỹ Đinh Thiện Lý dành cho sinh viên đại học vượt khó học giỏi và năng nổ hoạt động cộng đồng.",
+    "detailed_description": "Học bổng Lawrence S. Ting do Quỹ Hỗ trợ Cộng đồng Đinh Thiện Lý tài trợ thường niên thông qua mạng lưới các trường đại học lớn (ĐHQG Hà Nội, ĐHQG TP.HCM, ĐH Huế, ĐH Đà Nẵng, ĐH Y Dược TP.HCM...). Quỹ đề cao đồng thời cả thành tích học tập Giỏi trở lên, hoàn cảnh vượt khó và sự tham gia tích cực trong các hoạt động thiện nguyện, phục vụ cộng đồng.",
     "keywords": [
       "lawrence s ting",
       "dinh thien ly",
@@ -2169,11 +2280,18 @@
       "Chứng chỉ ngoại ngữ (nếu có)"
     ],
     "application_method": "via_embassy_org",
+    "application_steps": [
+      "Bước 1: Tải bộ mẫu hồ sơ MEXT bậc Đại học trên cổng Đại sứ quán Nhật Bản tại Việt Nam (vn.emb-japan.go.jp) khi mở đợt tháng 4–5.",
+      "Bước 2: Hoàn thiện hồ sơ bản cứng bằng tiếng Anh/tiếng Nhật (đơn đăng ký, học bạ THPT, thư giới thiệu, giấy khám sức khỏe) và gửi về Đại sứ quán/Tổng Lãnh sự quán.",
+      "Bước 3: Tham dự kỳ thi viết học thuật và vòng phỏng vấn tại Hà Nội hoặc TP.HCM; ứng viên đạt sơ tuyển được đề cử sang MEXT Nhật Bản xét duyệt chính thức."
+    ],
+    "apply_url": null,
     "open_date": "2026-04-15",
     "deadline_date": "2026-05-30",
     "is_recurring": true,
     "status": "annual_reference",
     "short_description": "Mẫu đối chứng nhóm Học bổng Du học Chính phủ toàn phần dành cho học sinh lớp 12 và sinh viên năm đầu.",
+    "detailed_description": "Học bổng toàn phần uy tín nhất của Chính phủ Nhật Bản (MEXT) bậc Đại học, tài trợ 100% học phí, sinh hoạt phí khoảng 117.000 JPY/tháng và vé máy bay khứ hồi trong suốt 5 năm (gồm 1 năm học dự bị tiếng Nhật; riêng khối Y/Dược 7 năm). Học sinh lớp 12 cần chuẩn bị sớm ngay từ đầu năm học cuối cấp vì lịch nộp hồ sơ sơ tuyển diễn ra vào tháng 4–5 hàng năm và phải trải qua kỳ thi viết các môn văn hóa (Toán, Tiếng Anh/Tiếng Nhật, Lý/Hóa/Sinh tùy khối).",
     "keywords": [
       "mext",
       "du hoc nhat ban",

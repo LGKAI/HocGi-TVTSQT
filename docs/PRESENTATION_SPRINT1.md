@@ -41,11 +41,11 @@
 
 ## PHẦN 2: CẤU TRÚC DỮ LIỆU, LƯỢC ĐỒ CSDL & PROTOTYPE SQL (SLIDE 5 – 7 | ~2 PHÚT 30 GIÂY)
 
-### Slide 5 — Cấu trúc Dữ liệu: Data Schema v1.0 (44 Trường) *(50 giây)*
+### Slide 5 — Cấu trúc Dữ liệu: Data Schema v1.1 (47 Trường) *(50 giây)*
 - **Mục tiêu:** Trình bày rõ các nhóm trường thông tin đề xuất và cách dùng JSON cho các phần biến thiên.
 - **Lời thoại gợi ý:**
-  > "Từ 4 đặc thù thực tế đó, bọn em đề xuất **Data Schema v1.0 gồm 44 trường thông tin chia thành 6 nhóm**: Định danh & nguồn cấp, Đối tượng & khối ngành, Giá trị & quyền lợi, Điều kiện & cam kết, Hồ sơ & thời hạn, và nhóm Kiểm chứng nguồn.
-  > Bên phải là ví dụ cấu trúc dữ liệu dạng JSON cho hai phần phức tạp nhất: mảng `value_tiers` để lưu nhiều bậc thưởng trong cùng một chương trình, và đối tượng `eligibility_criteria` lưu ngưỡng điểm thi THPT, cờ không cộng điểm ưu tiên, GPA, IELTS — giúp sau này Team Engineer viết bộ lọc và gợi ý chính xác mà không làm bảng bị loãng cột NULL."
+  > "Từ 4 đặc thù thực tế đó, bọn em đề xuất **Data Schema v1.1 gồm 47 trường thông tin chia thành 6 nhóm**: Định danh & nguồn cấp, Đối tượng & khối ngành, Giá trị & quyền lợi, Điều kiện & hướng dẫn nộp hồ sơ, Hiển thị & tìm kiếm, và nhóm Kiểm chứng nguồn. Trong đó có **3 trường tùy chọn cho phép NULL** (`detailed_description`, `application_steps`, `apply_url`) giúp Team Engineer và Team UX dựng được trang chi tiết kèm hướng dẫn nộp từng bước cho các quỹ phức tạp, còn các học bổng xét tự động thì không cần điền dài dòng.
+  > Bên phải là ví dụ cấu trúc dữ liệu dạng JSON cho hai phần biến thiên nhất: mảng `value_tiers` để lưu nhiều bậc thưởng trong cùng một chương trình, và đối tượng `eligibility_criteria` lưu ngưỡng điểm thi THPT, cờ không cộng điểm ưu tiên, GPA, IELTS — giúp sau này Team Engineer viết bộ lọc và gợi ý chính xác mà không làm bảng bị loãng cột NULL."
 
 ### Slide 6 — Lược đồ CSDL `SCHOLARSHIPS` Thực nghiệm trên SSMS 20 *(50 giây)*
 - **Mục tiêu:** Tạo điểm nhấn kỹ thuật ấn tượng nhất trong bài thuyết trình bằng hình ảnh `db_diagram` chạy thật.
@@ -63,7 +63,7 @@
   > "Slide này tóm tắt 3 điểm kỹ thuật cốt lõi bọn em muốn thống nhất với Team Engineer:
   > Một là, dùng bảng nối N–N kết hợp cột cờ `AppliesToAllUnis` để xử lý gọn cả học bổng riêng từng trường, quỹ cụm trường, 7 quỹ toàn quốc lẫn du học mà không bao giờ vướng lỗi khóa ngoại.
   > Hai là, đề xuất sẵn các nhóm **Index** trên phạm vi, khu vực, trạng thái, khoảng giá trị VNĐ và hạn nộp để bộ lọc tải nhanh.
-  > Ba là, toàn bộ script `scholarships_ssms.sql` đều đã chú thích tiếng Việt từng thuộc tính và có sẵn 3 truy vấn kiểm thử, bọn em đã đẩy lên GitHub để Tiến Trình tiện xem lại ngay."
+  > Ba là, toàn bộ script `scholarships_ssms.sql` đều đã chú thích tiếng Việt từng thuộc tính và có sẵn 4 truy vấn kiểm thử (kể cả fallback `ApplyUrl -> SourceUrl`), bọn em đã đẩy lên GitHub để Tiến Trình tiện xem lại ngay."
 
 ---
 
@@ -135,3 +135,5 @@
    - *Trả lời:* "File `scholarships_ssms.sql` chỉ là bản Prototype để trực quan hóa quan hệ bảng và chạy kiểm chứng logic dữ liệu thôi Trình ạ. Dữ liệu bàn giao chuẩn của Team Data vẫn là file JSON (`scholarships_sample_v1.json`) và từ điển `DATA_DICTIONARY.md` — hỗ trợ tốt cả bảng quan hệ thuần lẫn cột `JSONB` trên PostgreSQL hoặc Document trên MongoDB. Hôm nay Trình chốt hệ quản trị nào thì tuần tới bọn em xuất đúng định dạng import cho Trình."
 3. **Khánh Ly (UX) hỏi: *"Đầu tháng 1 nhiều trường chưa ra thông báo học bổng năm mới thì trên web hiển thị thế nào để học sinh không hiểu nhầm?"***
    - *Trả lời:* "Trong Schema bọn em có sẵn trường `status = annual_reference` kèm `academic_year` và `source_url` gốc. Trên UI của Ly chỉ cần hiển thị một nhãn nhỏ kiểu *'Tham khảo chu kỳ 2025–2026 • Thường mở vào Tháng 8–9'* là vừa giúp học sinh lớp 12 tham khảo chuẩn bị trước, vừa hoàn toàn minh bạch."
+4. **Khánh Ly (UX) hoặc Tiến Trình hỏi: *"Các web học bổng lớn có phần mô tả rất chi tiết và hướng dẫn apply từng bước, CSDL của Team Data có đáp ứng được không?"***
+   - *Trả lời:* "Dạ hoàn toàn đáp ứng được ạ. Ngoài các khối cấu trúc tự động (bảng bậc thưởng `value_tiers`, điều kiện, hồ sơ cần nộp), bọn em đã thêm sẵn **3 cột tùy chọn `NULL`** ngay trong bảng `Scholarships` là `DetailedDescription` (mô tả sâu dạng Markdown), `ApplicationSteps` (hướng dẫn từng bước `Bước 1 → Bước 2 → Bước 3`) và `ApplyUrl` (link form nộp riêng nếu khác `SourceUrl`). Các quỹ/học bổng phải tự nộp đơn đều đã có hướng dẫn từng bước, còn học bổng xét tự động thì để `NULL` cho gọn nhẹ."

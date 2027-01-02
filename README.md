@@ -17,12 +17,12 @@ HocGi-TVTSQT/
 ├── docs/
 │   ├── PLAN_TEAM_DATA.md                     # Kế hoạch toàn trình Sprint 1 -> Sprint 4 cho Team 2 người
 │   ├── SPRINT1_RESEARCH_REPORT.md            # Báo cáo khảo sát 14 trường ĐH + 7 Quỹ độc lập + Du học MEXT
-│   ├── DATA_DICTIONARY.md                    # Đặc tả Data Schema v1.0 (44 trường / 6 nhóm), ERD & Indexing
+│   ├── DATA_DICTIONARY.md                    # Đặc tả Data Schema v1.1 (47 trường / 6 nhóm), ERD & Indexing
 │   ├── VERIFICATION_CHECKLIST.md             # Quy trình kiểm chứng thông tin 2 cổng (Auto-Gate & S-V-C-A)
 │   ├── PRESENTATION_SPRINT1.md               # Kịch bản thuyết trình chi tiết từng trang cho bộ 15 slide
 │   └── SLIDE_SPRINT1.pdf                     # Bộ slide báo cáo Sprint 1 (15 trang, xuất từ Canva)
 ├── schemas/
-│   └── scholarship_schema_v1.json            # JSON Schema chuẩn hóa cấu trúc học bổng (v1.0 - 44 trường)
+│   └── scholarship_schema_v1.json            # JSON Schema chuẩn hóa cấu trúc học bổng (v1.1 - 47 trường)
 ├── database/
 │   ├── scholarships_ssms.sql                 # Prototype T-SQL (SSMS 20): tạo CSDL SCHOLARSHIPS, 5 bảng N–N & nạp 22 mẫu
 │   └── db_diagram.png                        # Ảnh chụp Lược đồ Quan hệ thực tế 5 bảng từ SSMS 20

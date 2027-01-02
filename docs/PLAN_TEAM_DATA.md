@@ -12,17 +12,17 @@
 
 ---
 
-## 1. Lộ trình Quản trị Toàn dự án (4 Sprint — Tối ưu cho Team 2 Người)
+## 1. Lộ trình Quản trị Toàn dự án (4 Sprint — Bám sát Mốc Go-live 27/01)
 
 > [!IMPORTANT]
-> **Nguyên tắc Sprint 1 (tới Chủ Nhật 03/01/2027):** Tập trung 100% vào **Research thực tế và Thiết kế trước — chưa vội implement**. Với quy mô tinh gọn **2 thành viên (Gia Khánh & Ngọc Sĩ)**, chiến lược xuyên suốt của Team Data là **chuẩn hóa Schema thật chặt ở Sprint 1**, sau đó dùng **AI Multimodal Extractor + Auto-Validator** ở Sprint 2–3 để giảm 70% công nhập liệu thủ công và duy trì **kiểm chứng chéo 1–1 (4 mắt)** trên 100% bản ghi.
+> **Nguyên tắc thực thi cho Team 2 thành viên (`Gia Khánh` & `Ngọc Sĩ`):** Tập trung chuẩn hóa cấu trúc và quy trình kiểm chứng ngay từ **Sprint 1**, sau đó mở rộng dữ liệu theo từng đợt gọn gàng bám sát đúng các mốc của Ban Dev (**Deploy thử nghiệm `09/01`** → **Testing nội bộ ban `18/01`** → **Testing chương trình `23/01`** → **Deploy chính thức `27/01`**). Ưu tiên tuyệt đối **chất lượng & độ chính xác nguồn** thay vì chạy theo số lượng dàn trải.
 
 ```mermaid
 flowchart LR
-    S1["Sprint 1 (Tới 03/01): Research 4 trụ cột, Schema v1.0 & 22 Sample"] --> M1["Meeting 03/01: Chốt DB & UX"]
-    M1 --> S2["Sprint 2: Staging, AI Extractor & Core Data (60-80 HB)"]
-    S2 --> S3["Sprint 3: Mở rộng (100-140 HB) & Suggest Engine"]
-    S3 --> S4["Sprint 4: Data QA, Testing thực tế & Go-live"]
+    S1["Sprint 1 (Tới 03/01): Khảo sát 14 ĐH + 7 Quỹ, Schema & 22 mẫu"] --> M1["03/01: Chốt DB & UX"]
+    M1 --> S2["Sprint 2 (04–10/01): Core 45–60 HB cho bản thử nghiệm 09/01"]
+    S2 --> S3["Sprint 3 (11–17/01): Mở rộng 75–95 HB & Logic Gợi ý"]
+    S3 --> S4["Sprint 4 (18–27/01): Testing 2 vòng & Go-live 27/01"]
 ```
 
 ---
@@ -62,49 +62,50 @@ flowchart LR
 
 ---
 
-## 3. Kế hoạch Chi tiết Sprint 2 – 3 – 4 (Rõ ràng, Dễ Theo dõi cho Team 2 Người)
+## 3. Kế hoạch Chi tiết Sprint 2 – 3 – 4 (Khả thi & Bám sát Tiến độ Chung Ban Dev)
 
-### 3.1. Bảng Tổng quan Lộ trình & Mục tiêu Định lượng
+### 3.1. Bảng Tổng quan Lộ trình & Mục tiêu Thực tế (Team 2 Thành viên)
 
-| Giai đoạn | Thời gian dự kiến | Mục tiêu dữ liệu (KPI) | Trọng tâm kỹ thuật của Team Data | Phối hợp liên Team |
+| Giai đoạn | Thời gian | Mục tiêu dữ liệu (KPI) | Trọng tâm thực thi của Team Data | Khớp mốc chung Ban Dev |
 | :--- | :---: | :---: | :--- | :--- |
-| **Sprint 2: Hạ tầng & Dữ liệu Lõi** | 04/01 – 10/01 | **60 – 80 HB** sạch (`100% Verified`) | Dựng Pipeline bán tự động (`extract_ai.py` + Sheets Staging) & phủ sâu cụm ĐH Huế/ĐN, 14 ĐH lõi và Quỹ độc lập | **Tiến Trình:** Chốt DB v1.1 & API Bulk Upsert<br/>**Khánh Ly:** Khớp 5 nhóm bộ lọc & Card UI |
-| **Sprint 3: Mở rộng & Suggest Engine** | 11/01 – 17/01 | **100 – 140 HB** sạch (`100% Verified`) | Mở rộng 10–15 trường ĐH phổ biến + 10–12 HB Du học + tinh chỉnh Thuật toán Gợi ý 2 tầng (100đ) | **Tiến Trình:** Ghép công thức Suggest Engine<br/>**Khánh Ly:** Form 5 câu & Nhãn lý do gợi ý |
-| **Sprint 4: Data QA & Go-live** | 18/01 – 27/01 | **≥ 98% đạt QA**, **0 link chết** | Kiểm thử toàn diện trên Staging/Mobile, rà nghiệp vụ với TVTS Quảng Trị & bàn giao lịch vận hành 2 mùa/năm | **Cả 3 Team + Tư vấn viên TVTS:** Testing 2 vòng & Deploy chính thức `hocgi.vn` |
+| **Sprint 2: Dữ liệu Lõi & Import Staging** | 04/01 – 10/01 | **45 – 60 HB** sạch (`100% Verified`) | Chốt Schema v1.1, dựng bảng Google Sheets chuẩn Enum, phủ sâu 14 ĐH trọng điểm + 7 Quỹ độc lập + Quỹ Quảng Trị | **09/01:** Deploy bản thử nghiệm có dữ liệu thật để Team FE/BE & UX kiểm tra |
+| **Sprint 3: Mở rộng & Logic Gợi ý** | 11/01 – 17/01 | **75 – 95 HB** sạch (`100% Verified`) | Bổ sung 6–8 trường ĐH quan tâm cao + 5–6 HB Du học tiêu biểu; phối hợp tinh chỉnh công thức Gợi ý 2 tầng | **14/01:** Hoàn thiện bản thử nghiệm & sẵn sàng cho Testing nội bộ ban |
+| **Sprint 4: Testing 2 Vòng & Go-live** | 18/01 – 27/01 | **100% đạt QA**, **0 link chết** | QA hiển thị Mobile/Desktop, rà soát nghiệp vụ với tư vấn viên TVTS Quảng Trị, sửa lỗi sau test & bàn giao SOP | **18/01:** Test nội bộ ban<br/>**23/01:** Test chương trình<br/>**27/01:** Deploy chính thức |
 
 ---
 
 ### 3.2. Chi tiết Công việc Từng Sprint & Phân vai (`Gia Khánh` & `Ngọc Sĩ`)
 
-#### Sprint 2 (Tuần 2: 04/01 – 10/01) — Dựng Pipeline Bán tự động & Phủ Dữ liệu Lõi (60 – 80 HB)
-- **Mục tiêu:** Chuyển từ bộ mẫu 22 bản ghi sang kho dữ liệu lõi đủ độ sâu để Team Engineer & UX ghép giao diện thật trên Staging.
-- **Gia Khánh (Kỹ thuật & Lô A mở rộng):**
-  1. Nhận bảng mã `universities` & `majors` hiện có trên `hocgi.vn` từ **Tiến Trình**, khóa `Data Schema v1.1` và quy chuẩn API **Bulk Upsert theo `slug`**.
-  2. Xây tool Python `extract_ai.py` (nhận URL / PDF Đề án tuyển sinh / ảnh thông báo → dùng LLM Structured Output bóc tách nháp đúng 44 trường, giảm ~70% thời gian nhập tay).
-  3. Nâng cấp `validate_samples.py`: bổ sung tự động kiểm tra link sống (`HTTP 200`) và phát hiện trùng lặp tên học bổng (`rapidfuzz`).
-  4. Thu thập & chuẩn hóa trọn bộ học bổng của cụm **Kỹ thuật, Tư thục & Toàn bộ Quỹ độc lập / Hội Khuyến học Quảng Trị** (~30–40 HB).
-- **Ngọc Sĩ (Vận hành Staging & Lô B mở rộng):**
-  1. Thiết lập **Google Sheets Staging** khóa sẵn Data Validation (Dropdown chuẩn Enum) và danh mục nguồn theo dõi `seed_sources.csv`.
-  2. Thu thập & chuẩn hóa trọn bộ học bổng của cụm **ĐH Huế, ĐH Đà Nẵng và nhóm Kinh tế – Sư phạm – Y Dược** (~30–40 HB).
-  3. Duyệt chéo Gate 2 (S-V-C-A) cho toàn bộ lô của Gia Khánh (và ngược lại) trước khi xuất JSON đẩy lên Staging DB.
+#### Sprint 2 (04/01 – 10/01) — Khóa Schema, Chuẩn hóa Bảng Nhập & Phủ Dữ liệu Lõi (45 – 60 HB)
+- **Mục tiêu:** Cung cấp nhanh bộ dữ liệu cốt lõi sạch, đủ đại diện cho **bản Deploy thử nghiệm ngày `09/01`** mà không sa đà xây công cụ phức tạp gây chậm tiến độ.
+- **Gia Khánh (Kỹ thuật dữ liệu & Cụm nguồn A):**
+  1. **Ngày 04/01:** Làm việc với **Tiến Trình (Engineer)** nhận bảng mã `universities` & `majors` hiện có trên `hocgi.vn`, chốt `Schema v1.1` và định dạng JSON/SQL import chuẩn.
+  2. **Ngày 05/01:** Nâng cấp `validate_samples.py` để chuyển trực tiếp bảng Google Sheets (`.csv`) → `.json` chuẩn, kèm kiểm tra tự động HTTP 200 và phát hiện trùng `slug`.
+  3. **Ngày 06–09/01:** Thu thập đủ **25–30 HB** thuộc cụm Kỹ thuật (`HUST, DUT, HCMUT`), Tư thục (`FPT, VinUni`), trọn bộ **7 Quỹ độc lập** và **Quỹ khuyến học tỉnh Quảng Trị** (dùng prompt AI hỗ trợ trích xuất nhanh PDF/thông báo, kiểm chứng thủ công).
+- **Ngọc Sĩ (Vận hành bảng nhập & Cụm nguồn B):**
+  1. **Ngày 04–05/01:** Thiết lập file **Google Sheets Nhập liệu Chuẩn** (khóa sẵn Data Validation cho toàn bộ danh mục Enum, cột link nguồn và cột review chéo) cùng danh sách nguồn theo dõi `seed_sources.csv`.
+  2. **Ngày 06–09/01:** Thu thập đủ **20–30 HB** thuộc cụm Kinh tế (`NEU, HCE, UEH`), Sư phạm (`HNUE, DHS, HCMUE`) và Y Dược (`HMU, Hue-UMP, UMP`) — ưu tiên phủ sâu các trường thành viên **Đại học Huế & Đại học Đà Nẵng**.
+  3. **Ngày 09–10/01:** Hai thành viên hoàn tất **duyệt chéo 4 mắt (Gate 2 S-V-C-A)** toàn bộ 45–60 bản ghi và xuất file bàn giao cho **Tiến Trình** đẩy lên bản thử nghiệm.
 
-#### Sprint 3 (Tuần 3: 11/01 – 17/01) — Mở rộng Độ phủ (100 – 140 HB) & Thuật toán Gợi ý (Suggest Engine)
-- **Mục tiêu:** Đạt độ phủ rộng toàn quốc + du học và vận hành mượt tính năng **Gợi ý học bổng cá nhân hóa** trên `hocgi.vn`.
-- **Mở rộng nguồn có chọn lọc (Chia đôi 50/50 giữa Gia Khánh & Ngọc Sĩ):**
-  - Bổ sung **10–15 trường ĐH** học sinh Quảng Trị đăng ký nhiều nhất tiếp theo (*FTU, PTIT, ĐHQG HN/TP.HCM, ĐH Vinh, ĐH Cần Thơ, RMIT, Học viện Tài chính, Học viện Ngoại giao...*).
-  - Bổ sung **10–12 chương trình Du học Chính phủ/Hiệp định** chính thống từ `icd.edu.vn` (*MEXT Nhật, GKS Hàn Quốc, CSC Trung Quốc, Stipendium Hungaricum, Nga, Úc AAS...*).
-- **Xây dựng & Kiểm thử Suggest Engine 2 tầng (Phối hợp Tiến Trình & Khánh Ly):**
-  - **Tầng 1 (Hard Filter SQL):** Loại ngay học bổng sai `target_stage` (Lớp 12 / Tân SV / SV ĐH), sai `scope`, hết hạn `closed`, hoặc không đạt yêu cầu cứng về Tỉnh/Hộ nghèo.
-  - **Tầng 2 (Weighted Scoring — Thang 100 điểm):** Trường/Khu vực (`25đ`) + Điểm THPT/GPA/HSG (`25đ`) + Khối ngành (`20đ`) + Ngoại ngữ (`15đ`) + Hoàn cảnh/Quê Quảng Trị (`15đ`) + Thưởng đang mở đơn `open` (`+5đ`).
-  - **Cơ chế Giải thích & Cold-start Fallback:** Tự động sinh 2–3 thẻ lý do khớp; nếu hồ sơ trả về `< 3` kết quả thì tự động nới ngưỡng điểm tham khảo và đề xuất nhóm **7 Quỹ độc lập mở toàn quốc** (cam kết không bao giờ hiện trang rỗng).
-  - **Kiểm thử nghiệp vụ:** Dùng **15 Hồ sơ giả lập (Test Personas)** thực tế của học sinh lớp 12 & sinh viên Quảng Trị để hiệu chỉnh trọng số cùng **Tiến Trình**.
+#### Sprint 3 (11/01 – 17/01) — Mở rộng Có Chọn lọc (75 – 95 HB) & Tinh chỉnh Gợi ý Học bổng
+- **Mục tiêu:** Tăng độ phủ cho các trường học sinh Quảng Trị đăng ký nhiều nhất và hoàn thiện trải nghiệm **Gợi ý học bổng (Suggest)** trước ngày Testing nội bộ ban (`18/01`).
+- **Mở rộng dữ liệu (Chia đôi 50/50 giữa Gia Khánh & Ngọc Sĩ — thêm ~30–35 HB):**
+  - Bổ sung **6–8 trường ĐH trọng điểm tiếp theo** (cụm trường thành viên **ĐH Huế / ĐH Đà Nẵng** còn lại + *FTU, PTIT, ĐHQG HN/TP.HCM, ĐH Vinh*).
+  - Bổ sung **5–6 chương trình Du học Chính phủ tiêu biểu** từ `icd.edu.vn` (*MEXT Nhật Bản, GKS Hàn Quốc, CSC Trung Quốc, Stipendium Hungaricum, Úc AAS*).
+- **Hoàn thiện Logic Gợi ý 2 Tầng cùng Tiến Trình & Khánh Ly:**
+  - **Tầng 1 (Lọc cứng):** Loại học bổng sai giai đoạn (`Lớp 12 / Tân SV / SV ĐH`), sai phạm vi, đã đóng đơn (`closed`) hoặc không đạt điều kiện bắt buộc về hộ nghèo/tỉnh thành.
+  - **Tầng 2 (Chấm điểm trọng số — Thang 100 điểm):** Trường/Khu vực (`25đ`) + Điểm THPT/GPA/HSG (`25đ`) + Khối ngành (`20đ`) + Ngoại ngữ (`15đ`) + Hoàn cảnh/Quê Quảng Trị (`15đ`), ưu tiên thêm `+5đ` cho học bổng đang mở đơn (`open`).
+  - **Chống trang rỗng (Cold-start Fallback):** Khi hồ sơ trả về `< 3` kết quả, tự động gợi ý thêm nhóm **7 Quỹ độc lập mở toàn quốc** kèm lý do phù hợp.
+  - **Kiểm thử nghiệp vụ:** Dùng **10 hồ sơ giả lập thực tế** (HS lớp 12 Quảng Trị điểm khá/giỏi, hoàn cảnh khó khăn, thi Sư phạm/Kỹ thuật/Y Dược, SV năm 2...) để test và tinh chỉnh trọng số cùng **Tiến Trình**.
 
-#### Sprint 4 (Tuần 4: 18/01 – 27/01) — Data QA Toàn diện, Testing Thực tế & Go-live
-- **Mục tiêu:** Đảm bảo 100% dữ liệu hiển thị chuẩn xác trên Mobile & Desktop trước ngày Deploy chính thức (`27/01/2027`).
-- **Đầu việc cụ thể (Gia Khánh & Ngọc Sĩ đồng thực hiện):**
-  1. **QA hiển thị thực tế cùng Khánh Ly (UX) & Tiến Trình (Engineer):** Rà lỗi tràn chữ Card UI, hiển thị bảng `value_tiers`, nhãn phân biệt `Đang mở đơn (open)` vs `Tham khảo chu kỳ năm (annual_reference)`, và hộp cảnh báo nổi bật cho `obligation_commitment` (Nghị định 116).
-  2. **Rà soát nghiệp vụ tuyển sinh:** Mời các anh/chị tư vấn viên TVTS Quảng Trị dùng thử bản Staging (2 vòng Testing ngày `18/01` & `23/01`) và sửa dứt điểm mọi sai lệch thực tế.
-  3. **Link Health Check & Bàn giao vận hành:** Chạy script quét 100% `source_url` đạt HTTP 200 trước Go-live; bàn giao SOP cập nhật định kỳ **2 mùa cao điểm/năm** (**Tháng 3–5:** mùa công bố Đề án tuyển sinh mới; **Tháng 8–9:** mùa học bổng Tân sinh viên & Quỹ vượt khó).
+#### Sprint 4 (18/01 – 27/01) — Testing 2 Vòng, Sửa lỗi & Go-live Chính thức
+- **Vòng 1 — Testing nội bộ Ban Dev (`18/01 – 20/01`):**
+  - **Gia Khánh & Ngọc Sĩ** phối hợp **Khánh Ly (UX)** và **Tiến Trình (Engineer)** kiểm tra hiển thị thực tế toàn bộ 75–95 học bổng trên Mobile & Desktop: rà lỗi tràn chữ, hiển thị bảng nhiều bậc thưởng (`value_tiers`), nhãn phân biệt `Đang mở đơn` vs `Tham khảo chu kỳ năm` và cảnh báo cam kết **Nghị định 116**.
+- **Vòng 2 — Testing nội bộ Chương trình TVTS (`23/01 – 26/01`):**
+  - Mời các anh/chị tư vấn viên TVTS Quảng Trị dùng thử bản Staging, rà soát độ chính xác nghiệp vụ tuyển sinh và xử lý toàn bộ phản hồi trước ngày `26/01`.
+- **Chốt Deploy & Bàn giao Vận hành (`27/01`):**
+  - Chạy quét 100% đường dẫn `source_url` đạt HTTP 200 trước khi Deploy chính thức trên `hocgi.vn`.
+  - Bàn giao hướng dẫn cập nhật dữ liệu định kỳ **2 đợt cao điểm/năm**: **Tháng 4–5** (khi các trường công bố Đề án tuyển sinh mới) và **Tháng 8–9** (mùa học bổng Tân sinh viên & Quỹ vượt khó).
 
 ---
 
@@ -112,15 +113,15 @@ flowchart LR
 
 | Team phối hợp | Team Data bàn giao / cung cấp | Team Data cần nhận lại | Mốc đồng bộ |
 | :--- | :--- | :--- | :---: |
-| **Team Engineer** *(Lead: Tiến Trình)* | • `DATA_DICTIONARY.md` & `scholarship_schema_v1.json`<br/>• Prototype SQL `scholarships_ssms.sql` + `db_diagram.png`<br/>• File JSON/CSV 22 mẫu (Sprint 1) → 140 bản ghi (Sprint 3)<br/>• Bộ công thức Suggest 2 tầng & 15 Test Personas | • Bảng export mã `universities` & `majors` hiện tại trên `hocgi.vn`<br/>• Chuẩn API/Script Bulk Upsert lên Staging & Production<br/>• Môi trường Staging để Team Data tự QA hiển thị | **03/01** (Chốt DB)<br/>**10/01** (Import Lõi)<br/>**17/01** (Test Suggest) |
-| **Team UX** *(Lead: Khánh Ly)* | • Phân tích 5 điểm khác biệt dữ liệu thực tế & 3 tầng điều kiện<br/>• Đề xuất Bộ lọc 5 nhóm & Form Suggest tối giản 5 câu (< 30 giây)<br/>• Ràng buộc độ dài chuỗi UI (`title <= 140`, `value <= 110`, `short_desc <= 240`) | • Kết quả phỏng vấn ≥ 5 người dùng về tiêu chí quan tâm nhất<br/>• Wireframe trang Danh sách, Chi tiết & Form Gợi ý để khớp trường hiển thị | **03/01** (Chốt Filter)<br/>**12/01** (Review UI)<br/>**20/01** (QA Mobile) |
+| **Team Engineer** *(Lead: Tiến Trình)* | • `DATA_DICTIONARY.md` & `scholarship_schema_v1.json`<br/>• Prototype SQL `scholarships_ssms.sql` + `db_diagram.png`<br/>• Bộ dữ liệu sạch: `22` mẫu (`03/01`) → `45–60` HB (`09/01`) → `75–95` HB (`17/01`)<br/>• Công thức Gợi ý 2 tầng & 10 hồ sơ test | • Bảng mã `universities` & `majors` hiện có trên `hocgi.vn`<br/>• Giao thức import/upsert JSON vào Staging DB<br/>• Link môi trường Staging để rà QA hiển thị | **03/01** (Chốt DB)<br/>**09/01** (Staging)<br/>**18/01** (Testing) |
+| **Team UX** *(Lead: Khánh Ly)* | • Phân tích 4 điểm khác biệt thực tế & 3 tầng điều kiện<br/>• Đề xuất Bộ lọc 5 nhóm & Form Gợi ý 5 câu ngắn gọn<br/>• Giới hạn độ dài text UI (`title <= 140`, `value <= 110`, `short_desc <= 240`) | • Kết quả phỏng vấn người dùng về bộ lọc ưu tiên nhất<br/>• Bản thiết kế UI trang Danh sách, Chi tiết & Form Gợi ý | **03/01** (Chốt Filter)<br/>**12/01** (Review UI)<br/>**18/01** (QA Mobile) |
 
 ---
 
-## 4. Quản trị Rủi ro & Ngưỡng Cắt giảm An toàn (De-scope cho Team 2 Người)
+## 4. Quản trị Rủi ro & Ngưỡng An toàn (De-scope cho Team 2 Người)
 
 | Rủi ro | Giải pháp kiểm soát thực tế |
 | :--- | :--- |
-| Khối lượng nhập liệu quá tải với nhân sự 2 người | Không viết crawler HTML riêng cho từng web trường; dùng **AI Multimodal Extractor** bóc tách nhanh từ PDF/Ảnh kết hợp kiểm chứng chéo 1–1 (≤ 90 giây/bản ghi theo Checklist S-V-C-A). |
-| Trường chưa công bố Đề án tuyển sinh 2027 dịp đầu năm | Sử dụng số liệu chính thống năm gần nhất cho học bổng thường niên, gắn `status = "annual_reference"` kèm năm nguồn và link gốc minh bạch. |
-| Thành viên vướng lịch thi, tiến độ cuối Sprint 2 chậm > 25% | Giữ cứng chất lượng **Hard Floor: 80 – 100 học bổng** (ưu tiên 100% cho cụm Huế/Đà Nẵng, 14 trường lõi và toàn bộ nhóm Quỹ độc lập/Quảng Trị; thu gọn nhóm Du học còn 5–8 chương trình tiêu biểu nhất). |
+| Khối lượng nhập liệu dồn gấp vào kỳ thi học kỳ của sinh viên | Dùng mẫu Google Sheets khóa sẵn Enum + AI hỗ trợ trích xuất nhanh văn bản PDF theo prompt chuẩn (không mất thời gian viết crawler riêng cho từng trường) và kiểm duyệt chéo 1–1 (`<= 90 giây/bản ghi`). |
+| Trường chưa công bố Đề án tuyển sinh năm mới dịp tháng 1 | Sử dụng số liệu chính thống năm gần nhất cho học bổng thường niên, gắn cờ `status = "annual_reference"` kèm năm văn bản và link gốc minh bạch; cập nhật lại đồng loạt vào đợt tháng 4–5. |
+| Tiến độ Sprint 2–3 bị ảnh hưởng bởi lịch cá nhân (> 25%) | Kích hoạt **Ngưỡng sàn cứng: 60 – 70 học bổng cốt lõi chất lượng cao** (phủ trọn 100% cụm ĐH Huế/Đà Nẵng, 14 trường trọng điểm & 7 Quỹ độc lập; giữ 3–5 học bổng Du học tiêu biểu nhất). |

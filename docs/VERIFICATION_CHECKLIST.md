@@ -1,4 +1,4 @@
-# CHECKLIST KIỂM CHỨNG THÔNG TIN HỌC BỔNG (v1.1 — KIẾN TRÚC 2 CỔNG QA)
+# CHECKLIST KIỂM CHỨNG THÔNG TIN HỌC BỔNG (v1.2 — KIẾN TRÚC 2 CỔNG QA)
 
 - **Đơn vị ban hành:** Team Data (**Gia Khánh** – Lead & **Ngọc Sĩ**) — Dự án Học bổng [hocgi.vn](https://hocgi.vn/)
 - **Mục tiêu thiết kế:** Tối ưu hóa cho đội ngũ tinh gọn **2 thành viên**: tách biệt hoàn toàn **lỗi kỹ thuật cho máy bắt tự động (Gate 1 — 1 giây)** và **lỗi nghiệp vụ tuyển sinh cho người kiểm chéo 1–1 (Gate 2 — ≤ 90 giây/bản ghi)**.
@@ -27,7 +27,7 @@ flowchart LR
 | :-: | :--- | :--- | :--- |
 | **Cấp 1** | Văn bản pháp quy / PDF Đề án tuyển sinh / Trang chủ Quỹ & Cổng Chính phủ | Nghị định 116, PDF Đề án trên `.edu.vn`, `vietseeds.org`, `viethope.org`, `fondationvallet.org`, `lvcfoundation.org.vn`, `icd.edu.vn` | **Căn cứ gốc cao nhất** khi đối chiếu số liệu. |
 | **Cấp 2** | Chuyên trang Tuyển sinh / Phòng CTSV trường ĐH / Báo chính thống đồng tổ chức | `tuyensinh.dut.udn.vn`, `tuyensinh.hce.edu.vn`, `tiepsucdentruong.tuoitre.vn`, `tienphong.vn` | Dùng trực tiếp, kiểm tra rõ năm đăng bài. |
-| **Cấp 3** | Fanpage chính thức có xác thực của Trường / Đoàn trường / Quỹ học bổng | Fanpage Tuyển sinh tích xanh của trường | Chỉ dùng khi web chưa đăng văn bản; ghi rõ ngày đăng vào `verification_notes`. |
+| **Cấp 3** | Fanpage chính thức có xác thực của Trường / Đoàn trường / Quỹ học bổng | Fanpage Tuyển sinh tích xanh của trường | Chỉ dùng khi web chưa đăng văn bản; ghi rõ ngày đăng vào cột ghi chú nguồn trên Google Sheets nội bộ. |
 | **Cấp 4** | Blog cá nhân, bài tổng hợp trôi nổi không dẫn link gốc / không ghi năm | Các bài "Top học bổng..." copy lại không nguồn | **CẤM TUYỆT ĐỐI.** |
 
 ---

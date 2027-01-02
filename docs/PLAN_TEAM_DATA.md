@@ -36,8 +36,8 @@ flowchart LR
 | Research học bổng từ **≥ 5 trường**, phân tích dạng dữ liệu & điểm khác nhau | Khảo sát **14 trường ĐH** (3 miền × 4 khối ngành + 2 tư thục) + **7 Quỹ tổ chức độc lập** + **Du học MEXT** | [SPRINT1_RESEARCH_REPORT.md](SPRINT1_RESEARCH_REPORT.md) | Hoàn thành |
 | Đề xuất **cấu trúc dữ liệu & các trường thông tin** thống nhất với Engineer | Thiết kế **Data Schema v1.2** (45 trường / 5 nhóm) & **ERD 9 bảng đồng bộ sát sơ đồ gốc của PM** (`Universities`, `Majors`, `Scholarships`, `ScholarshipUniversities`, `ScholarshipMajors`, `ScholarshipReports`, `ScholarshipRounds` + 2 bảng mở rộng Suggest), Prototype SQL chạy thật (`SCHOLARSHIPS` trên SSMS 20) | [DATA_DICTIONARY.md](DATA_DICTIONARY.md), [scholarship_schema_v1.json](../schemas/scholarship_schema_v1.json), [scholarships_ssms.sql](../database/scholarships_ssms.sql) & [db_diagram.png](../database/db_diagram.png) | Hoàn thành 100% |
 | Chuẩn bị **≥ 10 bản ghi mẫu từ nguồn chính thức** cho Engineer thiết kế DB | **22/22 bản ghi mẫu chính thống đã kiểm chứng chéo (`100% verified`, `0 lỗi`)** (14 ĐH + 7 Quỹ độc lập + 1 Du học) | [scholarships_sample_v1.json](../data/samples/scholarships_sample_v1.json) & bản `.csv` | Hoàn thành 100% |
-| Đầu ra **Checklist kiểm chứng thông tin** & trình bày **10 phút ngày CN 03/01** | Checklist 2 cổng (**Auto-Gate + S-V-C-A 4 mắt**) & Bộ slide 15 trang (ảnh 14 ĐH + ảnh `db_diagram` thật) | [VERIFICATION_CHECKLIST.md](VERIFICATION_CHECKLIST.md) & [SLIDE_SPRINT1.pdf](SLIDE_SPRINT1.pdf) | Hoàn thành 100% |
-| Cập nhật người phụ trách, deadline & kết quả lên Google Sheets của PM | Phân công chi tiết Lô A (11 mẫu) & Lô B (11 mẫu) giữa **Gia Khánh** & **Ngọc Sĩ** khớp Giai đoạn 2 | [Google Sheets Checklist](https://docs.google.com/spreadsheets/d/1CHCwGqnVPTX3k5uJVppNGqKeQx67Rg_U07v7DMU6P1c/edit) | Sẵn sàng điền (Mục 2.3) |
+| Đầu ra **Checklist kiểm chứng thông tin** & trình bày **10 phút ngày CN 03/01** | Checklist 2 cổng (**Auto-Gate + S-V-C-A 4 mắt**), kịch bản thuyết trình & Bộ slide 15 trang (ảnh 14 ĐH + ảnh `db_diagram` 9 bảng khớp PM) | [VERIFICATION_CHECKLIST.md](VERIFICATION_CHECKLIST.md), [PRESENTATION_SPRINT1.md](PRESENTATION_SPRINT1.md) & [SLIDE_SPRINT1.pdf](SLIDE_SPRINT1.pdf) | Hoàn thành 100% |
+| Cập nhật người phụ trách, deadline & kết quả lên Google Sheets của PM | Phân công chi tiết Lô A (11 mẫu) & Lô B (11 mẫu) giữa **Gia Khánh** & **Ngọc Sĩ** khớp Giai đoạn 2 | [Google Sheets Checklist](https://docs.google.com/spreadsheets/d/1CHCwGqnVPTX3k5uJVppNGqKeQx67Rg_U07v7DMU6P1c/edit) | Hoàn thành 100% |
 
 ### 2.2. Ma trận Lấy mẫu Khoa học (14 Trường ĐH + 7 Quỹ Tổ chức Độc lập + Du học)
 
@@ -58,7 +58,7 @@ flowchart LR
 | **2** | Research & chuẩn hóa **Lô B (11 học bổng)**: Kinh tế (`NEU, HCE, UEH`), Sư phạm (`HNUE, DHS, HCMUE`), Y Dược (`HMU, Hue-UMP, UMP`) & 2 Quỹ độc lập (`Nâng bước thủ khoa, Lawrence S. Ting`) | **Ngọc Sĩ** | **Gia Khánh** | 02/01/2027 | `docs/SPRINT1_RESEARCH_REPORT.md` & `data/samples/scholarships_sample_v1.json` (`11/11 verified`) |
 | **3** | Thiết kế Data Schema v1.2 (45 trường / 5 nhóm) & ERD 9 bảng đồng bộ sơ đồ gốc của PM + mở rộng Suggest, Prototype SQL (`SCHOLARSHIPS` trên SSMS 20) & script `validate_samples.py` | **Gia Khánh** | **Ngọc Sĩ** | 02/01/2027 | `docs/DATA_DICTIONARY.md`, `schemas/scholarship_schema_v1.json`, `database/scholarships_ssms.sql`, `scripts/validate_samples.py` |
 | **4** | Xây dựng Checklist kiểm chứng 2 cổng (Auto-Gate & S-V-C-A) và hoàn tất kiểm duyệt chéo 4 mắt toàn bộ **22/22 bản ghi mẫu (`100% verified`, `0 lỗi`)** | **Ngọc Sĩ** & **Gia Khánh** | Đối soát 1–1 | 02/01/2027 | `docs/VERIFICATION_CHECKLIST.md` & `data/samples/scholarships_sample_v1.csv` |
-| **5** | Hoàn thiện Slide báo cáo 15 trang (ảnh 14 ĐH + `db_diagram.png` SSMS 20), gửi trước Schema/Sample cho **Tiến Trình** & **Khánh Ly** | **Gia Khánh** & **Ngọc Sĩ** | Cả team | 03/01/2027 | `docs/SLIDE_SPRINT1.pdf` |
+| **5** | Hoàn thiện Slide báo cáo 15 trang (ảnh 14 ĐH + `db_diagram.png` 9 bảng khớp PM) & kịch bản thuyết trình 10 phút, gửi trước cho **Tiến Trình** & **Khánh Ly** | **Gia Khánh** & **Ngọc Sĩ** | Cả team | 03/01/2027 | `docs/SLIDE_SPRINT1.pdf` & `docs/PRESENTATION_SPRINT1.md` |
 
 ---
 
@@ -104,7 +104,7 @@ flowchart LR
 - **Vòng 2 — Testing nội bộ Chương trình TVTS (`23/01 – 26/01`):**
   - Mời các anh/chị tư vấn viên TVTS Quảng Trị dùng thử bản Staging, rà soát độ chính xác nghiệp vụ tuyển sinh và xử lý toàn bộ phản hồi trước ngày `26/01`.
 - **Chốt Deploy & Bàn giao Vận hành (`27/01`):**
-  - Chạy quét 100% đường dẫn `source_url` đạt HTTP 200 trước khi Deploy chính thức trên `hocgi.vn`.
+  - Chạy quét 100% đường dẫn `source_url` và `apply_url` đạt HTTP 200 trước khi Deploy chính thức trên `hocgi.vn`.
   - Bàn giao hướng dẫn cập nhật dữ liệu định kỳ **2 đợt cao điểm/năm**: **Tháng 4–5** (khi các trường công bố Đề án tuyển sinh mới) và **Tháng 8–9** (mùa học bổng Tân sinh viên & Quỹ vượt khó).
 
 ---
@@ -113,8 +113,8 @@ flowchart LR
 
 | Team phối hợp | Team Data bàn giao / cung cấp | Team Data cần nhận lại | Mốc đồng bộ |
 | :--- | :--- | :--- | :---: |
-| **Team Engineer** *(Lead: Tiến Trình)* | • `DATA_DICTIONARY.md` & `scholarship_schema_v1.json`<br/>• Prototype SQL `scholarships_ssms.sql` + `db_diagram.png`<br/>• Bộ dữ liệu sạch: `22` mẫu (`03/01`) → `45–60` HB (`09/01`) → `75–95` HB (`17/01`)<br/>• Công thức Gợi ý 2 tầng & 10 hồ sơ test | • Bảng mã `universities` & `majors` hiện có trên `hocgi.vn`<br/>• Giao thức import/upsert JSON vào Staging DB<br/>• Link môi trường Staging để rà QA hiển thị | **03/01** (Chốt DB)<br/>**09/01** (Staging)<br/>**18/01** (Testing) |
-| **Team UX** *(Lead: Khánh Ly)* | • Phân tích 4 điểm khác biệt thực tế & 3 tầng điều kiện<br/>• Đề xuất Bộ lọc 5 nhóm & Form Gợi ý 5 câu ngắn gọn<br/>• Giới hạn độ dài text UI (`name <= 140`, `value_text <= 110`, `short_desc <= 240`) | • Kết quả phỏng vấn người dùng về bộ lọc ưu tiên nhất<br/>• Bản thiết kế UI trang Danh sách, Chi tiết & Form Gợi ý | **03/01** (Chốt Filter)<br/>**12/01** (Review UI)<br/>**18/01** (QA Mobile) |
+| **Team Engineer** *(Lead: Tiến Trình)* | • `DATA_DICTIONARY.md` (v1.2 — 9 bảng khớp PM) & `scholarship_schema_v1.json`<br/>• Prototype SQL `scholarships_ssms.sql` + `db_diagram.png` (9 bảng)<br/>• Bộ dữ liệu sạch: `22` mẫu (`03/01`) → `45–60` HB (`09/01`) → `75–95` HB (`17/01`)<br/>• Công thức Gợi ý 2 tầng & 10 hồ sơ test | • Bảng `Universities` & `Majors` (kèm `Id`) hiện có trên `hocgi.vn`<br/>• Giao thức import/upsert JSON vào Staging DB & luồng xử lý `ScholarshipReports` / `ScholarshipRounds`<br/>• Link môi trường Staging để rà QA hiển thị | **03/01** (Chốt DB)<br/>**09/01** (Staging)<br/>**18/01** (Testing) |
+| **Team UX** *(Lead: Khánh Ly)* | • Phân tích 7 điểm khác biệt thực tế & 3 tầng điều kiện<br/>• Đề xuất Bộ lọc 5 nhóm, Form Gợi ý 5 câu & 3 trường tùy chọn trang chi tiết (`DetailedDescription`, `ApplicationSteps`, `ApplyUrl`)<br/>• Giới hạn độ dài text UI (`name <= 140`, `value_text <= 110`, `short_desc <= 240`) | • Kết quả phỏng vấn người dùng về bộ lọc ưu tiên nhất<br/>• Bản thiết kế UI trang Danh sách, Chi tiết (kèm nút Báo lỗi `ScholarshipReports`) & Form Gợi ý | **03/01** (Chốt Filter)<br/>**12/01** (Review UI)<br/>**18/01** (QA Mobile) |
 
 ---
 

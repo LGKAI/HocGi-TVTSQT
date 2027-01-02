@@ -46,7 +46,7 @@ HocGi-TVTSQT/
 python scripts/validate_samples.py
 ```
 
-Script tự động kiểm tra toàn bộ **22 bản ghi mẫu** theo `schemas/scholarship_schema_v1.json`, in bảng thống kê độ phủ theo Khu vực / Khối ngành / Phạm vi / Đối tượng và đồng bộ ra `data/samples/scholarships_sample_v1.csv`.
+Script tự động kiểm tra toàn bộ **22 bản ghi mẫu** theo `schemas/scholarship_schema_v1.json` (Data Schema v1.2 — 45 trường / 5 nhóm), in bảng thống kê độ phủ theo Khu vực / Khối ngành / Phạm vi / Đối tượng và đồng bộ ra `data/samples/scholarships_sample_v1.csv`.
 
 ### Khởi tạo Prototype CSDL `SCHOLARSHIPS` trên SSMS 20
 
@@ -61,4 +61,4 @@ Mở file `database/scholarships_ssms.sql` trong **SSMS 20** và nhấn `F5` đ�
    - **Lô B (Ngọc Sĩ thu thập • Gia Khánh duyệt chéo — 11 bản ghi):** Khối Kinh tế (`NEU, HCE, UEH`) + Khối Sư phạm (`HNUE, DHS, HCMUE`) + Khối Y Dược (`HMU, Hue-UMP, UMP`) + 2 Quỹ độc lập (`Nâng bước thủ khoa, Lawrence S. Ting`).
 2. **Ghi chép nguồn chính thống** theo `data/raw_notes/school_research_template.md` và tổng hợp vào `docs/SPRINT1_RESEARCH_REPORT.md`.
 3. **Chuẩn hóa dữ liệu mẫu** vào `data/samples/scholarships_sample_v1.json` khớp từ điển `docs/DATA_DICTIONARY.md`.
-4. **Kiểm chứng chéo 2 cổng** theo `docs/VERIFICATION_CHECKLIST.md`: Chạy `python scripts/validate_samples.py` (`0 lỗi`), sau đó **Gia Khánh duyệt Lô B** và **Ngọc Sĩ duyệt Lô A** trước khi chốt trạng thái `"verified"`.
+4. **Kiểm chứng chéo 2 cổng** theo `docs/VERIFICATION_CHECKLIST.md`: Chạy `python scripts/validate_samples.py` (`0 lỗi`), ghi nhật ký kiểm duyệt vào Google Sheets nội bộ, sau đó **Gia Khánh duyệt Lô B** và **Ngọc Sĩ duyệt Lô A** trước khi chốt `Verification = "verified"`.

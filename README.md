@@ -24,6 +24,8 @@ HocGi-TVTSQT/
 │   └── assets/                               # 14 ảnh trường ĐH thực tế (12 Công lập 3 miền + FPT & VinUni)
 ├── schemas/
 │   └── scholarship_schema_v1.json            # JSON Schema chuẩn hóa cấu trúc học bổng (v1.0 - 44 trường / 6 nhóm)
+├── database/
+│   └── hoc_bong_ssms20.sql                   # Prototype T-SQL (SSMS 20): tạo CSDL HOC_BONG, 5 bảng N–N & nạp 22 mẫu Verified
 ├── data/
 │   ├── raw_notes/
 │   │   └── school_research_template.md       # Phiếu ghi chép khảo sát dùng chung cho Trường ĐH & Quỹ độc lập

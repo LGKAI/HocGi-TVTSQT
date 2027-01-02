@@ -22,5 +22,5 @@
 - **[S] Nguồn & Năm học:** Đã đúng nguồn Cấp 1–3 và gắn `annual_reference` nếu chưa có đề án 2027?
 - **[V] Giá trị & Thời hạn:** Đã ghi rõ `1 học kỳ` / `1 năm` / `toàn khóa 4–6 năm` và quyền lợi `mentoring_ky_nang` (nếu có)?
 - **[C] 3 Tầng điều kiện:** Có không cộng điểm ưu tiên? Giới hạn ngành/vùng hẹp? Điều kiện GPA duy trì? Cam kết bồi hoàn NĐ 116?
-- **[A] Hồ sơ & Hướng dẫn apply:** Xét tự động hay nộp riêng (bài luận / video / tâm thư viết tay)? Nếu tự nộp đơn cần ghi rõ `application_steps` (Bước 1 → Bước 2 → Bước 3), `detailed_description` (nếu có tiêu chí/lưu ý quan trọng) và `apply_url` (nếu link form nộp khác `source_url`).
-- **Mã `slug` trong `data/samples/scholarships_sample_v1.json`:** `...`
+- **[A] Hồ sơ & Hướng dẫn apply:** Xét tự động (`auto_on_admission`) hay nộp riêng (`apply_mode`)? Ghi rõ `application_steps` (Bước 1 → Bước 2 → Bước 3), `rounds` (nếu có ≥ 2 đợt nộp), `detailed_description` (nếu có lưu ý quan trọng) và `apply_url` (nếu link form nộp khác `source_url`).
+- **Mã `id` trong `data/samples/scholarships_sample_v1.json` & Phạm vi (`university_scope` / `major_scope`):** `...`

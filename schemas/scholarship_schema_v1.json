@@ -1,58 +1,58 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "HocGiScholarshipSchemaV1_1",
-  "description": "Cấu trúc dữ liệu chuẩn v1.1 (47 trường / 6 nhóm, gồm 3 trường tùy chọn mô tả chi tiết & hướng dẫn apply) cho học bổng trên hocgi.vn",
+  "title": "HocGiScholarshipSchemaV1_2",
+  "description": "Cấu trúc dữ liệu chuẩn v1.2 (45 trường / 5 nhóm) — Đồng bộ khung ERD gốc của PM trên hocgi.vn (bỏ slug, dùng id & verification, bổ sung major_scope, major_codes, rounds) kết hợp mở rộng cho Suggest Engine & Trang chi tiết",
   "type": "object",
   "required": [
-    "slug",
-    "title",
-    "scope",
-    "provider_type",
+    "id",
+    "name",
+    "season",
     "provider_name",
+    "provider_type",
+    "scope",
+    "university_scope",
     "university_codes",
-    "university_names",
     "region",
     "destination_country",
-    "academic_year",
-    "target_stage",
+    "major_scope",
+    "major_codes",
     "academic_fields",
-    "applicable_majors",
+    "target_stage",
+    "education_level",
     "scholarship_type",
     "target_tags",
-    "education_level",
     "value_type",
     "currency",
     "benefits",
-    "value_display_text",
+    "value_text",
     "duration",
     "eligibility_summary",
     "eligibility_criteria",
-    "application_method",
+    "apply_mode",
     "is_recurring",
     "status",
     "short_description",
     "source_url",
-    "source_type",
-    "verified_by",
-    "verified_at",
-    "review_status"
+    "verification"
   ],
   "properties": {
-    "slug": {
-      "type": "string",
-      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+    "id": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "Mã định danh duy nhất của học bổng (khớp khóa chính Id trên hocgi.vn)"
     },
-    "title": {
+    "name": {
       "type": "string",
-      "maxLength": 140
+      "maxLength": 140,
+      "description": "Tên chuẩn hóa của chương trình học bổng (khớp cột Name)"
     },
-    "scope": {
+    "season": {
       "type": "string",
-      "enum": [
-        "domestic_university",
-        "domestic_external_fund",
-        "study_abroad"
-      ]
+      "description": "Mùa tuyển sinh / Năm học áp dụng, VD: 2025-2026, 2026-2027 (khớp cột Season)"
+    },
+    "provider_name": {
+      "type": "string",
+      "description": "Tên đơn vị tài trợ / cấp học bổng (khớp cột ProviderName)"
     },
     "provider_type": {
       "type": "string",
@@ -63,16 +63,27 @@
         "foreign_gov_org"
       ]
     },
-    "provider_name": {
-      "type": "string"
+    "scope": {
+      "type": "string",
+      "enum": [
+        "domestic_university",
+        "domestic_external_fund",
+        "study_abroad"
+      ]
+    },
+    "university_scope": {
+      "type": "string",
+      "enum": [
+        "specific_universities",
+        "all_domestic",
+        "study_abroad"
+      ],
+      "description": "Phạm vi áp dụng theo trường ĐH (khớp cột UniversityScope của PM)"
     },
     "university_codes": {
       "type": "array",
-      "items": { "type": "string" }
-    },
-    "university_names": {
-      "type": "array",
-      "items": { "type": "string" }
+      "items": { "type": "string" },
+      "description": "Mã trường Bộ GD&ĐT map vào bảng nối ScholarshipUniversities (mảng rỗng [] nếu all_domestic hoặc study_abroad)"
     },
     "region": {
       "type": "string",
@@ -87,20 +98,18 @@
     "destination_country": {
       "type": "string"
     },
-    "academic_year": {
-      "type": "string"
+    "major_scope": {
+      "type": "string",
+      "enum": [
+        "all_majors",
+        "specific_majors"
+      ],
+      "description": "Phạm vi áp dụng theo ngành học (khớp cột MajorScope của PM)"
     },
-    "target_stage": {
+    "major_codes": {
       "type": "array",
-      "minItems": 1,
-      "items": {
-        "type": "string",
-        "enum": [
-          "lop_12",
-          "tan_sinh_vien",
-          "sinh_vien_dai_hoc"
-        ]
-      }
+      "items": { "type": "string" },
+      "description": "Danh sách mã ngành chuẩn hóa map vào bảng nối ScholarshipMajors (mảng rỗng [] nếu all_majors)"
     },
     "academic_fields": {
       "type": "array",
@@ -116,10 +125,30 @@
         ]
       }
     },
-    "applicable_majors": {
+    "target_stage": {
       "type": "array",
       "minItems": 1,
-      "items": { "type": "string" }
+      "items": {
+        "type": "string",
+        "enum": [
+          "lop_12",
+          "tan_sinh_vien",
+          "sinh_vien_dai_hoc"
+        ]
+      }
+    },
+    "education_level": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "enum": [
+          "thpt_lop_12",
+          "dai_hoc",
+          "sau_dai_hoc",
+          "trao_doi_ngan_han"
+        ]
+      }
     },
     "scholarship_type": {
       "type": "string",
@@ -151,19 +180,6 @@
           "nganh_dac_thu_uu_tien",
           "nghien_cuu_khoa_hoc",
           "dai_tra"
-        ]
-      }
-    },
-    "education_level": {
-      "type": "array",
-      "minItems": 1,
-      "items": {
-        "type": "string",
-        "enum": [
-          "thpt_lop_12",
-          "dai_hoc",
-          "sau_dai_hoc",
-          "trao_doi_ngan_han"
         ]
       }
     },
@@ -221,9 +237,10 @@
         }
       }
     },
-    "value_display_text": {
+    "value_text": {
       "type": "string",
-      "maxLength": 110
+      "maxLength": 110,
+      "description": "Chuỗi tóm tắt giá trị ngắn gọn hiển thị trực tiếp trên UI (khớp cột ValueText)"
     },
     "duration": {
       "type": "string"
@@ -277,7 +294,7 @@
       "type": "array",
       "items": { "type": "string" }
     },
-    "application_method": {
+    "apply_mode": {
       "type": "string",
       "enum": [
         "auto_on_admission",
@@ -285,22 +302,37 @@
         "offline_school_ctsv",
         "separate_exam_dossier",
         "via_embassy_org"
-      ]
+      ],
+      "description": "Hình thức ứng tuyển (khớp cột ApplyMode của PM)"
     },
     "application_steps": {
       "type": ["array", "string", "null"],
       "items": { "type": "string" },
-      "description": "Hướng dẫn nộp hồ sơ từng bước (Bước 1 -> Bước 2 -> Bước 3) dạng mảng hoặc Markdown; cho phép null với học bổng xét tự động"
+      "description": "Hướng dẫn nộp hồ sơ từng bước (Bước 1 -> Bước 2 -> Bước 3); cho phép null với học bổng xét tự động"
     },
     "apply_url": {
       "type": ["string", "null"],
-      "description": "Link trực tiếp tới form/cổng nộp hồ sơ khi khác source_url; nếu null thì giao diện mặc định dùng source_url"
+      "description": "Link trực tiếp tới form/cổng nộp hồ sơ nếu khác source_url; null thì giao diện mặc định dùng source_url"
     },
     "open_date": {
       "type": ["string", "null"]
     },
-    "deadline_date": {
-      "type": ["string", "null"]
+    "close_date": {
+      "type": ["string", "null"],
+      "description": "Hạn chót nộp hồ sơ chuẩn ISO YYYY-MM-DD (khớp cột CloseDate của PM)"
+    },
+    "rounds": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name", "open_date", "close_date"],
+        "properties": {
+          "name": { "type": "string" },
+          "open_date": { "type": ["string", "null"] },
+          "close_date": { "type": ["string", "null"] }
+        }
+      },
+      "description": "Danh sách đợt nộp map vào bảng ScholarshipRounds (dùng khi học bổng có >= 2 đợt nộp)"
     },
     "is_recurring": {
       "type": "boolean"
@@ -329,33 +361,14 @@
     "source_url": {
       "type": "string"
     },
-    "source_type": {
+    "verification": {
       "type": "string",
       "enum": [
-        "official_website",
-        "admission_scheme_pdf",
-        "government_decree",
-        "official_fanpage",
-        "gov_embassy_portal"
-      ]
-    },
-    "verified_by": {
-      "type": "string"
-    },
-    "verified_at": {
-      "type": "string"
-    },
-    "review_status": {
-      "type": "string",
-      "enum": [
-        "draft",
         "verified",
-        "published",
-        "archived"
-      ]
-    },
-    "verification_notes": {
-      "type": ["string", "null"]
+        "needs_review",
+        "unverified"
+      ],
+      "description": "Trạng thái xác minh nguồn chính thống trên sản phẩm (khớp cột Verification của PM; nhật ký ai nhập/ai duyệt lưu ở Google Sheets nội bộ)"
     }
   }
 }

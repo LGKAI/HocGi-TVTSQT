@@ -41,29 +41,27 @@
 
 ## PHẦN 2: CẤU TRÚC DỮ LIỆU, LƯỢC ĐỒ CSDL & PROTOTYPE SQL (SLIDE 5 – 7 | ~2 PHÚT 30 GIÂY)
 
-### Slide 5 — Cấu trúc Dữ liệu: Data Schema v1.1 (47 Trường) *(50 giây)*
-- **Mục tiêu:** Trình bày rõ các nhóm trường thông tin đề xuất và cách dùng JSON cho các phần biến thiên.
+### Slide 5 — Cấu trúc Dữ liệu: Data Schema v1.2 (45 Trường — Đồng bộ PM) *(50 giây)*
+- **Mục tiêu:** Trình bày 5 nhóm trường thông tin đã tinh gọn khớp tên cột của anh PM và bổ sung các cấu trúc biến thiên phục vụ Gợi ý.
 - **Lời thoại gợi ý:**
-  > "Từ 4 đặc thù thực tế đó, bọn em đề xuất **Data Schema v1.1 gồm 47 trường thông tin chia thành 6 nhóm**: Định danh & nguồn cấp, Đối tượng & khối ngành, Giá trị & quyền lợi, Điều kiện & hướng dẫn nộp hồ sơ, Hiển thị & tìm kiếm, và nhóm Kiểm chứng nguồn. Trong đó có **3 trường tùy chọn cho phép NULL** (`detailed_description`, `application_steps`, `apply_url`) giúp Team Engineer và Team UX dựng được trang chi tiết kèm hướng dẫn nộp từng bước cho các quỹ phức tạp, còn các học bổng xét tự động thì không cần điền dài dòng.
-  > Bên phải là ví dụ cấu trúc dữ liệu dạng JSON cho hai phần biến thiên nhất: mảng `value_tiers` để lưu nhiều bậc thưởng trong cùng một chương trình, và đối tượng `eligibility_criteria` lưu ngưỡng điểm thi THPT, cờ không cộng điểm ưu tiên, GPA, IELTS — giúp sau này Team Engineer viết bộ lọc và gợi ý chính xác mà không làm bảng bị loãng cột NULL."
+  > "Từ 4 đặc thù thực tế kết hợp đối chiếu trực tiếp sơ đồ thiết kế gốc của anh PM trên `hocgi.vn`, bọn em đề xuất **Data Schema v1.2 gồm 45 trường chia 5 nhóm**: Định danh & phạm vi trường, Đối tượng & ngành học, Giá trị & quyền lợi, Điều kiện & hướng dẫn nộp hồ sơ, và Hiển thị & xác minh nguồn. Bọn em đã tinh gọn bỏ `slug`, chuyển nhật ký QA nội bộ (ai thu thập, ai duyệt) sang Google Sheets và giữ gọn cột `verification` đúng như sơ đồ anh PM, đồng thời thêm **3 trường tùy chọn cho phép NULL** (`detailed_description`, `application_steps`, `apply_url`) cho trang chi tiết.
+  > Bên phải là ví dụ cấu trúc dữ liệu dạng JSON cho hai phần biến thiên nhất: mảng `value_tiers` lưu nhiều bậc thưởng và `eligibility_criteria` lưu ngưỡng điểm THPT, cờ không cộng điểm ưu tiên, GPA, IELTS để Team Engineer viết bộ lọc và gợi ý chính xác."
 
-### Slide 6 — Lược đồ CSDL `SCHOLARSHIPS` Thực nghiệm trên SSMS 20 *(50 giây)*
-- **Mục tiêu:** Tạo điểm nhấn kỹ thuật ấn tượng nhất trong bài thuyết trình bằng hình ảnh `db_diagram` chạy thật.
-- **Điểm nhấn thao tác:** Chỉ tay vào ảnh lược đồ `db_diagram.png` trên slide (nếu Tiến Trình hoặc anh PM hỏi sâu, bạn có thể mở nhanh SSMS 20 chạy 1 câu `SELECT` demo).
+### Slide 6 — Lược đồ CSDL `SCHOLARSHIPS` Thực nghiệm trên SSMS 20 (9 Bảng) *(50 giây)*
+- **Mục tiêu:** Tạo điểm nhấn kỹ thuật ấn tượng nhất trong bài thuyết trình: cho thấy Team Data đã chủ động khớp 100% khung Database sẵn có của anh PM trên `hocgi.vn`.
+- **Điểm nhấn thao tác:** Chỉ tay vào ảnh lược đồ `db_diagram.png` 9 bảng trên slide (nếu Tiến Trình hoặc anh PM hỏi sâu, mở nhanh SSMS 20 chạy 1 trong 4 câu `SELECT` demo).
 - **Lời thoại gợi ý:**
-  > "Để anh PM và Tiến Trình dễ hình dung và kiểm chứng thiết kế này chạy thực tế ra sao, bọn em đã dựng sẵn một bản mẫu CSDL mang tên **`SCHOLARSHIPS`** trên **SSMS 20** và nạp thử đủ 14 trường cùng 22 học bổng mẫu.
-  > Như hình lược đồ bên trái, thiết kế gồm **3 bảng lõi và 2 bảng phụ**:
-  > 3 bảng lõi là `Universities`, `Scholarships` (có sẵn 3 cột tùy chọn `DetailedDescription`, `ApplicationSteps`, `ApplyUrl` cho trang chi tiết và hướng dẫn nộp từng bước) và bảng nối nhiều–nhiều `ScholarshipUniversities`.
-  > 2 bảng phụ là `ScholarshipValueTiers` (1–nhiều) lưu các bậc học bổng và `ScholarshipEligibility` (1–1) lưu điều kiện lọc.
-  > Đây là bản Prototype đề xuất để Team Engineer tham khảo — khi triển khai thật trên hệ quản trị của `hocgi.vn`, Trình có thể giữ tách 5 bảng thuần SQL như thế này hoặc gộp 2 bảng phụ thành cột `JSONB` nếu dùng PostgreSQL."
+  > "Để anh PM và Tiến Trình thấy thiết kế này khớp trực tiếp vào hệ thống `hocgi.vn` hiện tại như thế nào, bọn em đã dựng bản mẫu CSDL **`SCHOLARSHIPS`** gồm **9 bảng** trên **SSMS 20** và nạp thử đủ 14 trường, 13 ngành và 22 học bổng mẫu.
+  > Như hình lược đồ bên trái, thiết kế giữ trọn khung gốc của anh PM: **2 bảng có sẵn** là `Universities` và `Majors`, **4 bảng lõi** là `Scholarships` (đặt 12 cột chuẩn PM lên đầu kèm `Verification`), `ScholarshipUniversities`, `ScholarshipMajors`, `ScholarshipReports` (người dùng báo lỗi) và bảng mở rộng **nhiều đợt nộp** `ScholarshipRounds` (dùng cho VinUni, FPT).
+  > Trên nền khung đó, bọn em mở rộng thêm đúng **2 bảng phục vụ lọc và gợi ý** là `ScholarshipValueTiers` (1–N) và `ScholarshipEligibility` (1–1) — khi lên triển khai thật, Trình có thể giữ 2 bảng này hoặc gộp thành cột `JSONB` nếu dùng PostgreSQL."
 
 ### Slide 7 — Kiến trúc Quan hệ N–N, Indexing & Prototype SQL *(50 giây)*
 - **Mục tiêu:** Giải thích ngắn gọn 3 quyết định kỹ thuật để thống nhất với Tiến Trình.
 - **Lời thoại gợi ý:**
   > "Slide này tóm tắt 3 điểm kỹ thuật cốt lõi bọn em muốn thống nhất với Team Engineer:
-  > Một là, dùng bảng nối N–N kết hợp cột cờ `AppliesToAllUnis` để xử lý gọn cả học bổng riêng từng trường, quỹ cụm trường, 7 quỹ toàn quốc lẫn du học mà không bao giờ vướng lỗi khóa ngoại.
-  > Hai là, đề xuất sẵn các nhóm **Index** trên phạm vi, khu vực, trạng thái, khoảng giá trị VNĐ và hạn nộp để bộ lọc tải nhanh.
-  > Ba là, toàn bộ script `scholarships_ssms.sql` đều đã chú thích tiếng Việt từng thuộc tính và có sẵn 4 truy vấn kiểm thử (kể cả fallback `ApplyUrl -> SourceUrl`), bọn em đã đẩy lên GitHub để Tiến Trình tiện xem lại ngay."
+  > Một là, dùng cặp bảng nối N–N (`ScholarshipUniversities` và `ScholarshipMajors`) kết hợp cờ `UniversityScope` và `MajorScope` đúng chuẩn thiết kế của anh PM để xử lý mượt cả học bổng từng trường, ngành hẹp (Sư phạm NĐ 116, Y đặc thù), 7 quỹ toàn quốc lẫn du học MEXT.
+  > Hai là, đề xuất sẵn 4 nhóm **Index** trên phạm vi trường/ngành, khu vực, trạng thái, khoảng giá trị VNĐ và `CloseDate` để bộ lọc tải nhanh.
+  > Ba là, toàn bộ script `scholarships_ssms.sql` đều đã chú thích tiếng Việt từng thuộc tính và có sẵn 4 truy vấn kiểm thử (kể cả `ScholarshipRounds`, `ScholarshipReports` và fallback `ApplyUrl -> SourceUrl`), đã đẩy sẵn lên GitHub để Tiến Trình xem lại ngay."
 
 ---
 
@@ -84,8 +82,8 @@
 - **Lời thoại gợi ý:**
   > "Vì thông tin học bổng liên quan trực tiếp đến định hướng của học sinh lớp 12 nên sai số liệu là rất nguy hiểm. Với quy mô 2 thành viên, bọn em thiết kế **quy trình kiểm chứng 2 cổng**:
   > Đầu tiên, chỉ thu thập từ **nguồn Cấp 1 đến Cấp 3** (văn bản pháp quy, Đề án tuyển sinh PDF, website trường/quỹ, fanpage chính thức) — cấm tuyệt đối nguồn blog trôi nổi.
-  > **Cổng 1** chạy tự động bằng script Python `validate_samples.py` để máy bắt 100% lỗi cấu trúc trên đủ 47 trường, kiểm tra kiểu dữ liệu, bộ Enum, URL (`source_url`, `apply_url`), trùng khóa và độ dài hiển thị UI chỉ trong 1 giây.
-  > Sau khi qua Cổng 1 mới sang **Cổng 2**: hai thành viên kiểm duyệt chéo cho nhau, nguyên tắc là **không ai tự duyệt bài của mình**."
+  > **Cổng 1** chạy tự động bằng script Python `validate_samples.py` để máy bắt 100% lỗi cấu trúc trên đủ 45 trường, kiểm tra tính nhất quán `university_scope` / `major_scope`, bộ Enum, đợt nộp `rounds`, URL (`source_url`, `apply_url`), trùng `id` và độ dài hiển thị UI chỉ trong 1 giây.
+  > Sau khi qua Cổng 1 mới sang **Cổng 2**: hai thành viên kiểm duyệt chéo cho nhau trên Google Sheets nội bộ, chốt xong mới gắn `verification = verified` vào CSDL sản phẩm. Nguyên tắc là **không ai tự duyệt bài của mình**."
 
 ### Slide 11 — Bộ Tiêu chí Kiểm duyệt Ngữ nghĩa S-V-C-A *(40 giây)*
 - **Mục tiêu:** Làm rõ nội dung kiểm duyệt ở Cổng 2 và các lỗi bị chặn tuyệt đối.
@@ -113,7 +111,7 @@
 - **Mục tiêu:** Nêu đúng những điểm cần chốt ngay trong buổi họp hôm nay với Tiến Trình và Khánh Ly.
 - **Lời thoại gợi ý:**
   > "Để tuần sau cả 3 team chạy mượt và không bị lệch nhau, sau buổi họp hôm nay bọn em rất mong chốt sớm 2 nhóm đầu việc:
-  > Với **Team Engineer (Tiến Trình):** Nhờ Trình xem lại lược đồ 5 bảng trên `scholarships_ssms.sql`, gửi giúp bọn em bảng mã trường/ngành hiện tại của `hocgi.vn` và chốt chuẩn định dạng file import lên Staging.
+  > Với **Team Engineer (Tiến Trình):** Nhờ Trình đối chiếu lại lược đồ 9 bảng trên `scholarships_ssms.sql` (đã khớp khung gốc của anh PM), gửi giúp bọn em bảng `Universities` và `Majors` hiện tại của `hocgi.vn` và chốt chuẩn định dạng file import lên Staging.
   > Với **Team UX (Khánh Ly):** Rất mong khớp với Ly bộ lọc 5 nhóm, form gợi ý tối giản 5 câu dễ thao tác trên điện thoại, cách trình bày trang chi tiết (mô tả sâu + hướng dẫn apply từng bước + nút nộp hồ sơ), cũng như nhãn *Tham khảo chu kỳ năm* và hộp cảnh báo cam kết *Nghị định 116*."
 
 ### Slide 14 — Phân công Công việc Team Data — Sprint 1 *(35 giây)*

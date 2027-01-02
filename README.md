@@ -17,15 +17,15 @@ HocGi-TVTSQT/
 ├── docs/
 │   ├── PLAN_TEAM_DATA.md                     # Kế hoạch toàn trình Sprint 1 -> Sprint 4 cho Team 2 người
 │   ├── SPRINT1_RESEARCH_REPORT.md            # Báo cáo khảo sát 14 trường ĐH + 7 Quỹ độc lập + Du học MEXT
-│   ├── DATA_DICTIONARY.md                    # Đặc tả Data Schema v1.1 (47 trường / 6 nhóm), ERD & Indexing
+│   ├── DATA_DICTIONARY.md                    # Đặc tả Data Schema v1.2 (45 trường / 5 nhóm) & ERD 9 bảng khớp PM
 │   ├── VERIFICATION_CHECKLIST.md             # Quy trình kiểm chứng thông tin 2 cổng (Auto-Gate & S-V-C-A)
 │   ├── PRESENTATION_SPRINT1.md               # Kịch bản thuyết trình chi tiết từng trang cho bộ 15 slide
 │   └── SLIDE_SPRINT1.pdf                     # Bộ slide báo cáo Sprint 1 (15 trang, xuất từ Canva)
 ├── schemas/
-│   └── scholarship_schema_v1.json            # JSON Schema chuẩn hóa cấu trúc học bổng (v1.1 - 47 trường)
+│   └── scholarship_schema_v1.json            # JSON Schema chuẩn hóa cấu trúc học bổng (v1.2 - 45 trường khớp PM)
 ├── database/
-│   ├── scholarships_ssms.sql                 # Prototype T-SQL (SSMS 20): tạo CSDL SCHOLARSHIPS, 5 bảng N–N & nạp 22 mẫu
-│   └── db_diagram.png                        # Ảnh chụp Lược đồ Quan hệ thực tế 5 bảng từ SSMS 20
+│   ├── scholarships_ssms.sql                 # Prototype T-SQL (SSMS 20): CSDL SCHOLARSHIPS 9 bảng khớp PM & 22 mẫu
+│   └── db_diagram.png                        # Ảnh chụp Lược đồ Quan hệ thực tế 9 bảng từ SSMS 20
 ├── data/
 │   ├── raw_notes/
 │   │   └── school_research_template.md       # Phiếu ghi chép khảo sát dùng chung cho Trường ĐH & Quỹ độc lập
@@ -50,7 +50,7 @@ Script tự động kiểm tra toàn bộ **22 bản ghi mẫu** theo `schemas/s
 
 ### Khởi tạo Prototype CSDL `SCHOLARSHIPS` trên SSMS 20
 
-Mở file `database/scholarships_ssms.sql` trong **SSMS 20** và nhấn `F5` để tạo tự động CSDL **`SCHOLARSHIPS`**, 5 bảng chuẩn hóa (`Universities`, `Scholarships`, `ScholarshipUniversities`, `ScholarshipValueTiers`, `ScholarshipEligibility` kèm comment tiếng Việt từng thuộc tính), nạp sẵn **14 trường ĐH + 22 bản ghi mẫu Verified** và xuất trực tiếp **Database Diagram** đối chiếu cùng Team Engineer (**Tiến Trình**).
+Mở file `database/scholarships_ssms.sql` trong **SSMS 20** và nhấn `F5` để tạo tự động CSDL **`SCHOLARSHIPS`**, **9 bảng chuẩn hóa đồng bộ sát sơ đồ gốc của PM** (`Universities`, `Majors`, `Scholarships`, `ScholarshipUniversities`, `ScholarshipMajors`, `ScholarshipReports`, `ScholarshipRounds`, `ScholarshipValueTiers`, `ScholarshipEligibility` kèm comment tiếng Việt từng thuộc tính), nạp sẵn **14 trường ĐH, 13 ngành học & 22 bản ghi mẫu Verified** và xuất trực tiếp **Database Diagram** đối chiếu cùng Team Engineer (**Tiến Trình**).
 
 ---
 

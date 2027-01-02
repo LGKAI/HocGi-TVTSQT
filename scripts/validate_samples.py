@@ -1,17 +1,16 @@
 #!/usr/bin/env python3
 """
-Script kiểm tra tự động bộ dữ liệu mẫu học bổng (Sprint 1 - Team Data hocgi.vn).
-- Chỉ sử dụng thư viện chuẩn của Python 3.9+ (không cần cài thêm package ngoài).
-- Kiểm tra cấu trúc, trường bắt buộc, giá trị enum, logic số tiền, định dạng ngày & URL, trùng lặp slug.
-- Xuất thống kê độ phủ ma trận (Khu vực x Khối ngành x Trường ĐH) cho buổi họp Sprint 1.
-- Tự động đồng bộ ra file CSV (UTF-8 BOM) để mở bằng Excel hoặc upload Google Sheets.
+Script kiểm tra tự động bộ dữ liệu mẫu học bổng (Data Schema v1.2 - Team Data hocgi.vn).
+- Đồng bộ khung ERD gốc của PM (Id, Name, Season, UniversityScope, MajorScope, ValueText,
+  ApplyMode, OpenDate, CloseDate, SourceUrl, Verification, Rounds) + mở rộng Suggest Engine.
+- Chỉ dùng thư viện chuẩn Python 3.9+ (không cần cài package ngoài).
+- Tự động đồng bộ ra file CSV (UTF-8 BOM) để mở bằng Excel hoặc Google Sheets.
 """
 
 from __future__ import annotations
 
 import csv
 import json
-import re
 import sys
 from collections import Counter
 from datetime import date
@@ -31,8 +30,6 @@ SCHEMA_PATH = ROOT_DIR / "schemas" / "scholarship_schema_v1.json"
 SAMPLE_JSON_PATH = ROOT_DIR / "data" / "samples" / "scholarships_sample_v1.json"
 SAMPLE_CSV_PATH = ROOT_DIR / "data" / "samples" / "scholarships_sample_v1.csv"
 
-SLUG_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
-
 
 def is_iso_date(val: str) -> bool:
     try:
@@ -51,10 +48,11 @@ def validate_record(
     idx: int,
     rec: dict,
     schema: dict,
-    seen_slugs: set[str],
+    seen_ids: set[int],
 ) -> list[str]:
     errors: list[str] = []
-    label = rec.get("slug") or f"index_{idx}"
+    rec_id = rec.get("id")
+    label = f"id={rec_id}" if rec_id is not None else f"index_{idx}"
     props = schema["properties"]
     required_fields = schema["required"]
 
@@ -62,24 +60,24 @@ def validate_record(
         if field not in rec:
             errors.append(f"[{label}] Thiếu trường bắt buộc: '{field}'")
 
-    slug = rec.get("slug")
-    if isinstance(slug, str):
-        if not SLUG_RE.match(slug):
-            errors.append(f"[{label}] 'slug' không đúng chuẩn kebab-case: '{slug}'")
-        if slug in seen_slugs:
-            errors.append(f"[{label}] Trùng lặp 'slug': '{slug}'")
-        seen_slugs.add(slug)
+    if not isinstance(rec_id, int) or rec_id < 1:
+        errors.append(f"[{label}] 'id' phải là số nguyên >= 1")
+    else:
+        if rec_id in seen_ids:
+            errors.append(f"[{label}] Trùng lặp 'id': {rec_id}")
+        seen_ids.add(rec_id)
 
     single_enum_fields = [
         "scope",
         "provider_type",
+        "university_scope",
         "region",
+        "major_scope",
         "scholarship_type",
         "value_type",
-        "application_method",
+        "apply_mode",
         "status",
-        "source_type",
-        "review_status",
+        "verification",
     ]
     for field in single_enum_fields:
         val = rec.get(field)
@@ -110,6 +108,21 @@ def validate_record(
                     f"[{label}] Phần tử '{item}' trong '{field}' không nằm trong danh mục chuẩn: {allowed}"
                 )
 
+    # Kiểm tra tính nhất quán của university_scope & major_scope (khớp thiết kế PM)
+    u_scope = rec.get("university_scope")
+    u_codes = rec.get("university_codes", [])
+    if u_scope == "specific_universities" and not u_codes:
+        errors.append(f"[{label}] 'university_scope=specific_universities' nhưng 'university_codes' rỗng")
+    if u_scope in ("all_domestic", "study_abroad") and u_codes:
+        errors.append(f"[{label}] 'university_scope={u_scope}' thì 'university_codes' nên để mảng rỗng []")
+
+    m_scope = rec.get("major_scope")
+    m_codes = rec.get("major_codes", [])
+    if m_scope == "specific_majors" and not m_codes:
+        errors.append(f"[{label}] 'major_scope=specific_majors' nhưng 'major_codes' rỗng")
+    if m_scope == "all_majors" and m_codes:
+        errors.append(f"[{label}] 'major_scope=all_majors' thì 'major_codes' nên để mảng rỗng []")
+
     v_min = rec.get("value_min_vnd")
     v_max = rec.get("value_max_vnd")
     if v_min is not None and (not isinstance(v_min, int) or v_min < 0):
@@ -128,8 +141,8 @@ def validate_record(
         )
 
     for str_field, max_len in (
-        ("title", 140),
-        ("value_display_text", 110),
+        ("name", 140),
+        ("value_text", 110),
         ("short_description", 240),
     ):
         val = rec.get(str_field, "")
@@ -141,9 +154,7 @@ def validate_record(
     for opt_str_field in ("renewal_condition", "obligation_commitment", "detailed_description"):
         opt_val = rec.get(opt_str_field)
         if opt_val is not None and not isinstance(opt_val, str):
-            errors.append(
-                f"[{label}] '{opt_str_field}' phải là chuỗi hoặc null"
-            )
+            errors.append(f"[{label}] '{opt_str_field}' phải là chuỗi hoặc null")
 
     steps = rec.get("application_steps")
     if steps is not None:
@@ -175,9 +186,20 @@ def validate_record(
                 continue
             for req_k in ("tier_name", "value_text", "condition_text"):
                 if not tier.get(req_k):
-                    errors.append(
-                        f"[{label}] value_tiers[{t_idx}] thiếu '{req_k}'"
-                    )
+                    errors.append(f"[{label}] value_tiers[{t_idx}] thiếu '{req_k}'")
+
+    rounds = rec.get("rounds", [])
+    if not isinstance(rounds, list):
+        errors.append(f"[{label}] 'rounds' phải là mảng")
+    else:
+        for r_idx, rnd in enumerate(rounds):
+            if not isinstance(rnd, dict) or not rnd.get("name"):
+                errors.append(f"[{label}] rounds[{r_idx}] thiếu 'name'")
+                continue
+            for d_k in ("open_date", "close_date"):
+                dv = rnd.get(d_k)
+                if dv is not None and (not isinstance(dv, str) or not is_iso_date(dv)):
+                    errors.append(f"[{label}] rounds[{r_idx}].{d_k} không đúng YYYY-MM-DD: '{dv}'")
 
     crit = rec.get("eligibility_criteria")
     if not isinstance(crit, dict):
@@ -195,7 +217,7 @@ def validate_record(
                 f"[{label}] 'eligibility_criteria.hsg_level' không hợp lệ: '{hsg}'"
             )
 
-    for d_field in ("open_date", "deadline_date", "verified_at"):
+    for d_field in ("open_date", "close_date"):
         d_val = rec.get(d_field)
         if d_val is not None:
             if not isinstance(d_val, str) or not is_iso_date(d_val):
@@ -212,39 +234,41 @@ def validate_record(
 
 def export_to_csv(records: list[dict], csv_path: Path) -> None:
     fieldnames = [
-        "slug",
-        "title",
+        "id",
+        "name",
+        "season",
         "scope",
+        "university_scope",
+        "university_codes",
+        "major_scope",
+        "major_codes",
         "region",
         "academic_fields",
         "provider_type",
         "provider_name",
-        "university_codes",
-        "university_names",
         "destination_country",
-        "academic_year",
         "target_stage",
         "scholarship_type",
-        "applicable_majors",
         "value_type",
         "currency",
         "value_min_vnd",
         "value_max_vnd",
         "tuition_coverage_pct",
-        "value_display_text",
+        "value_text",
         "duration",
         "tiers_count",
-        "application_method",
+        "rounds_count",
+        "apply_mode",
         "has_detailed_description",
         "has_application_steps",
         "apply_url",
-        "deadline_date",
+        "open_date",
+        "close_date",
         "has_renewal_condition",
         "has_obligation_commitment",
         "status",
         "source_url",
-        "review_status",
-        "verified_by",
+        "verification",
     ]
     with csv_path.open("w", encoding="utf-8-sig", newline="") as f:
         writer = csv.DictWriter(f, fieldnames=fieldnames)
@@ -252,47 +276,41 @@ def export_to_csv(records: list[dict], csv_path: Path) -> None:
         for r in records:
             writer.writerow(
                 {
-                    "slug": r.get("slug", ""),
-                    "title": r.get("title", ""),
+                    "id": r.get("id", ""),
+                    "name": r.get("name", ""),
+                    "season": r.get("season", ""),
                     "scope": r.get("scope", ""),
+                    "university_scope": r.get("university_scope", ""),
+                    "university_codes": "|".join(r.get("university_codes", [])),
+                    "major_scope": r.get("major_scope", ""),
+                    "major_codes": "|".join(r.get("major_codes", [])),
                     "region": r.get("region", ""),
                     "academic_fields": "|".join(r.get("academic_fields", [])),
                     "provider_type": r.get("provider_type", ""),
                     "provider_name": r.get("provider_name", ""),
-                    "university_codes": "|".join(r.get("university_codes", [])),
-                    "university_names": "|".join(r.get("university_names", [])),
                     "destination_country": r.get("destination_country", ""),
-                    "academic_year": r.get("academic_year", ""),
                     "target_stage": "|".join(r.get("target_stage", [])),
                     "scholarship_type": r.get("scholarship_type", ""),
-                    "applicable_majors": "|".join(r.get("applicable_majors", [])),
                     "value_type": r.get("value_type", ""),
                     "currency": r.get("currency", ""),
                     "value_min_vnd": r.get("value_min_vnd", ""),
                     "value_max_vnd": r.get("value_max_vnd", ""),
                     "tuition_coverage_pct": r.get("tuition_coverage_pct", ""),
-                    "value_display_text": r.get("value_display_text", ""),
+                    "value_text": r.get("value_text", ""),
                     "duration": r.get("duration", ""),
                     "tiers_count": len(r.get("value_tiers", [])),
-                    "application_method": r.get("application_method", ""),
-                    "has_detailed_description": "Có"
-                    if r.get("detailed_description")
-                    else "Không",
-                    "has_application_steps": "Có"
-                    if r.get("application_steps")
-                    else "Không",
+                    "rounds_count": len(r.get("rounds", [])),
+                    "apply_mode": r.get("apply_mode", ""),
+                    "has_detailed_description": "Có" if r.get("detailed_description") else "Không",
+                    "has_application_steps": "Có" if r.get("application_steps") else "Không",
                     "apply_url": r.get("apply_url") or "",
-                    "deadline_date": r.get("deadline_date") or "",
-                    "has_renewal_condition": "Có"
-                    if r.get("renewal_condition")
-                    else "Không",
-                    "has_obligation_commitment": "Có"
-                    if r.get("obligation_commitment")
-                    else "Không",
+                    "open_date": r.get("open_date") or "",
+                    "close_date": r.get("close_date") or "",
+                    "has_renewal_condition": "Có" if r.get("renewal_condition") else "Không",
+                    "has_obligation_commitment": "Có" if r.get("obligation_commitment") else "Không",
                     "status": r.get("status", ""),
                     "source_url": r.get("source_url", ""),
-                    "review_status": r.get("review_status", ""),
-                    "verified_by": r.get("verified_by", ""),
+                    "verification": r.get("verification", ""),
                 }
             )
 
@@ -301,7 +319,7 @@ def print_summary(records: list[dict]) -> None:
     scope_counts = Counter(r["scope"] for r in records)
     region_counts = Counter(r["region"] for r in records)
     type_counts = Counter(r["scholarship_type"] for r in records)
-    review_counts = Counter(r["review_status"] for r in records)
+    verif_counts = Counter(r["verification"] for r in records)
     stage_counts: Counter[str] = Counter()
     field_counts: Counter[str] = Counter()
     uni_codes: set[str] = set()
@@ -310,6 +328,7 @@ def print_summary(records: list[dict]) -> None:
     detailed_cnt = 0
     steps_cnt = 0
     apply_url_cnt = 0
+    multi_round_cnt = 0
 
     for r in records:
         for st in r.get("target_stage", []):
@@ -317,8 +336,7 @@ def print_summary(records: list[dict]) -> None:
         for af in r.get("academic_fields", []):
             field_counts[af] += 1
         for code in r.get("university_codes", []):
-            if code != "ALL":
-                uni_codes.add(code)
+            uni_codes.add(code)
         if r.get("renewal_condition"):
             renewal_cnt += 1
         if r.get("obligation_commitment"):
@@ -329,9 +347,11 @@ def print_summary(records: list[dict]) -> None:
             steps_cnt += 1
         if r.get("apply_url"):
             apply_url_cnt += 1
+        if r.get("rounds"):
+            multi_round_cnt += 1
 
     print("=" * 72)
-    print(" KẾT QUẢ KIỂM TRA BỘ DỮ LIỆU MẪU HỌC BỔNG (SPRINT 1 - HOCGI.VN)")
+    print(" KẾT QUẢ KIỂM TRA BỘ DỮ LIỆU MẪU HỌC BỔNG (SCHEMA v1.2 - HOCGI.VN)")
     print("=" * 72)
     print(f"- Tổng số bản ghi mẫu          : {len(records)} bản ghi (Yêu cầu PM: >= 10)")
     print(f"- Số trường ĐH trong nước phủ  : {len(uni_codes)} trường ({sorted(uni_codes)})")
@@ -340,9 +360,9 @@ def print_summary(records: list[dict]) -> None:
     print(f"- Phân bổ theo Phạm vi (scope) : {dict(scope_counts)}")
     print(f"- Phân bổ theo Đối tượng       : {dict(stage_counts)}")
     print(f"- Phân bổ theo Loại học bổng   : {dict(type_counts)}")
-    print(f"- Có điều kiện duy trì / cam kết: {renewal_cnt} duy trì | {commitment_cnt} cam kết công tác")
-    print(f"- Mô tả sâu / HD apply / Link  : {detailed_cnt} chi tiết | {steps_cnt} HD từng bước | {apply_url_cnt} apply_url riêng")
-    print(f"- Trạng thái kiểm chứng        : {dict(review_counts)}")
+    print(f"- Điều kiện duy trì / cam kết  : {renewal_cnt} duy trì | {commitment_cnt} cam kết công tác")
+    print(f"- Chi tiết / HD apply / Đợt nộp: {detailed_cnt} mô tả sâu | {steps_cnt} HD từng bước | {apply_url_cnt} apply_url | {multi_round_cnt} nhiều đợt")
+    print(f"- Trạng thái xác minh (PM)     : {dict(verif_counts)}")
     print("=" * 72)
 
 
@@ -364,10 +384,10 @@ def main() -> int:
         return 1
 
     all_errors: list[str] = []
-    seen_slugs: set[str] = set()
+    seen_ids: set[int] = set()
 
     for idx, rec in enumerate(records):
-        all_errors.extend(validate_record(idx, rec, schema, seen_slugs))
+        all_errors.extend(validate_record(idx, rec, schema, seen_ids))
 
     if all_errors:
         print(f"[FAILED] Phát hiện {len(all_errors)} lỗi trong bộ dữ liệu mẫu:\n")

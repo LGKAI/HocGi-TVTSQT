@@ -20,8 +20,7 @@ HocGi-TVTSQT/
 │   ├── SPRINT1_RESEARCH_REPORT.md            # [Đầu ra Sprint 1] Báo cáo khảo sát 14 trường ĐH + 7 Quỹ độc lập + Du học
 │   ├── DATA_DICTIONARY.md                    # [Đầu ra Sprint 1] Đặc tả Schema v1.0, ERD & Indexing cho Team Engineer
 │   ├── VERIFICATION_CHECKLIST.md             # [Đầu ra Sprint 1] Checklist kiểm chứng 2 cổng (Auto-Gate & S-V-C-A 4 mắt)
-│   ├── Slide_HocGi_TVTSQT_Sprint1.pdf        # Bản PDF bộ slide báo cáo Sprint 1 (xuất từ Canva)
-│   └── assets/                               # 14 ảnh trường ĐH thực tế (12 Công lập 3 miền + FPT & VinUni)
+│   └── Slide_HocGi_TVTSQT_Sprint1.pdf        # Bản PDF bộ slide báo cáo Sprint 1 (xuất từ Canva)
 ├── schemas/
 │   └── scholarship_schema_v1.json            # JSON Schema chuẩn hóa cấu trúc học bổng (v1.0 - 44 trường / 6 nhóm)
 ├── database/

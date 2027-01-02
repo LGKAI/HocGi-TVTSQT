@@ -78,3 +78,12 @@
 5. **Khác biệt thời điểm hành động của Học sinh lớp 12:** Trường công lập đa số **xét tự động khi nhập học** (`auto_on_admission`); trường tư thục (`FPT`, `VinUni`), Quỹ độc lập (`LVC`, `VietSeeds`, `Vallet`) và Du học (`MEXT`) bắt buộc **nộp đơn/bài luận/phỏng vấn đúng hạn** (có loại mở từ học kỳ 2 lớp 12).
 6. **Quy tắc tính điểm & giới hạn chuyên ngành:** Nhiều trường xét điểm THPT **không tính điểm ưu tiên** (`HCE`, `UEH`); nhiều chương trình giới hạn ngành hẹp (chỉ ngành đào tạo giáo viên cho NĐ 116; chuyên ngành Lao/Tâm thần/Pháp y ở trường Y; ưu tiên KHTN-Kỹ thuật & NCKH ở *Odon Vallet*).
 7. **Quan hệ Trường – Học bổng không phải 1–1 cứng:** 7 Quỹ độc lập áp dụng cho mọi trường hoặc cụm trường đối tác theo khu vực (`university_codes: ["ALL"]`), *Odon Vallet* phủ cả cấp **THPT lớp 12** lẫn **SV ĐH năm 2+**, còn Du học không gắn mã trường trong nước (`[]`) -> Database cần thiết kế quan hệ linh hoạt.
+
+---
+
+## 3. Phân công Thực hiện & Kết quả Kiểm chứng Chéo Lô A / Lô B (22/22 Bản ghi `verified` — 100%)
+
+| Lô công việc | Người thu thập & chuẩn hóa | Người kiểm chứng chéo (Gate 2 S-V-C-A) | Danh sách cụ thể 11 học bổng trong từng lô | Kết quả QA |
+| :---: | :---: | :---: | :--- | :---: |
+| **Lô A (11 mẫu)** | **Gia Khánh** (Lead) | **Ngọc Sĩ** | • **Kỹ thuật (3):** `HUST` (HB Trần Đại Nghĩa), `DUT` (HB Tân SV xuất sắc), `HCMUT` (HB Cựu SV BKA & Doanh nghiệp)<br/>• **Tư thục (2):** `ĐH FPT` (HB Tài năng Nguyễn Văn Đạo), `VinUni` (HB Merit-based 50–100%)<br/>• **Quỹ độc lập (5):** `VietSeeds`, `VietHope (VSDP/USP)`, `Odon Vallet`, `Lương Văn Can`, `Tiếp sức đến trường`<br/>• **Du học (1):** `MEXT Nhật Bản` | **11/11 `verified`** (`0 lỗi`) |
+| **Lô B (11 mẫu)** | **Ngọc Sĩ** | **Gia Khánh** (Lead) | • **Kinh tế (3):** `NEU` (HB KKHT), `HCE` (HB Tân SV điểm thi THPT), `UEH` (HB Tuyển sinh Tân SV)<br/>• **Sư phạm (3):** `HNUE` (Nghị định 116), `DHS` (Nghị định 116 & Khuyến học), `HCMUE` (Phát triển tài năng & NĐ 116)<br/>• **Y – Dược (3):** `HMU` (Y đặc thù & HB Tình thương), `Hue-UMP` (KKHT & Quỹ Ươm mầm), `UMP` (HB Nhân Nghĩa & Hỗ trợ HP)<br/>• **Quỹ độc lập (2):** `Nâng bước thủ khoa` (Báo Tiền Phong), `Lawrence S. Ting` (Quỹ Đinh Thiện Lý) | **11/11 `verified`** (`0 lỗi`) |

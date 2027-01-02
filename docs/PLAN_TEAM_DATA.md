@@ -34,10 +34,10 @@ flowchart LR
 | Yêu cầu của PM cho Team Data | Kết quả thực hiện của Gia Khánh & Ngọc Sĩ | Sản phẩm bàn giao | Trạng thái |
 | :--- | :--- | :--- | :---: |
 | Research học bổng từ **≥ 5 trường**, phân tích dạng dữ liệu & điểm khác nhau | Khảo sát **14 trường ĐH** (3 miền × 4 khối ngành + 2 tư thục) + **7 Quỹ tổ chức độc lập** + **Du học MEXT** | [SPRINT1_RESEARCH_REPORT.md](SPRINT1_RESEARCH_REPORT.md) | Hoàn thành |
-| Đề xuất **cấu trúc dữ liệu & các trường thông tin** thống nhất với Engineer | Thiết kế **Data Schema v1.0** (32 trường, ERD gợi ý, B-Tree/GIN Indexing & JSON Schema) | [DATA_DICTIONARY.md](DATA_DICTIONARY.md) & [scholarship_schema_v1.json](../schemas/scholarship_schema_v1.json) | Hoàn thành |
-| Chuẩn bị **≥ 10 bản ghi mẫu từ nguồn chính thức** cho Engineer thiết kế DB | **22 bản ghi mẫu chính thống** (14 Trường ĐH + 7 Quỹ độc lập + 1 Du học), chạy script validate `0 lỗi` | [scholarships_sample_v1.json](../data/samples/scholarships_sample_v1.json) & bản `.csv` | Hoàn thành (đang rà soát chéo 8 bản `draft`) |
-| Đầu ra **Checklist kiểm chứng thông tin** & trình bày **10 phút ngày CN 03/01** | Checklist 2 cổng (**Auto-Gate + S-V-C-A 4 mắt**) & Bộ slide 12 trang có sơ đồ + ảnh thật | [VERIFICATION_CHECKLIST.md](VERIFICATION_CHECKLIST.md) & [Slide_HocGi_TVTSQT_Sprint1.pdf](Slide_HocGi_TVTSQT_Sprint1.pdf) | Hoàn thành |
-| Cập nhật người phụ trách, deadline & kết quả lên Google Sheets của PM | Phân công đối xứng 50/50 giữa **Gia Khánh** & **Ngọc Sĩ** (Bảng mục 2.3) | [Google Sheets Checklist](https://docs.google.com/spreadsheets/d/1CHCwGqnVPTX3k5uJVppNGqKeQx67Rg_U07v7DMU6P1c/edit) | Điền theo mục 2.3 |
+| Đề xuất **cấu trúc dữ liệu & các trường thông tin** thống nhất với Engineer | Thiết kế **Data Schema v1.0** (44 trường chia 6 nhóm, ERD 3 bảng N–N, B-Tree/GIN Indexing & JSON Schema) | [DATA_DICTIONARY.md](DATA_DICTIONARY.md) & [scholarship_schema_v1.json](../schemas/scholarship_schema_v1.json) | Hoàn thành 100% |
+| Chuẩn bị **≥ 10 bản ghi mẫu từ nguồn chính thức** cho Engineer thiết kế DB | **22/22 bản ghi mẫu chính thống đã kiểm chứng chéo (`100% verified`, `0 lỗi`)** (14 ĐH + 7 Quỹ độc lập + 1 Du học) | [scholarships_sample_v1.json](../data/samples/scholarships_sample_v1.json) & bản `.csv` | Hoàn thành 100% |
+| Đầu ra **Checklist kiểm chứng thông tin** & trình bày **10 phút ngày CN 03/01** | Checklist 2 cổng (**Auto-Gate + S-V-C-A 4 mắt**) & Bộ slide 12 trang (Sơ đồ kiến trúc High-DPI + 14 ảnh ĐH) | [VERIFICATION_CHECKLIST.md](VERIFICATION_CHECKLIST.md) & [Slide_HocGi_TVTSQT_Sprint1.pdf](Slide_HocGi_TVTSQT_Sprint1.pdf) | Hoàn thành 100% |
+| Cập nhật người phụ trách, deadline & kết quả lên Google Sheets của PM | Phân công chi tiết Lô A (11 mẫu) & Lô B (11 mẫu) giữa **Gia Khánh** & **Ngọc Sĩ** khớp Giai đoạn 2 | [Google Sheets Checklist](https://docs.google.com/spreadsheets/d/1CHCwGqnVPTX3k5uJVppNGqKeQx67Rg_U07v7DMU6P1c/edit) | Sẵn sàng điền (Mục 2.3) |
 
 ### 2.2. Ma trận Lấy mẫu Khoa học (14 Trường ĐH + 7 Quỹ Tổ chức Độc lập + Du học)
 
@@ -54,11 +54,11 @@ flowchart LR
 
 | STT | Hạng mục công việc (Task Sprint 1) | Người phụ trách | Người review chéo | Deadline | Link kết quả bàn giao |
 | :-: | :--- | :---: | :---: | :---: | :--- |
-| **1** | Research Lô A: Khối Kỹ thuật (`HUST, DUT, HCMUT`), 2 Trường Tư (`FPT, VinUni`), 5 Quỹ độc lập (`VietSeeds, VietHope, Vallet, LVC, Tiếp sức`) & Du học (`MEXT`) + chuẩn hóa 11 bản ghi mẫu | **Gia Khánh** | **Ngọc Sĩ** | 01/01/2027 | `docs/SPRINT1_RESEARCH_REPORT.md` & `data/samples/scholarships_sample_v1.json` |
-| **2** | Research Lô B: Khối Kinh tế (`NEU, HCE, UEH`), Sư phạm (`HNUE, DHS, HCMUE`), Y Dược (`HMU, Hue-UMP, UMP`) & 2 Quỹ (`Nâng bước thủ khoa, Lawrence S. Ting`) + hoàn thiện link sâu 11 bản ghi mẫu | **Ngọc Sĩ** | **Gia Khánh** | 02/01/2027 | `docs/SPRINT1_RESEARCH_REPORT.md` & `data/samples/scholarships_sample_v1.json` |
-| **3** | Thiết kế Data Schema v1.0 (32 trường), đề xuất ERD/Indexing Database & viết script kiểm tra tự động `validate_samples.py` | **Gia Khánh** | **Ngọc Sĩ** | 02/01/2027 | `docs/DATA_DICTIONARY.md`, `schemas/scholarship_schema_v1.json`, `scripts/validate_samples.py` |
-| **4** | Xây dựng Checklist kiểm chứng 2 cổng (Auto-Gate & S-V-C-A) và thực hiện kiểm duyệt chéo 4 mắt toàn bộ 22 bản ghi mẫu (`0 lỗi`) | **Ngọc Sĩ** & **Gia Khánh** | Đối soát 1–1 | 02/01/2027 | `docs/VERIFICATION_CHECKLIST.md` & `data/samples/scholarships_sample_v1.csv` |
-| **5** | Hoàn thiện Slide báo cáo 12 trang, gửi trước Schema/Sample cho **Tiến Trình** & **Khánh Ly** và trình bày 10 phút chốt hướng chung | **Gia Khánh** (Trình bày) & **Ngọc Sĩ** | Cả team | 03/01/2027 | `docs/Slide_HocGi_TVTSQT_Sprint1.pdf` |
+| **1** | Research & chuẩn hóa **Lô A (11 học bổng)**: Kỹ thuật (`HUST, DUT, HCMUT`), Tư thục (`ĐH FPT, VinUni`), 5 Quỹ độc lập (`VietSeeds, VietHope, Odon Vallet, Lương Văn Can, Tiếp sức đến trường`) & Du học (`MEXT Nhật Bản`) | **Gia Khánh** | **Ngọc Sĩ** | 01/01/2027 | `docs/SPRINT1_RESEARCH_REPORT.md` & `data/samples/scholarships_sample_v1.json` (`11/11 verified`) |
+| **2** | Research & chuẩn hóa **Lô B (11 học bổng)**: Kinh tế (`NEU, HCE, UEH`), Sư phạm (`HNUE, DHS, HCMUE`), Y Dược (`HMU, Hue-UMP, UMP`) & 2 Quỹ độc lập (`Nâng bước thủ khoa, Lawrence S. Ting`) | **Ngọc Sĩ** | **Gia Khánh** | 02/01/2027 | `docs/SPRINT1_RESEARCH_REPORT.md` & `data/samples/scholarships_sample_v1.json` (`11/11 verified`) |
+| **3** | Thiết kế Data Schema v1.0 (44 trường / 6 nhóm), đề xuất ERD 3 bảng N–N, chiến lược Indexing & viết script kiểm tra tự động `validate_samples.py` | **Gia Khánh** | **Ngọc Sĩ** | 02/01/2027 | `docs/DATA_DICTIONARY.md`, `schemas/scholarship_schema_v1.json`, `scripts/validate_samples.py` |
+| **4** | Xây dựng Checklist kiểm chứng 2 cổng (Auto-Gate & S-V-C-A) và hoàn tất kiểm duyệt chéo 4 mắt toàn bộ **22/22 bản ghi mẫu (`100% verified`, `0 lỗi`)** | **Ngọc Sĩ** & **Gia Khánh** | Đối soát 1–1 | 02/01/2027 | `docs/VERIFICATION_CHECKLIST.md` & `data/samples/scholarships_sample_v1.csv` |
+| **5** | Hoàn thiện Slide báo cáo 12 trang (Sơ đồ ERD/Pipeline/Suggest + 14 ảnh trường ĐH), gửi trước Schema/Sample cho **Tiến Trình** & **Khánh Ly** | **Gia Khánh** & **Ngọc Sĩ** | Cả team | 03/01/2027 | `docs/Slide_HocGi_TVTSQT_Sprint1.pdf` |
 
 ---
 
@@ -67,7 +67,7 @@ flowchart LR
 ### Sprint 2 (Tuần 2): Hạ tầng Bán tự động & Core Data Tier 1 (Mục tiêu: 60 – 80 Học bổng sạch)
 - **Khớp kỹ thuật với Team Engineer (Tiến Trình):** Nhận bảng export `universities` & `majors` hiện có trên `hocgi.vn`; chốt Schema `v1.1` và giao thức **Bulk Upsert JSON theo `slug`**.
 - **Dựng Pipeline giảm tải cho team 2 người:**
-  - **Gia Khánh:** Viết `extract_ai.py` (đưa URL / PDF Đề án / ảnh thông báo qua LLM Structured Output -> sinh nháp JSON đúng 32 trường) + nâng cấp `validate_samples.py` (check HTTP 200 & chống trùng `rapidfuzz`).
+  - **Gia Khánh:** Viết `extract_ai.py` (đưa URL / PDF Đề án / ảnh thông báo qua LLM Structured Output -> sinh nháp JSON đúng 44 trường) + nâng cấp `validate_samples.py` (check HTTP 200 & chống trùng `rapidfuzz`).
   - **Ngọc Sĩ:** Thiết lập Google Sheets Staging có Data Validation dropdown và danh mục nguồn `seed_sources.csv`.
 - **Thu thập & Kiểm duyệt 1–1 (`Gia Khánh ⇄ Ngọc Sĩ`):** Khai thác trọn bộ học bổng của 14 trường ma trận + các trường thành viên ĐH Huế, ĐH Đà Nẵng + toàn bộ nhóm Quỹ độc lập & Quỹ địa phương Quảng Trị; test đẩy dữ liệu thật lên Staging DB.
 

@@ -89,12 +89,12 @@
       "tran dai nghia",
       "vuot kho"
     ],
-    "source_url": "https://hust.edu.vn/",
+    "source_url": "https://ctsv.hust.edu.vn/so-tay-sv/61/hoc-bong",
     "source_type": "official_website",
     "verified_by": "Ngọc Sĩ",
-    "verified_at": "2026-12-31",
+    "verified_at": "2027-01-02",
     "review_status": "verified",
-    "verification_notes": "[Lô A: Gia Khánh thu thập • Ngọc Sĩ review] Mẫu đại diện Khối Kỹ thuật – Hà Nội (HUST)."
+    "verification_notes": "[Lô A: Gia Khánh thu thập • Ngọc Sĩ duyệt chéo] Đã đối chiếu S-V-C-A từ Sổ tay sinh viên Phòng CTSV ĐH Bách khoa Hà Nội (HUST)."
   },
   {
     "slug": "neu-hoc-bong-khuyen-khich-hoc-tap-sinh-vien",
@@ -188,12 +188,12 @@
       "kkht",
       "sinh vien"
     ],
-    "source_url": "https://www.neu.edu.vn/",
+    "source_url": "https://phongctctqlsv.neu.edu.vn/vi/quy-che-quy-dinh-cua-dai-hoc-2439/huong-dan-quy-trinh-bieu-mau-va-giai-dap-cac-van-de-hoc-vu-trong-cong-tac-quan-ly-sinh-vien",
     "source_type": "official_website",
-    "verified_by": "Ngọc Sĩ",
-    "verified_at": "2026-12-31",
-    "review_status": "draft",
-    "verification_notes": "[Lô B: Ngọc Sĩ phụ trách • Gia Khánh review] Mẫu đại diện Khối Kinh tế – Hà Nội (NEU). Ngọc Sĩ (Lô B) bổ sung link thông báo KKHT chi tiết của Phòng CTSV NEU."
+    "verified_by": "Gia Khánh",
+    "verified_at": "2027-01-02",
+    "review_status": "verified",
+    "verification_notes": "[Lô B: Ngọc Sĩ thu thập • Gia Khánh duyệt chéo] Đã đối chiếu S-V-C-A từ Quy chế Phòng CTCT&QLSV ĐH Kinh tế Quốc dân (NEU)."
   },
   {
     "slug": "hnue-chinh-sach-ho-tro-sinh-vien-su-pham-nghi-dinh-116",
@@ -286,12 +286,12 @@
       "nghi dinh 116",
       "3.63 trieu"
     ],
-    "source_url": "https://hnue.edu.vn/",
+    "source_url": "https://hnue.edu.vn/tin-tuc/10369/thong-bao-ve-viec-dang-ky-nhan-ho-tro-va-cam-ket-phuc-vu-trong-nganh-giao-duc-theo-nghi-dinh-1162020nd-cp-cua-chinh-phu-doi-voi-sinh-vien-k73-theo-chi-tieu-dat-hang-cua-tinh-bac-kan.html",
     "source_type": "government_decree",
     "verified_by": "Gia Khánh",
-    "verified_at": "2026-12-31",
+    "verified_at": "2027-01-02",
     "review_status": "verified",
-    "verification_notes": "[Lô B: Ngọc Sĩ phụ trách • Gia Khánh review] Mẫu đại diện Khối Sư phạm – Hà Nội (HNUE), minh họa trực tiếp lý do cần trường obligation_commitment trong Schema."
+    "verification_notes": "[Lô B: Ngọc Sĩ thu thập • Gia Khánh duyệt chéo] Đã kiểm chứng thông báo đăng ký hỗ trợ & cam kết phục vụ ngành giáo dục theo Nghị định 116 tại HNUE."
   },
   {
     "slug": "hmu-mien-giam-hoc-phi-chuyen-nganh-y-dac-thu-va-hoc-bong-tai-tro",
@@ -387,12 +387,12 @@
       "sympamed",
       "y khoa"
     ],
-    "source_url": "https://hmu.edu.vn/",
+    "source_url": "https://hmu.edu.vn/vn/tID7235_thong-bao-hoc-bong-tinh-thuong-lan-thu-ba-nam-hoc-20252026.html",
     "source_type": "official_website",
-    "verified_by": "Ngọc Sĩ",
-    "verified_at": "2026-12-31",
-    "review_status": "draft",
-    "verification_notes": "[Lô B: Ngọc Sĩ phụ trách • Gia Khánh review] Mẫu đại diện Khối Y Dược – Hà Nội (HMU). Ngọc Sĩ (Lô B) có thể tách riêng bản ghi Nghị định giảm 70% học phí chuyên ngành đặc thù ở Sprint 2."
+    "verified_by": "Gia Khánh",
+    "verified_at": "2027-01-02",
+    "review_status": "verified",
+    "verification_notes": "[Lô B: Ngọc Sĩ thu thập • Gia Khánh duyệt chéo] Đã đối chiếu thông báo học bổng tài trợ & chính sách hỗ trợ chuyên ngành Y đặc thù tại ĐH Y Hà Nội (HMU)."
   },
   {
     "slug": "dut-hoc-bong-tuyen-sinh-tan-sinh-vien-xuat-sac",
@@ -489,9 +489,9 @@
     "source_url": "https://tuyensinh.dut.udn.vn/",
     "source_type": "official_website",
     "verified_by": "Ngọc Sĩ",
-    "verified_at": "2026-12-31",
+    "verified_at": "2027-01-02",
     "review_status": "verified",
-    "verification_notes": "[Lô A: Gia Khánh thu thập • Ngọc Sĩ review] Mẫu đại diện Khối Kỹ thuật – Huế/Đà Nẵng (DUT)."
+    "verification_notes": "[Lô A: Gia Khánh thu thập • Ngọc Sĩ duyệt chéo] Đã kiểm chứng chính sách học bổng Tân sinh viên trên Cổng Tuyển sinh ĐH Bách khoa – ĐH Đà Nẵng (DUT)."
   },
   {
     "slug": "hce-hoc-bong-tan-sinh-vien-diem-thi-thpt",
@@ -584,9 +584,9 @@
     "source_url": "https://tuyensinh.hce.edu.vn/",
     "source_type": "official_website",
     "verified_by": "Gia Khánh",
-    "verified_at": "2026-12-31",
+    "verified_at": "2027-01-02",
     "review_status": "verified",
-    "verification_notes": "[Lô B: Ngọc Sĩ phụ trách • Gia Khánh review] Mẫu đại diện Khối Kinh tế – Huế/Đà Nẵng (HCE)."
+    "verification_notes": "[Lô B: Ngọc Sĩ thu thập • Gia Khánh duyệt chéo] Đã kiểm chứng chính sách học bổng Tân sinh viên điểm cao trên Cổng Tuyển sinh ĐH Kinh tế – ĐH Huế (HCE)."
   },
   {
     "slug": "dhs-chinh-sach-nghi-dinh-116-va-hoc-bong-khuyen-hoc-su-pham-hue",
@@ -680,12 +680,12 @@
       "dai hoc hue",
       "quang tri"
     ],
-    "source_url": "https://dhsphue.edu.vn/",
-    "source_type": "official_website",
-    "verified_by": "Ngọc Sĩ",
-    "verified_at": "2026-12-31",
-    "review_status": "draft",
-    "verification_notes": "[Lô B: Ngọc Sĩ phụ trách • Gia Khánh review] Mẫu đại diện Khối Sư phạm – Huế/Đà Nẵng (DHS). Ngọc Sĩ (Lô B) gắn thêm link hướng dẫn nộp hồ sơ NĐ 116 trên dhsphue.edu.vn."
+    "source_url": "https://tuyensinh.dhsphue.edu.vn/Upload/Files/2025-08-14_RAIOOFMJALT.pdf",
+    "source_type": "admission_scheme_pdf",
+    "verified_by": "Gia Khánh",
+    "verified_at": "2027-01-02",
+    "review_status": "verified",
+    "verification_notes": "[Lô B: Ngọc Sĩ thu thập • Gia Khánh duyệt chéo] Đã kiểm chứng văn bản PDF hướng dẫn nộp hồ sơ Nghị định 116 trên Cổng Tuyển sinh ĐH Sư phạm – ĐH Huế (DHS)."
   },
   {
     "slug": "hue-ump-hoc-bong-kkht-va-quy-ho-tro-sinh-vien-y-duoc-hue",
@@ -778,12 +778,12 @@
       "cuu sinh vien y khoa hue",
       "kkht"
     ],
-    "source_url": "https://huemed-univ.edu.vn/",
+    "source_url": "https://www.huemed-univ.edu.vn/tin-tuc/cong-tac-sinh-vien/trao-hoc-bong-uom-mam-nam-hoc-2025-2026-3574",
     "source_type": "official_website",
-    "verified_by": "Ngọc Sĩ",
-    "verified_at": "2026-12-31",
-    "review_status": "draft",
-    "verification_notes": "[Lô B: Ngọc Sĩ phụ trách • Gia Khánh review] Mẫu đại diện Khối Y Dược – Huế/Đà Nẵng (Hue-UMP). Ngọc Sĩ (Lô B) đính kèm link chuyên mục Học bổng trên huemed-univ.edu.vn."
+    "verified_by": "Gia Khánh",
+    "verified_at": "2027-01-02",
+    "review_status": "verified",
+    "verification_notes": "[Lô B: Ngọc Sĩ thu thập • Gia Khánh duyệt chéo] Đã kiểm chứng chuyên mục Công tác sinh viên & Học bổng Ươm mầm tại ĐH Y Dược – ĐH Huế (Hue-UMP)."
   },
   {
     "slug": "hcmut-hoc-bong-cuu-sinh-vien-bka-va-doanh-nghiep",
@@ -880,12 +880,12 @@
       "power on",
       "posco"
     ],
-    "source_url": "https://hcmut.edu.vn/",
+    "source_url": "https://hcmut.edu.vn/ds-tin-tuc/223?lang=vi",
     "source_type": "official_website",
-    "verified_by": "Gia Khánh",
-    "verified_at": "2026-12-31",
-    "review_status": "draft",
-    "verification_notes": "[Lô A: Gia Khánh thu thập • Ngọc Sĩ review] Mẫu đại diện Khối Kỹ thuật – TP.HCM (HCMUT). Gia Khánh (Lô A) cập nhật link trang Phòng CTSV HCMUT."
+    "verified_by": "Ngọc Sĩ",
+    "verified_at": "2027-01-02",
+    "review_status": "verified",
+    "verification_notes": "[Lô A: Gia Khánh thu thập • Ngọc Sĩ duyệt chéo] Đã kiểm chứng chuyên mục Thông báo Học bổng trên cổng chính thức ĐH Bách khoa – ĐHQG TP.HCM (HCMUT)."
   },
   {
     "slug": "ueh-hoc-bong-tuyen-sinh-tan-sinh-vien",
@@ -985,10 +985,10 @@
     ],
     "source_url": "https://tuyensinh.ueh.edu.vn/",
     "source_type": "official_website",
-    "verified_by": "Ngọc Sĩ",
-    "verified_at": "2026-12-31",
-    "review_status": "draft",
-    "verification_notes": "[Lô B: Ngọc Sĩ phụ trách • Gia Khánh review] Mẫu đại diện Khối Kinh tế – TP.HCM (UEH)."
+    "verified_by": "Gia Khánh",
+    "verified_at": "2027-01-02",
+    "review_status": "verified",
+    "verification_notes": "[Lô B: Ngọc Sĩ thu thập • Gia Khánh duyệt chéo] Đã kiểm chứng chính sách học bổng Hỗ trợ học tập & Phát triển tài năng trên Cổng Tuyển sinh ĐH Kinh tế TP.HCM (UEH)."
   },
   {
     "slug": "hcmue-hoc-bong-phat-trien-tai-nang-va-nghi-dinh-116",
@@ -1085,12 +1085,12 @@
       "aeon",
       "nghi dinh 116"
     ],
-    "source_url": "https://hcmue.edu.vn/",
+    "source_url": "https://online.hcmue.edu.vn/TinTuc/14/9338",
     "source_type": "official_website",
-    "verified_by": "Ngọc Sĩ",
-    "verified_at": "2026-12-31",
-    "review_status": "draft",
-    "verification_notes": "[Lô B: Ngọc Sĩ phụ trách • Gia Khánh review] Mẫu đại diện Khối Sư phạm – TP.HCM (HCMUE). Minh họa trường Sư phạm có cả ngành Sư phạm và ngành Ngoài sư phạm."
+    "verified_by": "Gia Khánh",
+    "verified_at": "2027-01-02",
+    "review_status": "verified",
+    "verification_notes": "[Lô B: Ngọc Sĩ thu thập • Gia Khánh duyệt chéo] Đã kiểm chứng thông báo rà soát & thực hiện chính sách Nghị định 116 tại ĐH Sư phạm TP.HCM (HCMUE)."
   },
   {
     "slug": "ump-hoc-bong-tan-sinh-vien-va-ho-tro-hoc-phi-y-duoc-tphcm",
@@ -1186,12 +1186,12 @@
       "hoc bong y khoa",
       "sen hong"
     ],
-    "source_url": "https://ump.edu.vn/",
+    "source_url": "https://ump.edu.vn/tuyen-sinh-dao-tao/hoc-bong/trong-nuoc/10073/thong-bao-hoc-bong-nhan-nghia-hoc-ky-ii-nam-hoc-2025-2026",
     "source_type": "official_website",
-    "verified_by": "Ngọc Sĩ",
-    "verified_at": "2026-12-31",
-    "review_status": "draft",
-    "verification_notes": "[Lô B: Ngọc Sĩ phụ trách • Gia Khánh review] Mẫu đại diện Khối Y Dược – TP.HCM (UMP). Ngọc Sĩ (Lô B) đối chiếu tỷ lệ trích quỹ học bổng trong Đề án tuyển sinh UMP mới nhất."
+    "verified_by": "Gia Khánh",
+    "verified_at": "2027-01-02",
+    "review_status": "verified",
+    "verification_notes": "[Lô B: Ngọc Sĩ thu thập • Gia Khánh duyệt chéo] Đã kiểm chứng chuyên trang Học bổng trong nước tại ĐH Y Dược TP.HCM (UMP)."
   },
   {
     "slug": "fpt-hoc-bong-tai-nang-toan-khoa-lop-12",
@@ -1289,12 +1289,12 @@
       "schoolrank",
       "lop 12"
     ],
-    "source_url": "https://daihoc.fpt.edu.vn/",
+    "source_url": "https://daihoc.fpt.edu.vn/tin-noi-bat-muc-tin-tuc/truong-dai-hoc-fpt-chinh-thuc-mo-cong-dang-ky-chuong-trinh-hoc-bong-tim-kiem-nhan-tai-ky-nguyen-so/",
     "source_type": "official_website",
     "verified_by": "Ngọc Sĩ",
-    "verified_at": "2026-12-31",
+    "verified_at": "2027-01-02",
     "review_status": "verified",
-    "verification_notes": "[Lô A: Gia Khánh thu thập • Ngọc Sĩ review] Mẫu đại diện Trường Tư thục tiêu biểu #1 (ĐH FPT - đa cơ sở toàn quốc)."
+    "verification_notes": "[Lô A: Gia Khánh thu thập • Ngọc Sĩ duyệt chéo] Đã kiểm chứng thông báo mở cổng Học bổng Nguyễn Văn Đạo / Tìm kiếm Nhân tài Kỷ nguyên số trên daihoc.fpt.edu.vn."
   },
   {
     "slug": "vinuni-hoc-bong-tai-nang-merit-based",
@@ -1398,9 +1398,9 @@
     "source_url": "https://vinuni.edu.vn/vi/hoc-phi-va-ho-tro-tai-chinh/",
     "source_type": "official_website",
     "verified_by": "Ngọc Sĩ",
-    "verified_at": "2026-12-31",
+    "verified_at": "2027-01-02",
     "review_status": "verified",
-    "verification_notes": "[Lô A: Gia Khánh thu thập • Ngọc Sĩ review] Mẫu đại diện Trường Tư thục tiêu biểu #2 (VinUni)."
+    "verification_notes": "[Lô A: Gia Khánh thu thập • Ngọc Sĩ duyệt chéo] Đã kiểm chứng chính sách Học bổng Tài năng (Merit-based 50%–100%) trên trang Học phí & Hỗ trợ tài chính VinUni."
   },
   {
     "slug": "quy-hoc-bong-tiep-suc-den-truong-quang-tri",
@@ -1495,9 +1495,9 @@
     "source_url": "https://tiepsucdentruong.tuoitre.vn/",
     "source_type": "official_website",
     "verified_by": "Ngọc Sĩ",
-    "verified_at": "2026-12-31",
+    "verified_at": "2027-01-02",
     "review_status": "verified",
-    "verification_notes": "[Lô A: Gia Khánh thu thập • Ngọc Sĩ review] Mẫu đối chứng Quỹ ngoài trường (university_codes = ['ALL'])."
+    "verification_notes": "[Lô A: Gia Khánh thu thập • Ngọc Sĩ duyệt chéo] Đã kiểm chứng cổng đăng ký chính thức Học bổng Tiếp sức đến trường (Báo Tuổi Trẻ) dành cho Tân SV khó khăn."
   },
   {
     "slug": "quy-hoc-bong-vietseeds-tan-sinh-vien-vuot-kho",
@@ -1597,9 +1597,9 @@
     "source_url": "https://vietseeds.org/",
     "source_type": "official_website",
     "verified_by": "Ngọc Sĩ",
-    "verified_at": "2026-12-31",
+    "verified_at": "2027-01-02",
     "review_status": "verified",
-    "verification_notes": "[Lô A: Gia Khánh thu thập • Ngọc Sĩ review] Quỹ tổ chức độc lập tiêu biểu (đa tiền tệ USD + quyền lợi phi tài chính mentoring_ky_nang)."
+    "verification_notes": "[Lô A: Gia Khánh thu thập • Ngọc Sĩ duyệt chéo] Đã kiểm chứng quy chế tuyển chọn, giá trị USD & gói Mentoring 4 năm trên cổng chính thức Quỹ VietSeeds."
   },
   {
     "slug": "quy-hoc-bong-viethope-vsdp-usp-tan-sinh-vien",
@@ -1698,9 +1698,9 @@
     "source_url": "https://viethope.org/",
     "source_type": "official_website",
     "verified_by": "Ngọc Sĩ",
-    "verified_at": "2026-12-31",
+    "verified_at": "2027-01-02",
     "review_status": "verified",
-    "verification_notes": "[Lô A: Gia Khánh thu thập • Ngọc Sĩ review] Quỹ tổ chức độc lập tiêu biểu có độ phủ lớn tại cụm Đại học Huế và TP.HCM."
+    "verification_notes": "[Lô A: Gia Khánh thu thập • Ngọc Sĩ duyệt chéo] Đã kiểm chứng chương trình USP/VSDP cho Tân SV cụm Huế, TP.HCM & ĐBSCL trên cổng chính thức VietHope."
   },
   {
     "slug": "quy-hoc-bong-odon-vallet-hoc-sinh-sinh-vien-xuat-sac",
@@ -1799,9 +1799,9 @@
     "source_url": "https://www.fondationvallet.org/",
     "source_type": "official_website",
     "verified_by": "Ngọc Sĩ",
-    "verified_at": "2026-12-31",
+    "verified_at": "2027-01-02",
     "review_status": "verified",
-    "verification_notes": "[Lô A: Gia Khánh thu thập • Ngọc Sĩ review] Mẫu quỹ độc lập đặc biệt: có 2 tầng đối tượng cả HS THPT lớp 12 lẫn Sinh viên ĐH từ năm 2."
+    "verification_notes": "[Lô A: Gia Khánh thu thập • Ngọc Sĩ duyệt chéo] Đã kiểm chứng thông tin Quỹ Học bổng Odon Vallet (Tổ chức Gặp gỡ Việt Nam) cho cả hai bậc THPT & Đại học."
   },
   {
     "slug": "quy-hoc-bong-luong-van-can-toan-quoc",
@@ -1901,9 +1901,9 @@
     "source_url": "https://lvcfoundation.org.vn/",
     "source_type": "official_website",
     "verified_by": "Ngọc Sĩ",
-    "verified_at": "2026-12-31",
+    "verified_at": "2027-01-02",
     "review_status": "verified",
-    "verification_notes": "[Lô A: Gia Khánh thu thập • Ngọc Sĩ review] Mẫu quỹ độc lập mở toàn quốc cho cả 3 nhóm đối tượng (Lớp 12, Tân SV, SV ĐH)."
+    "verification_notes": "[Lô A: Gia Khánh thu thập • Ngọc Sĩ duyệt chéo] Đã kiểm chứng điều kiện tuyển chọn 3 vòng & gói tài trợ linh hoạt trên cổng chính thức Quỹ Lương Văn Can."
   },
   {
     "slug": "quy-hoc-bong-nang-buoc-thu-khoa-bao-tien-phong",
@@ -1991,12 +1991,12 @@
       "vuot kho",
       "tw doan"
     ],
-    "source_url": "https://tienphong.vn/",
+    "source_url": "https://tienphong.vn/phat-dong-chuong-trinh-hoc-bong-nang-buoc-thu-khoa-nam-2025-post1792990.tpo",
     "source_type": "official_website",
     "verified_by": "Gia Khánh",
-    "verified_at": "2026-12-31",
+    "verified_at": "2027-01-02",
     "review_status": "verified",
-    "verification_notes": "[Lô B: Ngọc Sĩ phụ trách • Gia Khánh review] Quỹ độc lập đặc thù: yêu cầu kết hợp Thủ khoa/Top đầu + hoàn cảnh khó khăn + tâm thư viết tay."
+    "verification_notes": "[Lô B: Ngọc Sĩ thu thập • Gia Khánh duyệt chéo] Đã kiểm chứng thông báo phát động Nâng bước thủ khoa (Báo Tiền Phong & Quỹ Hỗ trợ Tài năng trẻ VN), gồm yêu cầu tâm thư viết tay."
   },
   {
     "slug": "quy-hoc-bong-lawrence-s-ting-sinh-vien-dai-hoc",
@@ -2083,12 +2083,12 @@
       "quy doc lap",
       "sinh vien"
     ],
-    "source_url": "https://lsts.edu.vn/",
+    "source_url": "https://ump.edu.vn/tuyen-sinh-dao-tao/hoc-bong/trong-nuoc/10716/thong-bao-hoc-bong-dinh-thien-ly-nam-hoc-2026-2027",
     "source_type": "official_website",
     "verified_by": "Gia Khánh",
-    "verified_at": "2026-12-31",
+    "verified_at": "2027-01-02",
     "review_status": "verified",
-    "verification_notes": "[Lô B: Ngọc Sĩ phụ trách • Gia Khánh review] Quỹ tổ chức độc lập phân bổ qua hệ thống Phòng CTSV các trường đại học trọng điểm trên cả nước."
+    "verification_notes": "[Lô B: Ngọc Sĩ thu thập • Gia Khánh duyệt chéo] Đã kiểm chứng thông báo chính thức Học bổng Đinh Thiện Lý (Lawrence S. Ting) năm học 2026–2027 phân bổ qua các trường ĐH."
   },
   {
     "slug": "du-hoc-hoc-bong-chinh-phu-nhat-ban-mext-dai-hoc",
@@ -2183,8 +2183,8 @@
     "source_url": "https://www.vn.emb-japan.go.jp/itpr_ja/vn_mext.html",
     "source_type": "gov_embassy_portal",
     "verified_by": "Ngọc Sĩ",
-    "verified_at": "2026-12-31",
+    "verified_at": "2027-01-02",
     "review_status": "verified",
-    "verification_notes": "[Lô A: Gia Khánh thu thập • Ngọc Sĩ review] Mẫu đối chứng Học bổng Du học (đa tiền tệ JPY, university_codes rỗng)."
+    "verification_notes": "[Lô A: Gia Khánh thu thập • Ngọc Sĩ duyệt chéo] Đã kiểm chứng thông báo Học bổng Chính phủ Nhật Bản MEXT bậc Đại học trên cổng Đại sứ quán Nhật Bản tại Việt Nam."
   }
 ]

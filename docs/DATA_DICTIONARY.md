@@ -29,7 +29,7 @@
 
 ---
 
-## 2. Đặc tả Chi tiết 6 Nhóm Trường Dữ liệu
+## 2. Đặc tả Chi tiết 6 Nhóm Trường Dữ liệu (Tổng cộng 44 Trường)
 
 ### Nhóm 1: Định danh, Đơn vị cấp & Khu vực
 

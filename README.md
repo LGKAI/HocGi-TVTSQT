@@ -21,14 +21,14 @@ HocGi-TVTSQT/
 │   ├── DATA_DICTIONARY.md                    # [Đầu ra Sprint 1] Đặc tả Schema v1.0, ERD & Indexing cho Team Engineer
 │   ├── VERIFICATION_CHECKLIST.md             # [Đầu ra Sprint 1] Checklist kiểm chứng 2 cổng (Auto-Gate & S-V-C-A 4 mắt)
 │   ├── Slide_HocGi_TVTSQT_Sprint1.pdf        # Bản PDF bộ slide báo cáo Sprint 1 (xuất từ Canva)
-│   └── assets/                               # 12 ảnh trường ĐH thực tế (Hà Nội, Huế/Đà Nẵng, TP.HCM)
+│   └── assets/                               # 14 ảnh trường ĐH thực tế (12 Công lập 3 miền + FPT & VinUni)
 ├── schemas/
-│   └── scholarship_schema_v1.json            # JSON Schema chuẩn hóa cấu trúc học bổng (v1.0 - 32 trường)
+│   └── scholarship_schema_v1.json            # JSON Schema chuẩn hóa cấu trúc học bổng (v1.0 - 44 trường / 6 nhóm)
 ├── data/
 │   ├── raw_notes/
 │   │   └── school_research_template.md       # Phiếu ghi chép khảo sát dùng chung cho Trường ĐH & Quỹ độc lập
 │   └── samples/
-│       ├── scholarships_sample_v1.json       # [Đầu ra Sprint 1] 22 bản ghi mẫu chính thống (14 ĐH + 7 Quỹ + 1 Du học)
+│       ├── scholarships_sample_v1.json       # [Đầu ra Sprint 1] 22/22 bản ghi mẫu đã kiểm chứng 100% (14 ĐH + 7 Quỹ + 1 Du học)
 │       └── scholarships_sample_v1.csv        # Bảng phẳng UTF-8 tự động sinh ra để mở Excel / Google Sheets
 └── scripts/
     └── validate_samples.py                   # Script Python chuẩn kiểm tra hợp lệ dữ liệu, thống kê & xuất CSV
@@ -51,8 +51,8 @@ Script tự động kiểm tra toàn bộ **22 bản ghi mẫu** theo `schemas/s
 ## 3. Quy trình Phối hợp Đối xứng 1–1 (`Gia Khánh ⇄ Ngọc Sĩ`)
 
 1. **Chia đôi nguồn khảo sát 50/50** theo phân công trong [docs/PLAN_TEAM_DATA.md](docs/PLAN_TEAM_DATA.md):
-   - **Lô A (Gia Khánh):** Cụm Kỹ thuật + 2 Trường Tư (`HUST, DUT, HCMUT, FPT, VinUni`) + 5 Quỹ độc lập & Du học (`MEXT`) — 11 bản ghi.
-   - **Lô B (Ngọc Sĩ):** Cụm Kinh tế + Sư phạm + Y Dược 3 miền (`NEU, HCE, UEH, HNUE, DHS, HCMUE, HMU, Hue-UMP, UMP`) + 2 Quỹ độc lập (`Nâng bước thủ khoa, Lawrence S. Ting`) — 11 bản ghi.
+   - **Lô A (Gia Khánh thu thập • Ngọc Sĩ duyệt chéo — 11 bản ghi):** Khối Kỹ thuật (`HUST, DUT, HCMUT`) + 2 Trường Tư thục (`ĐH FPT, VinUni`) + 5 Quỹ độc lập (`VietSeeds, VietHope, Odon Vallet, Lương Văn Can, Tiếp sức đến trường`) + Du học (`MEXT Nhật Bản`).
+   - **Lô B (Ngọc Sĩ thu thập • Gia Khánh duyệt chéo — 11 bản ghi):** Khối Kinh tế (`NEU, HCE, UEH`) + Khối Sư phạm (`HNUE, DHS, HCMUE`) + Khối Y Dược (`HMU, Hue-UMP, UMP`) + 2 Quỹ độc lập (`Nâng bước thủ khoa, Lawrence S. Ting`).
 2. **Ghi chép nguồn chính thống** theo [data/raw_notes/school_research_template.md](data/raw_notes/school_research_template.md) và tổng hợp vào [docs/SPRINT1_RESEARCH_REPORT.md](docs/SPRINT1_RESEARCH_REPORT.md).
 3. **Chuẩn hóa dữ liệu mẫu** vào [data/samples/scholarships_sample_v1.json](data/samples/scholarships_sample_v1.json) khớp từ điển [docs/DATA_DICTIONARY.md](docs/DATA_DICTIONARY.md).
 4. **Kiểm chứng chéo 2 cổng** theo [docs/VERIFICATION_CHECKLIST.md](docs/VERIFICATION_CHECKLIST.md): Chạy `python scripts/validate_samples.py` (`0 lỗi`), sau đó **Gia Khánh duyệt Lô B của Ngọc Sĩ** và **Ngọc Sĩ duyệt Lô A của Gia Khánh** trước khi chốt `"verified"`.

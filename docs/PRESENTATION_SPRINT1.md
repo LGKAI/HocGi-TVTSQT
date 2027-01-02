@@ -1,139 +1,184 @@
-# KỊCH BẢN THUYẾT TRÌNH BÁO CÁO SPRINT 1 — TEAM DATA (10 PHÚT)
+# KỊCH BẢN THUYẾT TRÌNH BÁO CÁO SPRINT 1 — TEAM DATA
 
 - **Người trình bày:** **Gia Khánh** (Lead Team Data) & **Ngọc Sĩ** (Thành viên)
-- **Đối tượng nghe:** Anh PM, **Tiến Trình** (Lead Team Engineer), **Khánh Ly** (Lead Team UX) và Ban Dev `[TVTS.27]`
-- **Thời gian báo cáo:** Chủ Nhật, `03/01/2027` — Tổng thời lượng mục tiêu: **10 phút** *(~30–50 giây/slide, chừa thời gian trao đổi & chốt hướng chung)*
-- **Tài liệu trình chiếu:** `docs/SLIDE_SPRINT1.pdf` (15 trang) & Prototype SSMS 20 (`database/scholarships_ssms.sql`)
+- **Người nghe:** Anh PM, **Tiến Trình** (Lead Team Engineer), **Khánh Ly** (Lead Team UX) và các bạn trong Ban Dev `[TVTS.27]`
+- **Thời gian báo cáo:** Chủ Nhật, `03/01/2027` — **Thời lượng dự kiến:** `12 – 15 phút` *(trình bày chậm rãi, rõ ràng, giải thích kỹ từng phần để cả người không chuyên về dữ liệu cũng hiểu ngay)*
+- **Tài liệu mở song song khi trình bày:**
+  - Bộ slide 15 trang: `docs/SLIDE_SPRINT1.pdf`
+  - Bản chạy thử CSDL trên SSMS 20: `database/scholarships_ssms.sql`
 
 > [!TIP]
-> **Mẹo trình bày để thật tự nhiên & thuyết phục:** Không đọc nguyên văn chữ trên slide. Hãy coi slide là khung từ khóa để người nghe nhìn theo, còn lời nói của bạn tập trung giải thích **"tại sao Team Data lại làm như vậy"** và **"cần chốt gì với Team Engineer & Team UX sau buổi họp"**.
+> **Mẹo nói để thật tự nhiên và dễ nghe:** Bạn không cần học thuộc từng chữ. Hãy bám theo mạch **4 câu hỏi lớn**: *(1) Ngoài thực tế học bổng có những dạng nào? → (2) Vậy mình tổ chức dữ liệu và thiết kế 9 bảng CSDL như thế nào để lưu cho đủ và gợi ý cho đúng? → (3) Làm sao 2 người kiểm soát được dữ liệu sạch không bị sai số liệu? → (4) Tuần tới làm tiếp ra sao và cần chốt gì với Team Engineer & Team UX?*
 
 ---
 
-## PHẦN 1: KHẢO SÁT THỰC TẾ NGUỒN HỌC BỔNG (SLIDE 1 – 4 | ~2 PHÚT 30 GIÂY)
+## PHẦN 1: KHẢO SÁT NGUỒN HỌC BỔNG THỰC TẾ (SLIDE 1 – 4 | ~3 PHÚT)
 
-### Slide 1 — Trang bìa *(20 giây)*
-- **Mục tiêu:** Mở đầu gọn gàng, giới thiệu team và 4 phần chính sẽ trình bày.
-- **Lời thoại gợi ý:**
-  > "Chào anh PM và mọi người trong Ban Dev. Em là Gia Khánh, cùng với Ngọc Sĩ đại diện cho **Team Data**. Hôm nay bọn em xin trình bày kết quả Sprint 1 của module Dữ liệu Học bổng cho **hocgi.vn** trong khoảng 10 phút, gồm 4 nội dung chính: (1) Kết quả khảo sát nguồn học bổng thực tế, (2) Đề xuất cấu trúc dữ liệu và lược đồ CSDL chạy thử trên SSMS 20, (3) Bộ 22 bản ghi mẫu kèm quy trình kiểm chứng 2 cổng, và (4) Kế hoạch Sprint 2–3–4 phối hợp với Team Engineer và Team UX."
+### Slide 1 — Trang bìa *(25 giây)*
+- **Ý chính cần truyền đạt:** Chào hỏi ngắn gọn, giới thiệu 2 thành viên Team Data và báo trước 4 phần sẽ trình bày.
+- **Lời nói gợi ý:**
+  > "Em chào anh PM và mọi người trong Ban Dev ạ. Em là Gia Khánh, cùng với Ngọc Sĩ phụ trách **Team Data** cho tính năng Học bổng trên **hocgi.vn**.
+  > Hôm nay bọn em xin trình bày kết quả Sprint 1 theo 4 phần chính:
+  > Thứ nhất là bức tranh khảo sát thực tế nguồn học bổng ở 3 miền và các quỹ độc lập.
+  > Thứ hai là cách bọn em thiết kế **cấu trúc dữ liệu 45 trường** và dựng chạy thử **cơ sở dữ liệu 9 bảng trên SSMS 20**.
+  > Thứ ba là bộ **22 bản ghi mẫu chính thống** kèm **checklist kiểm chứng thông tin 2 cổng** để đảm bảo dữ liệu không bị sai lệch.
+  > Và cuối cùng là kế hoạch Sprint 2–3–4 cùng những điểm cần chốt nhanh với Tiến Trình và Khánh Ly hôm nay."
 
-### Slide 2 — Phạm vi Khảo sát: 14 Trường Đại học Tiêu biểu *(40 giây)*
-- **Mục tiêu:** Giải thích cách chọn mẫu khoa học, không chọn ngẫu nhiên 5 trường mà bao phủ đủ địa lý + khối ngành + loại hình.
-- **Lời thoại gợi ý:**
-  > "Để cấu trúc dữ liệu sau này không bị sót trường hợp thực tế, thay vì chỉ khảo sát vài trường đơn lẻ, bọn em chọn đại diện **14 trường Đại học**: gồm **12 trường công lập** trải đều 3 khu vực Hà Nội, Huế – Đà Nẵng và TP.HCM — mỗi khu vực đều có đủ 4 khối ngành Kỹ thuật, Kinh tế, Sư phạm và Y Dược — cộng thêm **2 trường tư thục tiêu biểu là VinUni và ĐH FPT**. Đặc biệt cụm Huế – Đà Nẵng được chọn kỹ vì đây là khu vực học sinh Quảng Trị đăng ký đông nhất."
+### Slide 2 — Phạm vi Khảo sát: 14 Trường Đại học Tiêu biểu *(45 giây)*
+- **Ý chính cần truyền đạt:** Giải thích cách chọn mẫu có chủ đích để cấu trúc dữ liệu không bỏ sót tình huống thực tế.
+- **Lời nói gợi ý:**
+  > "Để bộ dữ liệu và cơ sở dữ liệu sau này không bị thiếu sót khi mở rộng toàn quốc, thay vì chọn ngẫu nhiên 5 trường, bọn em chọn đại diện **14 trường Đại học**:
+  > Gồm **12 trường công lập** chia đều 3 khu vực **Hà Nội, Huế – Đà Nẵng và TP.HCM** — ở mỗi khu vực đều chọn đủ 4 khối ngành là **Kỹ thuật, Kinh tế, Sư phạm và Y Dược** — cộng thêm **2 trường tư thục tiêu biểu là VinUni và Đại học FPT**.
+  > Đặc biệt cụm **Huế – Đà Nẵng** gồm Bách khoa Đà Nẵng, Kinh tế Huế, Sư phạm Huế và Y Dược Huế được bọn em khảo sát rất kỹ vì đây là khu vực học sinh Quảng Trị đăng ký đông nhất."
 
-### Slide 3 — Thực tế Học bổng tại 3 Khu vực Trọng điểm *(45 giây)*
-- **Mục tiêu:** Cho mọi người thấy nhanh bức tranh thực tế đa dạng giữa các nhóm trường.
-- **Lời thoại gợi ý:**
-  > "Đi vào thực tế từng khu vực thì chính sách học bổng rất phong phú. Ở **Hà Nội**, HUST có quỹ Trần Đại Nghĩa hỗ trợ 50–100% học phí cho sinh viên khó khăn, NEU xét khuyến khích học tập chặt theo tín chỉ và điểm thi lần đầu, còn VinUni có gói Merit 50–100% toàn khóa. Ở **Huế – Đà Nẵng**, DUT thưởng trực tiếp 10–40 triệu cho tân sinh viên giỏi, HCE miễn học phí kỳ 1 theo điểm thi THPT không tính điểm cộng. Còn **TP.HCM**, UEH có 3 bậc học bổng lên tới 150% học phí kỳ đầu, ĐH FPT có học bổng Nguyễn Văn Đạo trải từ 10 đến 100% toàn khóa. Riêng khối Sư phạm ở cả 3 miền đều có Nghị định 116 hỗ trợ 100% học phí và 3,63 triệu sinh hoạt phí mỗi tháng."
+### Slide 3 — Thực tế Học bổng tại 3 Khu vực Trọng điểm *(55 giây)*
+- **Ý chính cần truyền đạt:** Cho mọi người thấy chính sách học bổng mỗi trường rất khác nhau.
+- **Lời nói gợi ý:**
+  > "Khi đọc trực tiếp đề án tuyển sinh và trang Phòng Công tác Sinh viên của 14 trường này thì thấy học bổng thực tế cực kỳ đa dạng:
+  > - Ở **Hà Nội**, Bách khoa Hà Nội (HUST) có quỹ Trần Đại Nghĩa hỗ trợ 50–100% học phí cho sinh viên khó khăn; Kinh tế Quốc dân (NEU) xét khuyến khích học tập rất chặt theo số tín chỉ và điểm thi lần đầu; còn VinUni có gói tài năng 50–100% toàn khóa.
+  > - Ở **Huế – Đà Nẵng**, Bách khoa Đà Nẵng (DUT) thưởng tiền mặt 10–40 triệu cho tân sinh viên giỏi; Kinh tế Huế (HCE) miễn 50–100% học phí kỳ 1 nhưng **chỉ tính điểm thi THPT thuần, không cộng điểm ưu tiên**.
+  > - Ở **TP.HCM**, UEH chia 3 bậc học bổng từ 50 đến 150% học phí kỳ đầu; ĐH FPT có học bổng Nguyễn Văn Đạo giảm 10–100% toàn khóa 4 năm.
+  > - Riêng khối **Sư phạm** ở cả 3 miền đều có chính sách **Nghị định 116** hỗ trợ 100% học phí và 3,63 triệu tiền sinh hoạt mỗi tháng, nhưng đi kèm điều kiện ràng buộc rất quan trọng ở slide tiếp theo."
 
-### Slide 4 — Học bổng Ngoài trường & Đặc thù Dữ liệu Thực tế *(45 giây)*
-- **Mục tiêu:** Tạo cầu nối logic cực chặt từ phần khảo sát sang phần thiết kế cấu trúc dữ liệu & CSDL.
-- **Lời thoại gợi ý:**
-  > "Ngoài nguồn từ các trường Đại học, bọn em mở rộng khảo sát thêm **7 quỹ học bổng độc lập lớn** như VietSeeds, VietHope, Odon Vallet, Lương Văn Can, Tiếp sức đến trường, Nâng bước thủ khoa, Lawrence S. Ting và 1 chương trình du học đối chứng là **MEXT Nhật Bản** — vì các quỹ này rất sát nhu cầu tân sinh viên Quảng Trị.
-  > Tổng hợp từ toàn bộ nguồn trên, bọn em rút ra **4 khác biệt cốt lõi quyết định cách thiết kế CSDL**:
-  > Thứ nhất là **giá trị**: có nơi trao tiền mặt, có quỹ tính bằng USD/JPY kèm Mentoring, có trường giảm theo phần trăm học phí chia nhiều bậc.
-  > Thứ hai là **kỳ hạn**: cùng là miễn 100% học phí nhưng có trường chỉ miễn 1 học kỳ, có nơi miễn toàn khóa 4 đến 6 năm.
-  > Thứ ba là **ràng buộc**: cần tách rõ điều kiện đầu vào, điều kiện duy trì GPA hàng năm và đặc biệt là cam kết công tác / bồi hoàn theo Nghị định 116 của khối Sư phạm.
-  > Thứ tư là **cách nộp đơn**: chia rõ nhóm xét tự động khi trúng tuyển và nhóm học sinh lớp 12 phải nộp bài luận, phỏng vấn qua nhiều đợt khác nhau."
-
----
-
-## PHẦN 2: CẤU TRÚC DỮ LIỆU, LƯỢC ĐỒ CSDL & PROTOTYPE SQL (SLIDE 5 – 7 | ~2 PHÚT 30 GIÂY)
-
-### Slide 5 — Cấu trúc Dữ liệu Chuẩn hóa (45 Trường) *(50 giây)*
-- **Mục tiêu:** Trình bày 5 nhóm trường thông tin khoa học và cách tổ chức dữ liệu bán cấu trúc cho bộ lọc & gợi ý.
-- **Lời thoại gợi ý:**
-  > "Từ 4 đặc thù thực tế đó, bọn em xây dựng **cấu trúc dữ liệu chuẩn hóa gồm 45 trường chia thành 5 nhóm**: Định danh & phạm vi trường, Đối tượng & ngành học, Giá trị & quyền lợi, Điều kiện & nộp đơn, và Hiển thị & xác minh nguồn. Trong đó các trường lọc có cấu trúc được tách rõ khỏi phần nội dung hiển thị chi tiết như mô tả sâu, hướng dẫn apply từng bước và link nộp hồ sơ riêng — giúp trang chi tiết vừa đầy đủ như các website học bổng lớn, vừa gọn nhẹ với những học bổng xét tự động.
-  > Bên phải là ví dụ cấu trúc dữ liệu dạng JSON cho hai phần biến thiên nhất: mảng `value_tiers` lưu nhiều bậc thưởng và `eligibility_criteria` lưu ngưỡng điểm THPT, cờ không cộng điểm ưu tiên, GPA, IELTS để Team Engineer viết bộ lọc và gợi ý chính xác."
-
-### Slide 6 — Lược đồ CSDL `SCHOLARSHIPS` Thực nghiệm trên SSMS 20 (9 Bảng) *(50 giây)*
-- **Mục tiêu:** Trình bày mạch lạc kiến trúc CSDL 9 bảng chuẩn hóa bằng hình ảnh `db_diagram` chạy thật trên SSMS 20.
-- **Điểm nhấn thao tác:** Chỉ tay vào ảnh lược đồ `db_diagram.png` 9 bảng trên slide (nếu Tiến Trình hoặc anh PM muốn xem sâu hơn, mở nhanh SSMS 20 chạy 1 trong 4 truy vấn Demo).
-- **Lời thoại gợi ý:**
-  > "Để trực quan hóa thiết kế và kiểm chứng dữ liệu chạy thực tế, bọn em đã dựng sẵn bản mẫu CSDL **`SCHOLARSHIPS`** gồm **9 bảng chuẩn hóa** trên **SSMS 20** và nạp thử đủ 14 trường, 13 ngành cùng 22 học bổng mẫu.
-  > Như hình lược đồ bên trái, kiến trúc được tổ chức gọn thành **3 nhóm bảng**:
-  > Thứ nhất là **2 bảng danh mục nền tảng** `Universities` và `Majors` dùng khóa chính `Id` để đồng bộ trực tiếp với dữ liệu trường và ngành của `hocgi.vn`.
-  > Thứ hai là **bảng trung tâm `Scholarships` cùng 2 bảng nối nhiều–nhiều** `ScholarshipUniversities` và `ScholarshipMajors` giúp gán linh hoạt học bổng theo từng trường, từng ngành hẹp hay mở rộng toàn quốc.
-  > Thứ ba là **4 bảng mở rộng cho gợi ý và vận hành**: `ScholarshipValueTiers` lưu nhiều bậc thưởng, `ScholarshipEligibility` lưu điều kiện lọc, `ScholarshipRounds` quản lý học bổng có nhiều đợt nộp như VinUni hay FPT, và `ScholarshipReports` tiếp nhận báo lỗi thông tin từ người dùng."
-
-### Slide 7 — Kiến trúc Quan hệ N–N, Indexing & Prototype SQL *(50 giây)*
-- **Mục tiêu:** Giải thích ngắn gọn 3 quyết định kỹ thuật để thống nhất với Tiến Trình.
-- **Lời thoại gợi ý:**
-  > "Slide này tóm tắt 3 điểm kỹ thuật cốt lõi bọn em muốn thống nhất với Team Engineer:
-  > Một là, kết hợp cặp bảng nối N–N (`ScholarshipUniversities` và `ScholarshipMajors`) với hai cờ phạm vi `UniversityScope` và `MajorScope` để xử lý trọn vẹn mọi loại học bổng từ nội bộ trường, ngành hẹp như Sư phạm NĐ 116 hay Y đặc thù, cho tới 7 quỹ toàn quốc và du học MEXT.
-  > Hai là, đề xuất sẵn 4 nhóm **Index** trên phạm vi trường/ngành, khu vực, trạng thái, khoảng giá trị VNĐ và hạn nộp `CloseDate` để bộ lọc tải nhanh.
-  > Ba là, toàn bộ script `scholarships_ssms.sql` đều đã chú thích tiếng Việt từng cột và kèm sẵn 4 truy vấn kiểm thử demo, bọn em đã đẩy lên GitHub để Tiến Trình tiện đối chiếu ngay."
+### Slide 4 — Học bổng Ngoài trường & 4 Khác biệt Cốt lõi *(1 phút)*
+- **Ý chính cần truyền đạt:** Giới thiệu 7 quỹ ngoài trường + MEXT và phân tích đủ **4 khác biệt** dẫn thẳng sang thiết kế CSDL.
+- **Lời nói gợi ý:**
+  > "Ngoài học bổng của từng trường, bọn em khảo sát thêm **7 quỹ học bổng độc lập rất lớn** gồm *VietSeeds, VietHope, Odon Vallet, Lương Văn Can, Tiếp sức đến trường, Nâng bước thủ khoa, Lawrence S. Ting*, và 1 học bổng du học làm mẫu đối chứng là **MEXT Nhật Bản**. Lý do là nhiều học sinh Quảng Trị có hoàn cảnh khó khăn hoặc học rất giỏi nhưng lại không biết đến các quỹ này, trong khi các quỹ mở cho sinh viên nhiều trường cùng nộp.
+  > Từ toàn bộ khảo sát đó, bọn em tổng hợp ra **4 khác biệt cốt lõi** bắt buộc phải xử lý khi thiết kế dữ liệu:
+  > 1. **Về giá trị:** Có nơi cho tiền mặt VNĐ, có quỹ tính bằng ngoại tệ USD hay Yên Nhật kèm chương trình cố vấn (Mentoring), có trường lại miễn giảm theo % học phí chia nhiều bậc khác nhau.
+  > 2. **Về kỳ hạn:** Cùng ghi là '100% học phí', nhưng Kinh tế Huế hay UEH chỉ miễn **1 học kỳ đầu**, còn FPT, VinUni hay Sư phạm là miễn **toàn khóa 4 đến 6 năm** — nếu không tách rõ thời hạn thì học sinh rất dễ hiểu nhầm.
+  > 3. **Về ràng buộc:** Cần tách rõ 3 tầng — điều kiện đầu vào để nhận, điều kiện giữ GPA mỗi năm để không bị cắt, và đặc biệt là **cam kết phục vụ trong ngành giáo dục hoặc phải bồi hoàn tiền theo Nghị định 116**.
+  > 4. **Về cách nộp đơn:** Nhiều trường công lập xét tự động khi nhập học, nhưng FPT, VinUni, các quỹ độc lập và MEXT đòi học sinh lớp 12 phải chủ động viết bài luận, phỏng vấn sớm và còn chia thành nhiều đợt nộp khác nhau."
 
 ---
 
-## PHẦN 3: BỘ 22 BẢN GHI MẪU & QUY TRÌNH KIỂM CHỨNG 2 CỔNG (SLIDE 8 – 11 | ~2 PHÚT 30 GIÂY)
+## PHẦN 2: CẤU TRÚC DỮ LIỆU & THIẾT KẾ CSDL 9 BẢNG (SLIDE 5 – 7 | ~4 PHÚT 30 GIÂY)
 
-### Slide 8 — Tổng quan Bộ 22 Bản ghi Mẫu Chính thống *(35 giây)*
-- **Mục tiêu:** Chứng minh độ phủ cân đối và chất lượng sạch của bộ dữ liệu mẫu.
-- **Lời thoại gợi ý:**
-  > "Về bộ dữ liệu mẫu bàn giao cho Team Engineer, bọn em đã chuẩn hóa hoàn chỉnh **22 bản ghi chính thống** gồm **14 trường Đại học**, **7 quỹ độc lập** và **1 học bổng du học MEXT**. Cả 22 bản ghi đều đã qua kiểm chứng chéo và đạt **0 lỗi**. Về độ phủ đối tượng, bộ mẫu bao quát đồng đều cả học sinh lớp 12 (14 mẫu), tân sinh viên (19 mẫu) và sinh viên đại học (13 mẫu), trong đó có 17 mẫu ghi rõ điều kiện duy trì, 3 mẫu có cảnh báo cam kết Nghị định 116 và 13 mẫu thuộc nhóm tự nộp đơn đã điền sẵn mô tả sâu kèm hướng dẫn apply từng bước."
+### Slide 5 — Cấu trúc Dữ liệu Chuẩn hóa (45 Trường / 5 Nhóm) *(1 phút 30 giây)*
+- **Ý chính cần truyền đạt:** Giải thích dễ hiểu **tại sao lại có 45 trường thông tin**, mỗi nhóm lưu cái gì, và ví dụ JSON bên phải dùng để làm gì.
+- **Lời nói gợi ý:**
+  > "Từ 4 khác biệt thực tế vừa rồi, bọn em xây dựng **bộ cấu trúc dữ liệu chuẩn hóa gồm 45 trường thông tin**, chia rất gọn thành **5 nhóm** để cả bộ lọc lẫn trang chi tiết đều dùng được:
+  > - **Nhóm 1 — Thông tin chung (10 trường):** Lưu mã số định danh `Id`, tên học bổng, mùa tuyển sinh (ví dụ `2025-2026`), tên đơn vị cấp, phạm vi áp dụng theo trường (chỉ áp dụng trường cụ thể, áp dụng toàn quốc cho 7 quỹ, hay du học nước ngoài), khu vực và quốc gia.
+  > - **Nhóm 2 — Đối tượng & Ngành học (7 trường):** Lưu rõ học bổng này dành cho ai (`Học sinh lớp 12`, `Tân sinh viên`, hay `Sinh viên đại học`), phạm vi ngành (áp dụng mọi ngành hay chỉ nhóm ngành hẹp như Sư phạm, Y đặc thù), khối ngành và các thẻ đặc trưng như *thủ khoa*, *hoàn cảnh khó khăn*, *học sinh Quảng Trị*.
+  > - **Nhóm 3 — Giá trị & Quyền lợi (10 trường):** Lưu cả đơn vị tiền gốc (VNĐ/USD/JPY), mức quy đổi VNĐ tối thiểu – tối đa để web sắp xếp được từ cao xuống thấp, phần trăm miễn học phí, thời hạn (1 kỳ hay toàn khóa), các quyền lợi đi kèm như *ký túc xá, vé máy bay, Mentoring*, và danh sách nhiều bậc thưởng.
+  > - **Nhóm 4 — Điều kiện & Cách nộp đơn (12 trường):** Lưu đủ 3 tầng điều kiện (đầu vào, duy trì GPA, cam kết NĐ 116), hồ sơ cần chuẩn bị, hình thức nộp (xét tự động hay nộp online/phỏng vấn), ngày mở – hạn chót, danh sách nhiều đợt nộp, kèm **hướng dẫn nộp từng bước (Bước 1 → Bước 2 → Bước 3)** và **link form nộp riêng** nếu khác với link bài thông báo.
+  > - **Nhóm 5 — Hiển thị & Xác minh nguồn (6 trường):** Lưu trạng thái (đang mở đơn hay tham khảo theo năm), mô tả ngắn trên thẻ danh sách, **mô tả chi tiết** cho những quỹ phức tạp, từ khóa tìm kiếm, đường dẫn thông báo gốc và cờ xác minh `Verification`.
+  >
+  > Nhìn sang ô màu đen bên phải là **ví dụ thực tế định dạng JSON** mà Team Data bàn giao cho Team Engineer: một học bổng có thể có nhiều bậc thưởng nằm gọn trong `value_tiers` (Toàn phần 100%, Bán phần 50%), và các tiêu chí điểm thi THPT, cờ không cộng điểm ưu tiên, GPA, IELTS nằm gọn trong `eligibility_criteria`. Cách tổ chức này giúp web lọc cực chính xác mà không làm dữ liệu bị rối."
+
+### Slide 6 — Lược đồ Cơ sở Dữ liệu `SCHOLARSHIPS` trên SSMS 20 (9 Bảng) *(2 phút)*
+- **Ý chính cần truyền đạt:** Giải thích thật kỹ và dễ hiểu **từng bảng trong 9 bảng** và **từng mối quan hệ** trên hình `db_diagram` chạy thật.
+- **Thao tác gợi ý:** Chỉ trực tiếp vào sơ đồ 9 bảng bên trái slide (nếu anh PM hoặc Tiến Trình muốn kiểm chứng, bạn mở ngay SSMS 20 chạy 1 trong 4 truy vấn demo).
+- **Lời nói gợi ý:**
+  > "Từ 45 trường thông tin đó, bọn em đã chuyển thành thiết kế **cơ sở dữ liệu quan hệ 9 bảng** và chạy thử thực tế trên **SQL Server Management Studio 20** (tên CSDL là `SCHOLARSHIPS`), nạp đủ 14 trường, 13 ngành và 22 học bổng mẫu để tạo ra đúng bức ảnh lược đồ bên trái.
+  > Để mọi người dễ theo dõi, em chia 9 bảng này thành **3 nhóm rất rõ ràng**:
+  >
+  > - **Nhóm 1 — 2 bảng danh mục nền tảng (ở góc trên trái và trên phải):**
+  >   1. `Universities`: lưu danh sách trường đại học (gồm khóa chính `Id`, mã trường Bộ GD&ĐT như `BKA`, `DDK`, tên trường, khu vực, công lập/tư thục).
+  >   2. `Majors`: lưu danh sách ngành học (khóa chính `Id`, mã ngành, tên ngành, khối ngành). Việc tách 2 bảng này theo khóa `Id` giúp ghép trực tiếp vào danh mục trường và ngành hiện có trên `hocgi.vn`.
+  >
+  > - **Nhóm 2 — Bảng trung tâm và 2 bảng nối Nhiều–Nhiều (ở giữa):**
+  >   3. `Scholarships`: là **bảng trung tâm** chứa thông tin chính của học bổng — từ tên, mùa học, đơn vị cấp, phạm vi trường/ngành, giá trị, cách nộp, hạn nộp, link gốc, trạng thái xác minh `Verification`, cho đến 3 cột tùy chọn cho trang chi tiết (`DetailedDescription`, `ApplicationSteps`, `ApplyUrl` — cho phép để trống với học bổng xét tự động).
+  >   4. `ScholarshipUniversities`: là **bảng nối nhiều–nhiều (N–N)** giữa học bổng và trường đại học. Một trường có nhiều học bổng, và ngược lại một quỹ học bổng cũng có thể áp dụng cho nhiều trường.
+  >   5. `ScholarshipMajors`: là **bảng nối nhiều–nhiều (N–N)** giữa học bổng và ngành học — cực kỳ cần thiết cho các học bổng giới hạn ngành như Sư phạm Nghị định 116 hay chuyên ngành Y đặc thù.
+  >
+  > - **Nhóm 3 — 4 bảng mở rộng cho tính năng Gợi ý và Vận hành thực tế:**
+  >   6. `ScholarshipValueTiers` (**quan hệ 1–nhiều** với `Scholarships`): lưu nhiều bậc thưởng trong cùng một chương trình như 50% / 70% / 100% / 150%, sắp xếp theo thứ tự từ cao xuống thấp.
+  >   7. `ScholarshipEligibility` (**quan hệ 1–1** với `Scholarships`): tách riêng các cột điều kiện lọc (điểm thi THPT, cờ không cộng điểm ưu tiên, học bạ, GPA, IELTS, hoàn cảnh khó khăn, tỉnh thành, đối tượng) để thuật toán gợi ý truy vấn gọn nhẹ.
+  >   8. `ScholarshipRounds` (**quan hệ 1–nhiều**, tùy chọn): chỉ phát sinh dòng khi học bổng có **từ 2 đợt nộp trở lên trong cùng một năm**, ví dụ VinUni có đợt Xét tuyển Sớm và đợt Chính thức, hay ĐH FPT có đợt xét hồ sơ và đợt thi học bổng.
+  >   9. `ScholarshipReports` (**quan hệ 1–nhiều**): lưu báo cáo phản hồi của người dùng trên web khi phát hiện link hỏng, hết hạn hoặc sai số liệu, giúp Team Data sửa kịp thời.
+  >
+  > Toàn bộ các khóa ngoại từ bảng con về `Scholarships` đều cài xóa dây chuyền (`ON DELETE CASCADE`), còn danh mục `Universities` và `Majors` được bảo vệ không cho xóa nhầm khi đang gắn học bổng."
+
+### Slide 7 — Quan hệ Linh hoạt, Tối ưu Tốc độ Lọc & Bản mẫu SQL *(1 phút)*
+- **Ý chính cần truyền đạt:** Tóm tắt 3 điểm kỹ thuật chính để trao đổi sâu với Tiến Trình.
+- **Lời nói gợi ý:**
+  > "Slide 7 tóm gọn 3 điểm kỹ thuật bọn em đề xuất cùng Tiến Trình:
+  > - **Thứ nhất, cách xử lý phạm vi linh hoạt:** Khi kết hợp bảng nối N–N với 2 cột cờ phạm vi (`UniversityScope` và `MajorScope`), ta xử lý gọn cả 4 tình huống thực tế: học bổng riêng 1 trường ngành hẹp (gắn dòng vào cả 2 bảng nối), học bổng mở mọi ngành của 1 trường (bảng ngành để trống), 7 quỹ độc lập toàn quốc (bảng trường để trống, đánh dấu `all_domestic`), và du học MEXT (`study_abroad`).
+  > - **Thứ hai, tối ưu tốc độ lọc bằng Index:** Đề xuất đánh chỉ mục cho 4 nhóm cột người dùng bấm lọc nhiều nhất là *khu vực & trạng thái*, *phạm vi trường/ngành*, *khoảng giá trị VNĐ* và *hạn nộp*.
+  > - **Thứ ba, bản mẫu SQL chạy thực tế:** Toàn bộ file `scholarships_ssms.sql` đều có chú thích tiếng Việt từng cột, nạp sẵn dữ liệu thật và có sẵn **4 câu truy vấn kiểm thử** — từ lọc theo trường/ngành, xem các đợt nộp, kiểm tra cảnh báo Nghị định 116 cho đến tự động lấy `ApplyUrl` hoặc quay về `SourceUrl` khi không có link nộp riêng."
+
+---
+
+## PHẦN 3: BỘ 22 BẢN GHI MẪU & CHECKLIST KIỂM CHỨNG 2 CỔNG (SLIDE 8 – 11 | ~3 PHÚT)
+
+### Slide 8 — Tổng quan Bộ 22 Học bổng Mẫu Chính thống *(45 giây)*
+- **Ý chính cần truyền đạt:** Cho thấy độ phủ cân đối và thực chất của bộ mẫu bàn giao.
+- **Lời nói gợi ý:**
+  > "Về bộ dữ liệu mẫu bàn giao cho Team Engineer, bọn em đã hoàn thiện **22 bản ghi chính thống** gồm **14 trường Đại học** (12 công lập, 2 tư thục), **7 quỹ độc lập** và **1 học bổng du học Nhật Bản MEXT**. Cả 22 bản ghi đều đã qua kiểm chứng và đạt **0 lỗi**.
+  > Nhìn vào phân bổ bên dưới: dữ liệu phủ đều cả 3 miền và toàn quốc; phủ đủ 4 khối ngành và nhóm đa ngành; bao quát đồng thời cả **học sinh lớp 12 (14 mẫu)**, **tân sinh viên (19 mẫu)** và **sinh viên đại học (13 mẫu)**. Trong đó có **17 mẫu** ghi rõ điều kiện duy trì hàng năm, **3 mẫu** có cảnh báo cam kết Nghị định 116, **13 mẫu tự nộp đơn** đã viết sẵn mô tả chi tiết & hướng dẫn nộp từng bước, và **2 mẫu** có nhiều đợt nộp."
 
 ### Slide 9 — Danh mục Chi tiết 22 Học bổng Mẫu (JSON & CSV) *(35 giây)*
-- **Mục tiêu:** Điểm danh rõ từng trường, từng quỹ để mọi người thấy dữ liệu thật, không phải dữ liệu giả lập.
-- **Lời thoại gợi ý:**
-  > "Đây là danh sách đầy đủ 22 học bổng mẫu bọn em đã xuất sẵn ở cả hai định dạng **JSON** (cho Engineer nạp thử vào DB/API) và **CSV** (mở thẳng bằng Excel hoặc Google Sheets để UX và tư vấn viên đọc nhanh). Toàn bộ đường dẫn nguồn đều trỏ tới cổng chính thức của trường, quỹ hoặc thông báo tuyển sinh đang hoạt động bình thường."
+- **Ý chính cần truyền đạt:** Điểm danh nhanh 22 nguồn thật đã xuất đủ 2 định dạng tiện dùng cho cả Engineer lẫn UX.
+- **Lời nói gợi ý:**
+  > "Đây là danh sách cụ thể cả 22 học bổng mẫu bọn em đã chuẩn hóa. Toàn bộ được xuất đồng thời ở 2 định dạng: file **JSON** để Team Engineer nạp thẳng vào CSDL hoặc API, và file **CSV chuẩn tiếng Việt UTF-8** để Team UX và các anh chị tư vấn viên mở trực tiếp trên Excel hay Google Sheets đọc rất nhanh."
 
-### Slide 10 — Quy trình Kiểm chứng Thông tin 2 Cổng *(40 giây)*
-- **Mục tiêu:** Giải thích cách team chỉ có 2 người vẫn giữ được độ chính xác dữ liệu cao và tốc độ nhanh.
-- **Lời thoại gợi ý:**
-  > "Vì thông tin học bổng liên quan trực tiếp đến định hướng của học sinh lớp 12 nên sai số liệu là rất nguy hiểm. Với quy mô 2 thành viên, bọn em thiết kế **quy trình kiểm chứng 2 cổng**:
-  > Đầu tiên, chỉ thu thập từ **nguồn Cấp 1 đến Cấp 3** (văn bản pháp quy, Đề án tuyển sinh PDF, website trường/quỹ, fanpage chính thức) — cấm tuyệt đối nguồn blog trôi nổi.
-  > **Cổng 1** chạy tự động bằng script Python `validate_samples.py` để máy bắt 100% lỗi cấu trúc trên đủ 45 trường, kiểm tra tính nhất quán `university_scope` / `major_scope`, bộ Enum, đợt nộp `rounds`, URL (`source_url`, `apply_url`), trùng `id` và độ dài hiển thị UI chỉ trong 1 giây.
-  > Sau khi qua Cổng 1 mới sang **Cổng 2**: hai thành viên kiểm duyệt chéo cho nhau trên Google Sheets nội bộ, chốt xong mới gắn `verification = verified` vào CSDL sản phẩm. Nguyên tắc là **không ai tự duyệt bài của mình**."
+### Slide 10 — Quy trình Kiểm chứng Thông tin 2 Cổng *(1 phút)*
+- **Ý chính cần truyền đạt:** Giải thích kỹ quy trình kiểm kê dữ liệu phù hợp với team chỉ có 2 người — vừa nhanh, vừa chặt.
+- **Lời nói gợi ý:**
+  > "Thông tin học bổng ảnh hưởng trực tiếp tới quyết định chọn trường và tài chính của học sinh lớp 12, nên sai số liệu là điều tối kỵ. Với team 2 người, bọn em thiết kế **quy trình kiểm chứng 2 cổng** kết hợp máy và người:
+  > - **Bước nền — Chỉ lấy nguồn Cấp 1 đến Cấp 3:** Ưu tiên cao nhất là văn bản pháp quy, file PDF Đề án tuyển sinh, trang chủ quỹ (Cấp 1); tiếp theo là trang Phòng CTSV và báo chính thống đồng tổ chức (Cấp 2); hoặc Fanpage có xác thực của trường khi web chưa kịp đăng (Cấp 3). **Cấm tuyệt đối nguồn Cấp 4** là các blog tổng hợp trôi nổi không dẫn link gốc.
+  > - **Cổng 1 — Kiểm lỗi tự động bằng máy (`validate_samples.py`):** Trước khi gửi duyệt, người nhập chạy script Python trong 1 giây để máy tự kiểm tra 100% lỗi kỹ thuật trên đủ 45 trường: đúng danh mục chuẩn, không trùng mã `Id`, không có chuyện mức tiền tối thiểu lớn hơn mức tối đa, định dạng ngày tháng và link hợp lệ, và kiểm độ dài chữ không bị tràn khi mở trên điện thoại.
+  > - **Cổng 2 — Kiểm duyệt chéo 4 mắt:** Nguyên tắc bắt buộc là **không ai tự duyệt bài của mình**. Lô của Gia Khánh thì Ngọc Sĩ mở link gốc duyệt lại, lô của Ngọc Sĩ thì Gia Khánh duyệt lại; nhật ký ai nhập – ai duyệt được lưu trên Google Sheets nội bộ, đạt 100% mới gắn `Verification = verified` lên web."
 
-### Slide 11 — Bộ Tiêu chí Kiểm duyệt Ngữ nghĩa S-V-C-A *(40 giây)*
-- **Mục tiêu:** Làm rõ nội dung kiểm duyệt ở Cổng 2 và các lỗi bị chặn tuyệt đối.
-- **Lời thoại gợi ý:**
-  > "Ở Cổng 2, người duyệt chéo mở trực tiếp link gốc và rà theo **4 nhóm tiêu chí S-V-C-A**:
-  > **S (Source):** Link còn sống, đúng năm học và gắn nhãn `annual_reference` nếu là học bổng thường niên chưa mở đợt mới.
-  > **V (Value):** Đúng tiền tệ gốc và tuyệt đối không nhầm mức hỗ trợ 1 học kỳ thành toàn khóa.
-  > **C (Conditions):** Đúng quy tắc điểm không ưu tiên, giới hạn chuyên ngành và ghi đủ cam kết Nghị định 116.
-  > **A (Application):** Đúng phương thức nộp, đủ hồ sơ đặc thù, có hướng dẫn từng bước (`application_steps`) với nhóm tự nộp đơn và kiểm tra link `apply_url` (nếu tách riêng).
-  > Bất kỳ bản ghi nào dính lỗi nghiêm trọng như sai số tiền, nhầm kỳ hạn hay thiếu cam kết bồi hoàn sẽ bị chặn lại ngay ở mức `needs_review` / `unverified`, không được gắn `verification = verified` để publish."
+### Slide 11 — Bộ Tiêu chí Kiểm duyệt S-V-C-A & Chặn Lỗi Nghiêm trọng *(45 giây)*
+- **Ý chính cần truyền đạt:** Giải thích rõ 4 chữ S–V–C–A khi duyệt chéo ở Cổng 2 và cơ chế chặn lỗi nghiêm trọng.
+- **Lời nói gợi ý:**
+  > "Để người duyệt chéo không mất nhiều thời gian nhưng không bỏ sót điểm nhạy cảm, bọn em gói gọn thành **4 nhóm tiêu chí S-V-C-A** (kiểm tra dưới 90 giây mỗi bản ghi):
+  > - **S — Nguồn gốc:** Bấm mở trực tiếp link gốc xem còn sống không, đúng mùa tuyển sinh không, và nếu là học bổng thường niên chưa mở đợt 2027 thì phải gắn nhãn *tham khảo theo năm*, không được để nhầm là đang mở đơn.
+  > - **V — Giá trị:** Đúng tiền tệ gốc và đặc biệt kiểm kỹ thời hạn — tuyệt đối không nhầm học bổng 1 học kỳ thành toàn khóa.
+  > - **C — Điều kiện:** Kiểm xem trường có trừ điểm ưu tiên không, có giới hạn ngành hẹp không, và có ghi đủ cảnh báo bồi hoàn Nghị định 116 không.
+  > - **A — Nộp hồ sơ:** Phân biệt đúng xét tự động hay phỏng vấn riêng, đủ giấy tờ đặc thù như *tâm thư viết tay* và hướng dẫn từng bước.
+  > Bất kỳ bản ghi nào mắc **lỗi nghiêm trọng** như dùng nguồn Cấp 4, sai số tiền, nhầm kỳ hạn hay sót cảnh báo Nghị định 116 sẽ bị chặn lại ngay, không được phép đưa lên web."
 
 ---
 
-## PHẦN 4: KẾ HOẠCH SPRINT 2–3–4, PHỐI HỢP LIÊN TEAM & PHÂN CÔNG (SLIDE 12 – 15 | ~2 PHÚT 30 GIÂY)
+## PHẦN 4: LỘ TRÌNH SPRINT 2–3–4, PHỐI HỢP LIÊN TEAM & PHÂN CÔNG (SLIDE 12 – 15 | ~3 PHÚT)
 
-### Slide 12 — Lộ trình Triển khai Sprint 2 – 3 – 4 *(50 giây)*
-- **Mục tiêu:** Trình bày kế hoạch thực tế, vừa sức cho 2 thành viên và khớp lịch chung Ban Dev tới `27/01`.
-- **Lời thoại gợi ý:**
-  > "Hướng tới mốc Go-live ngày `27/01` của Ban Dev, bọn em đã tính toán lộ trình vừa sức cho 2 thành viên qua 3 sprint tiếp theo:
-  > **Sprint 2 (04–10/01):** Chốt mã trường với Engineer, dựng bảng nhập Google Sheets khóa sẵn Enum và phủ **45–60 học bổng lõi** từ 14 ĐH trọng điểm, 7 quỹ độc lập và Quỹ Quảng Trị — kịp đưa dữ liệu thật lên bản Deploy thử nghiệm ngày `09/01`.
-  > **Sprint 3 (11–17/01):** Mở rộng có chọn lọc lên **75–95 học bổng** (thêm 6–8 trường ĐH quan tâm cao và 5–6 học bổng du học), đồng thời phối hợp tinh chỉnh **logic Gợi ý 2 tầng** (Lọc cứng + Chấm điểm 100 điểm + Fallback 7 quỹ toàn quốc để không bao giờ ra trang trống) và test trên 10 hồ sơ học sinh mẫu.
-  > **Sprint 4 (18–27/01):** Tham gia trọn vẹn 2 vòng Testing (`18/01` và `23/01`), mời các anh chị tư vấn viên TVTS rà soát nghiệp vụ, quét 100% link sống trước khi Deploy và bàn giao lịch cập nhật 2 mùa cao điểm mỗi năm. Nếu vướng lịch thi, team giữ cứng ngưỡng sàn **60–70 học bổng cốt lõi sạch 0 lỗi**."
+### Slide 12 — Lộ trình Triển khai Sprint 2 – 3 – 4 & Cách Gợi ý *(1 phút 10 giây)*
+- **Ý chính cần truyền đạt:** Giải thích rõ kế hoạch vừa sức 2 người bám sát các mốc Ban Dev (`09/01`, `14/01`, `18/01`, `23/01`, `27/01`) và cơ chế gợi ý 2 bước dễ hiểu.
+- **Lời nói gợi ý:**
+  > "Bám sát lịch chung của Ban Dev tới ngày ra mắt `27/01`, bọn em chia lộ trình vừa sức cho 2 thành viên như sau:
+  > - **Sprint 2 (`04–10/01`):** Khớp mã trường và mã ngành thật trên `hocgi.vn`, lập bảng Google Sheets nhập liệu khóa sẵn danh mục chuẩn, và thu thập **45–60 học bổng lõi** phủ sâu 14 trường trọng điểm, 7 quỹ độc lập và Quỹ khuyến học Quảng Trị — kịp nạp dữ liệu thật lên bản thử nghiệm ngày `09/01`.
+  > - **Sprint 3 (`11–17/01`):** Mở rộng có chọn lọc lên **75–95 học bổng** (bổ sung thêm 6–8 trường học sinh Quảng Trị hay thi và 5–6 học bổng du học tiêu biểu), duyệt chéo 2 người và chạy kiểm thử trên **10 hồ sơ học sinh giả lập** để chốt bản thử ngày `14/01`.
+  > - **Về Cách Gợi ý học bổng phù hợp (thang 100 điểm):** Bọn em đề xuất cơ chế 2 bước rất rõ ràng: **Bước 1** lọc bỏ ngay những học bổng sai bậc học, sai khu vực hoặc đã đóng đơn; **Bước 2** chấm điểm ưu tiên theo 5 yếu tố là *trường/khu vực (25đ)*, *điểm thi/GPA/HSG (25đ)*, *khối ngành (20đ)*, *ngoại ngữ (15đ)* và *hoàn cảnh khó khăn / quê Quảng Trị (15đ)*. Nếu hồ sơ nào lọc ra ít hơn 3 kết quả thì hệ thống tự gợi ý thêm **7 quỹ độc lập toàn quốc** để học sinh không bao giờ gặp trang trắng.
+  > - **Sprint 4 (`18–27/01`):** Tham gia đủ 2 đợt kiểm thử (`18/01` nội bộ Ban và `23/01` cùng các anh chị tư vấn viên TVTS), rà lại 100% link còn sống trước khi ra mắt chính thức ngày `27/01`, và duy trì lịch cập nhật định kỳ 2 đợt mỗi năm (Tháng 4–5 và Tháng 8–9). Nếu vướng lịch thi, team cam kết giữ cứng ngưỡng sàn **60–70 học bổng lõi sạch 0 lỗi**."
 
 ### Slide 13 — Phối hợp Team Engineer & Team UX *(45 giây)*
-- **Mục tiêu:** Nêu đúng những điểm cần chốt ngay trong buổi họp hôm nay với Tiến Trình và Khánh Ly.
-- **Lời thoại gợi ý:**
-  > "Để tuần sau cả 3 team chạy mượt và không bị lệch nhau, sau buổi họp hôm nay bọn em rất mong chốt sớm 2 nhóm đầu việc:
-  > Với **Team Engineer (Tiến Trình):** Nhờ Trình xem qua lược đồ 9 bảng trong `scholarships_ssms.sql`, đồng bộ danh mục `Universities` và `Majors` hiện tại của `hocgi.vn` và chốt chuẩn file import lên Staging.
-  > Với **Team UX (Khánh Ly):** Rất mong khớp với Ly bộ lọc 5 nhóm, form gợi ý tối giản 5 câu dễ thao tác trên điện thoại, cách trình bày trang chi tiết (mô tả sâu + hướng dẫn apply từng bước + nút nộp hồ sơ), cũng như nhãn *Tham khảo chu kỳ năm* và hộp cảnh báo cam kết *Nghị định 116*."
+- **Ý chính cần truyền đạt:** Chốt rõ những đầu việc cần thống nhất ngay sau buổi họp hôm nay với Tiến Trình và Khánh Ly.
+- **Lời nói gợi ý:**
+  > "Để tuần sau cả 3 team chạy khớp nhịp với nhau, sau buổi họp hôm nay bọn em rất mong chốt nhanh 2 nhóm việc:
+  > - Với **Team Engineer (Tiến Trình):** Nhờ Trình góp ý lược đồ 9 bảng trong file `scholarships_ssms.sql`, gửi giúp bọn em danh sách `Universities` và `Majors` hiện có trên `hocgi.vn`, và chốt định dạng file nhập dữ liệu lên bản thử nghiệm.
+  > - Với **Team UX (Khánh Ly):** Rất mong khớp với Ly bộ lọc 5 nhóm, form hỏi gợi ý ngắn gọn tối đa 5 câu để học sinh bấm chưa tới 30 giây trên điện thoại, cũng như cách trình bày bảng nhiều bậc thưởng, hướng dẫn nộp từng bước và hộp cảnh báo Nghị định 116."
 
-### Slide 14 — Phân công Công việc Team Data — Sprint 1 *(35 giây)*
-- **Mục tiêu:** Ghi nhận minh bạch đóng góp 50/50 của cả 2 thành viên trong Sprint 1.
-- **Lời thoại gợi ý:**
-  > "Cuối cùng là bảng phân công thực tế của Team Data trong Sprint 1. Em phụ trách **Lô A gồm 11 học bổng** (Kỹ thuật, Tư thục, 5 Quỹ độc lập, MEXT) cùng phần thiết kế Schema, Prototype SSMS 20 và script kiểm tra tự động. **Ngọc Sĩ** phụ trách **Lô B gồm 11 học bổng** (Kinh tế, Sư phạm, Y Dược, 2 Quỹ còn lại), review danh mục Enum và hoàn thiện quy trình kiểm chứng S-V-C-A. Sau đó hai anh em duyệt chéo toàn bộ lô của nhau để hoàn tất 100% đầu việc Sprint 1."
+### Slide 14 — Phân công Công việc Team Data — Sprint 1 *(40 giây)*
+- **Ý chính cần truyền đạt:** Minh bạch khối lượng công việc chia đều 50/50 và kiểm duyệt chéo của 2 thành viên.
+- **Lời nói gợi ý:**
+  > "Đây là bảng phân công thực tế của Team Data trong Sprint 1.
+  > Em phụ trách khảo sát & chuẩn hóa **Lô A gồm 11 học bổng** (khối Kỹ thuật, 2 trường Tư thục, 5 Quỹ độc lập và du học MEXT), cùng phần thiết kế cấu trúc 45 trường, lược đồ 9 bảng trên SSMS 20 và script kiểm lỗi tự động.
+  > **Ngọc Sĩ** phụ trách **Lô B gồm 11 học bổng** (khối Kinh tế, Sư phạm, Y Dược và 2 Quỹ còn lại), rà soát toàn bộ danh mục chuẩn và hoàn thiện bộ checklist kiểm chứng 2 cổng S-V-C-A.
+  > Sau đó hai anh em đổi lô kiểm duyệt chéo toàn bộ 22/22 mẫu cho nhau để hoàn thành trọn vẹn Sprint 1."
 
-### Slide 15 — Trang Cảm ơn & Q&A *(20 giây)*
-- **Lời thoại kết thúc:**
-  > "Đó là toàn bộ báo cáo Sprint 1 của Team Data. Mọi tài liệu, dữ liệu mẫu và file SQL bọn em đều đã đẩy đầy đủ lên GitHub. Cảm ơn anh PM, Tiến Trình, Khánh Ly và mọi người đã lắng nghe — bọn em rất mong nhận góp ý để chốt hướng triển khai cho Sprint 2 ạ!"
+### Slide 15 — Cảm ơn, Link Tài liệu & Q&A *(25 giây)*
+- **Lời nói kết thúc:**
+  > "Trên màn hình là đường dẫn trực tiếp tới website **hocgi.vn**, kho **GitHub Repo** chứa toàn bộ dữ liệu mẫu, tài liệu đặc tả, file SQL SSMS 20 và bảng **Google Sheets tiến độ Ban Dev**.
+  > Cảm ơn anh PM, Tiến Trình, Khánh Ly và mọi người đã lắng nghe — bọn em rất mong nhận góp ý để chốt hướng làm chung cho Sprint 2 ạ!"
 
 ---
 
-## PHỤ LỤC: CÂU HỎI Q&A DỰ KIẾN & GỢI Ý TRẢ LỜI NHANH
+## PHỤ LỤC: CÂU HỎI Q&A DỰ KIẾN & CÁCH TRẢ LỜI GỌN, THUYẾT PHỤC
 
 1. **PM hỏi: *"Team chỉ có 2 người, mục tiêu 75–95 học bổng tới 17/01 có bị quá tải không?"***
-   - *Trả lời:* "Dạ bọn em đã tính theo tốc độ thực tế Sprint 1: hiện đã xong sẵn 22 bản ghi, nghĩa là mỗi tuần tiếp theo mỗi thành viên chỉ cần hoàn thiện khoảng 15–18 bản ghi (trung bình ~2–3 học bổng/ngày), kết hợp bảng Google Sheets khóa sẵn Enum và AI hỗ trợ bóc tách PDF nên hoàn toàn trong tầm tay. Nếu trùng lịch thi, bọn em cũng đặt sẵn ngưỡng sàn 60–70 học bổng lõi chất lượng cao để đảm bảo không ảnh hưởng ngày Go-live `27/01`."
-2. **Tiến Trình (Engineer) hỏi: *"Web `hocgi.vn` không dùng SQL Server (dùng PostgreSQL/MySQL/MongoDB) thì file SSMS 20 dùng thế nào?"***
-   - *Trả lời:* "File `scholarships_ssms.sql` là bản Prototype 9 bảng để trực quan hóa quan hệ bảng và kiểm chứng dữ liệu chạy thật (đã tách sẵn `Universities` và `Majors` theo khóa `Id` để ghép thẳng vào DB hiện tại của `hocgi.vn`). Dữ liệu bàn giao chuẩn của Team Data vẫn là file JSON (`scholarships_sample_v1.json`) và tài liệu `DATA_DICTIONARY.md` — hỗ trợ linh hoạt cả giữ tách bảng SQL lẫn gộp bảng bậc thưởng/điều kiện thành cột `JSONB` trên PostgreSQL hoặc Document trên MongoDB. Hôm nay Trình chốt hệ quản trị nào thì đầu Sprint 2 bọn em xuất đúng định dạng import cho Trình."
-3. **Khánh Ly (UX) hỏi: *"Đầu tháng 1 nhiều trường chưa ra thông báo học bổng năm mới thì trên web hiển thị thế nào để học sinh không hiểu nhầm?"***
-   - *Trả lời:* "Trong cấu trúc dữ liệu bọn em có sẵn trường `status = annual_reference` kèm mùa tuyển sinh `season` và `source_url` gốc. Trên UI của Ly chỉ cần hiển thị một nhãn nhỏ kiểu *'Tham khảo mùa 2025–2026 • Thường mở vào Tháng 8–9'* là vừa giúp học sinh lớp 12 tham khảo chuẩn bị trước, vừa hoàn toàn minh bạch."
-4. **Khánh Ly (UX) hoặc Tiến Trình hỏi: *"Các web học bổng lớn có phần mô tả rất chi tiết và hướng dẫn apply từng bước, CSDL của Team Data có đáp ứng được không?"***
-   - *Trả lời:* "Dạ hoàn toàn đáp ứng được ạ. Ngoài các khối cấu trúc tự động (bảng bậc thưởng `ScholarshipValueTiers`, điều kiện, hồ sơ cần nộp, bảng đợt nộp `ScholarshipRounds`), bảng `Scholarships` đã tích hợp sẵn **3 cột tùy chọn (`NULL`)** là `DetailedDescription` (mô tả sâu dạng Markdown), `ApplicationSteps` (hướng dẫn từng bước `Bước 1 → Bước 2 → Bước 3`) và `ApplyUrl` (link form nộp riêng nếu khác `SourceUrl`). Trong 22 mẫu hiện tại đã có sẵn **13 học bổng tự nộp đơn** điền đủ mô tả sâu & hướng dẫn từng bước, **2 mẫu** tách `ApplyUrl` riêng và **2 mẫu nhiều đợt nộp** (VinUni, ĐH FPT); còn nhóm xét tự động thì để `NULL` cho gọn nhẹ."
+   - *Trả lời:* "Dạ bọn em đã đo theo tốc độ thực tế của Sprint 1: hiện đã có sẵn 22 mẫu, nên trong 2 tuần tới mỗi bạn chỉ cần làm khoảng 15–18 mẫu mỗi tuần (tức 2–3 học bổng mỗi ngày), kết hợp bảng Google Sheets khóa sẵn danh mục và AI hỗ trợ tóm tắt PDF nên hoàn toàn làm kịp. Ngoài ra bọn em cũng đặt sẵn ngưỡng an toàn là **60–70 học bổng lõi sạch 0 lỗi** để chắc chắn không trễ ngày ra mắt `27/01`."
+
+2. **Tiến Trình (Engineer) hỏi: *"Web `hocgi.vn` dùng PostgreSQL/MySQL/MongoDB chứ không dùng SQL Server thì file SSMS 20 dùng thế nào?"***
+   - *Trả lời:* "File `scholarships_ssms.sql` là bản chạy thử 9 bảng để mọi người nhìn trực quan các mối quan hệ và test dữ liệu thật, đồng thời bọn em đã tách sẵn `Universities` và `Majors` dùng khóa `Id` để ghép thẳng vào DB hiện tại của `hocgi.vn`. Dữ liệu bàn giao chính vẫn là file JSON (`scholarships_sample_v1.json`) và tài liệu `DATA_DICTIONARY.md` — nếu Trình dùng PostgreSQL thì có thể giữ tách 9 bảng hoặc gộp 2 bảng bậc thưởng và điều kiện thành cột JSON đều rất gọn. Hôm nay Trình chốt hệ quản trị nào thì đầu tuần bọn em xuất đúng định dạng cho Trình."
+
+3. **Khánh Ly (UX) hỏi: *"Đầu tháng 1 nhiều trường chưa ra thông báo học bổng năm mới thì hiển thị sao để học sinh không hiểu nhầm?"***
+   - *Trả lời:* "Trong dữ liệu bọn em có sẵn trạng thái `annual_reference` kèm mùa học `season` và đường dẫn thông báo gốc. Trên giao diện, Ly chỉ cần gắn một nhãn nhỏ kiểu *'Tham khảo mùa 2025–2026 • Thường mở vào Tháng 8–9'* là học sinh lớp 12 vừa xem để chuẩn bị sớm được, vừa biết rõ đó là số liệu tham khảo chính thống năm gần nhất."
+
+4. **Khánh Ly (UX) hỏi: *"Các web học bổng lớn có phần mô tả rất chi tiết và hướng dẫn apply từng bước, dữ liệu của Team Data có đáp ứng được không?"***
+   - *Trả lời:* "Dạ đáp ứng đầy đủ ạ. Ngoài các khối thông tin tự động (bảng nhiều bậc thưởng, điều kiện lọc, giấy tờ cần chuẩn bị, các đợt nộp), bảng `Scholarships` đã có sẵn **3 cột tùy chọn** là `DetailedDescription` (mô tả sâu), `ApplicationSteps` (hướng dẫn nộp từng bước `Bước 1 → Bước 2 → Bước 3`) và `ApplyUrl` (link form nộp riêng nếu khác link thông báo). Trong 22 mẫu hiện tại, **13 học bổng tự nộp đơn** đều đã có sẵn mô tả sâu và hướng dẫn từng bước, còn những học bổng trường tự xét khi nhập học thì để trống cho nhẹ."
+
+5. **Anh PM hoặc Tiến Trình hỏi: *"Sao trong bảng `Scholarships` không lưu cột ai thu thập, ai duyệt như trong quy trình kiểm duyệt 4 mắt?"***
+   - *Trả lời:* "Dạ bọn em tách rõ quy trình làm việc nội bộ với dữ liệu hiển thị cho người dùng web ạ. Nhật ký ai thu thập, ai duyệt chéo, ngày duyệt và ghi chú trang PDF được quản lý đầy đủ trên bảng Google Sheets nội bộ của Team Data; còn trên CSDL của `hocgi.vn` chỉ lưu gọn đúng 1 cột trạng thái `Verification` (`verified` / `needs_review` / `unverified`) để bảng sạch và nhẹ nhất cho Backend."

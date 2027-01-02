@@ -77,7 +77,7 @@
    - *Cam kết phục vụ / bồi hoàn sau tốt nghiệp* (`obligation_commitment` — đặc thù sống còn của **Nghị định 116 Sư phạm**).
 5. **Khác biệt thời điểm hành động của Học sinh lớp 12:** Trường công lập đa số **xét tự động khi nhập học** (`auto_on_admission`); trường tư thục (`FPT`, `VinUni`), Quỹ độc lập (`LVC`, `VietSeeds`, `Vallet`) và Du học (`MEXT`) bắt buộc **nộp đơn/bài luận/phỏng vấn đúng hạn** (có loại mở từ học kỳ 2 lớp 12).
 6. **Quy tắc tính điểm & giới hạn chuyên ngành:** Nhiều trường xét điểm THPT **không tính điểm ưu tiên** (`HCE`, `UEH`); nhiều chương trình giới hạn ngành hẹp (chỉ ngành đào tạo giáo viên cho NĐ 116; chuyên ngành Lao/Tâm thần/Pháp y ở trường Y; ưu tiên KHTN-Kỹ thuật & NCKH ở *Odon Vallet*).
-7. **Quan hệ Trường – Học bổng không phải 1–1 cứng:** 7 Quỹ độc lập áp dụng cho mọi trường hoặc cụm trường đối tác theo khu vực (`university_codes: ["ALL"]`), *Odon Vallet* phủ cả cấp **THPT lớp 12** lẫn **SV ĐH năm 2+**, còn Du học không gắn mã trường trong nước (`[]`) -> Database cần thiết kế quan hệ linh hoạt.
+7. **Quan hệ Trường – Ngành – Học bổng không phải 1–1 cứng:** 7 Quỹ độc lập áp dụng cho mọi trường (`university_scope = "all_domestic"`), các học bổng đặc thù như NĐ 116 hay Y đặc thù giới hạn theo ngành (`major_scope = "specific_majors"`), *Odon Vallet* phủ cả cấp **THPT lớp 12** lẫn **SV ĐH năm 2+**, còn Du học tách phạm vi riêng (`study_abroad`) -> Database sử dụng cặp bảng nối N–N (`ScholarshipUniversities`, `ScholarshipMajors`) đúng chuẩn sơ đồ PM.
 
 ---
 

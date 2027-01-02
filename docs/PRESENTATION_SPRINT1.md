@@ -28,40 +28,42 @@
   > "Đi vào thực tế từng khu vực thì chính sách học bổng rất phong phú. Ở **Hà Nội**, HUST có quỹ Trần Đại Nghĩa hỗ trợ 50–100% học phí cho sinh viên khó khăn, NEU xét khuyến khích học tập chặt theo tín chỉ và điểm thi lần đầu, còn VinUni có gói Merit 50–100% toàn khóa. Ở **Huế – Đà Nẵng**, DUT thưởng trực tiếp 10–40 triệu cho tân sinh viên giỏi, HCE miễn học phí kỳ 1 theo điểm thi THPT không tính điểm cộng. Còn **TP.HCM**, UEH có 3 bậc học bổng lên tới 150% học phí kỳ đầu, ĐH FPT có học bổng Nguyễn Văn Đạo trải từ 10 đến 100% toàn khóa. Riêng khối Sư phạm ở cả 3 miền đều có Nghị định 116 hỗ trợ 100% học phí và 3,63 triệu sinh hoạt phí mỗi tháng."
 
 ### Slide 4 — Học bổng Ngoài trường & Đặc thù Dữ liệu Thực tế *(45 giây)*
-- **Mục tiêu:** Tạo cầu nối logic cực chặt từ phần khảo sát sang phần thiết kế Schema & Database.
+- **Mục tiêu:** Tạo cầu nối logic cực chặt từ phần khảo sát sang phần thiết kế cấu trúc dữ liệu & CSDL.
 - **Lời thoại gợi ý:**
   > "Ngoài nguồn từ các trường Đại học, bọn em mở rộng khảo sát thêm **7 quỹ học bổng độc lập lớn** như VietSeeds, VietHope, Odon Vallet, Lương Văn Can, Tiếp sức đến trường, Nâng bước thủ khoa, Lawrence S. Ting và 1 chương trình du học đối chứng là **MEXT Nhật Bản** — vì các quỹ này rất sát nhu cầu tân sinh viên Quảng Trị.
-  > Tổng hợp từ toàn bộ nguồn trên, bọn em rút ra **4 điểm khác biệt lớn ảnh hưởng trực tiếp tới thiết kế CSDL**:
-  > Thứ nhất, **giá trị và kỳ hạn** rất khác nhau — cùng là 100% học phí nhưng có nơi chỉ miễn 1 học kỳ, có nơi miễn toàn khóa 4–6 năm, có quỹ tính bằng USD/JPY kèm gói Mentoring.
-  > Thứ hai, **quan hệ trường – học bổng không phải 1–1 cố định**, vì 7 quỹ độc lập áp dụng cho sinh viên nhiều trường hoặc toàn quốc.
-  > Thứ ba, **điều kiện gồm 3 tầng tách biệt**: điều kiện đầu vào, điều kiện giữ GPA từng năm, và đặc biệt là **cam kết phục vụ / bồi hoàn sau tốt nghiệp** với Nghị định 116 Sư phạm.
-  > Thứ tư, **cách nộp hồ sơ** chia rõ loại xét tự động khi nhập học và loại học sinh lớp 12 phải tự nộp bài luận, phỏng vấn sớm."
+  > Tổng hợp từ toàn bộ nguồn trên, bọn em rút ra **4 khác biệt cốt lõi quyết định cách thiết kế CSDL**:
+  > Thứ nhất là **giá trị**: có nơi trao tiền mặt, có quỹ tính bằng USD/JPY kèm Mentoring, có trường giảm theo phần trăm học phí chia nhiều bậc.
+  > Thứ hai là **kỳ hạn**: cùng là miễn 100% học phí nhưng có trường chỉ miễn 1 học kỳ, có nơi miễn toàn khóa 4 đến 6 năm.
+  > Thứ ba là **ràng buộc**: cần tách rõ điều kiện đầu vào, điều kiện duy trì GPA hàng năm và đặc biệt là cam kết công tác / bồi hoàn theo Nghị định 116 của khối Sư phạm.
+  > Thứ tư là **cách nộp đơn**: chia rõ nhóm xét tự động khi trúng tuyển và nhóm học sinh lớp 12 phải nộp bài luận, phỏng vấn qua nhiều đợt khác nhau."
 
 ---
 
 ## PHẦN 2: CẤU TRÚC DỮ LIỆU, LƯỢC ĐỒ CSDL & PROTOTYPE SQL (SLIDE 5 – 7 | ~2 PHÚT 30 GIÂY)
 
-### Slide 5 — Cấu trúc Dữ liệu: Data Schema v1.2 (45 Trường — Đồng bộ PM) *(50 giây)*
-- **Mục tiêu:** Trình bày 5 nhóm trường thông tin đã tinh gọn khớp tên cột của anh PM và bổ sung các cấu trúc biến thiên phục vụ Gợi ý.
+### Slide 5 — Cấu trúc Dữ liệu Chuẩn hóa (45 Trường) *(50 giây)*
+- **Mục tiêu:** Trình bày 5 nhóm trường thông tin khoa học và cách tổ chức dữ liệu bán cấu trúc cho bộ lọc & gợi ý.
 - **Lời thoại gợi ý:**
-  > "Từ 4 đặc thù thực tế kết hợp đối chiếu trực tiếp sơ đồ thiết kế gốc của anh PM trên `hocgi.vn`, bọn em đề xuất **Data Schema v1.2 gồm 45 trường chia 5 nhóm**: Định danh & phạm vi trường, Đối tượng & ngành học, Giá trị & quyền lợi, Điều kiện & hướng dẫn nộp hồ sơ, và Hiển thị & xác minh nguồn. Bọn em đã tinh gọn bỏ `slug`, chuyển nhật ký QA nội bộ (ai thu thập, ai duyệt) sang Google Sheets và giữ gọn cột `verification` đúng như sơ đồ anh PM, đồng thời thêm **3 trường tùy chọn cho phép NULL** (`detailed_description`, `application_steps`, `apply_url`) cho trang chi tiết.
+  > "Từ 4 đặc thù thực tế đó, bọn em xây dựng **cấu trúc dữ liệu chuẩn hóa gồm 45 trường chia thành 5 nhóm**: Định danh & phạm vi trường, Đối tượng & ngành học, Giá trị & quyền lợi, Điều kiện & nộp đơn, và Hiển thị & xác minh nguồn. Trong đó các trường lọc có cấu trúc được tách rõ khỏi phần nội dung hiển thị chi tiết như mô tả sâu, hướng dẫn apply từng bước và link nộp hồ sơ riêng — giúp trang chi tiết vừa đầy đủ như các website học bổng lớn, vừa gọn nhẹ với những học bổng xét tự động.
   > Bên phải là ví dụ cấu trúc dữ liệu dạng JSON cho hai phần biến thiên nhất: mảng `value_tiers` lưu nhiều bậc thưởng và `eligibility_criteria` lưu ngưỡng điểm THPT, cờ không cộng điểm ưu tiên, GPA, IELTS để Team Engineer viết bộ lọc và gợi ý chính xác."
 
 ### Slide 6 — Lược đồ CSDL `SCHOLARSHIPS` Thực nghiệm trên SSMS 20 (9 Bảng) *(50 giây)*
-- **Mục tiêu:** Tạo điểm nhấn kỹ thuật ấn tượng nhất trong bài thuyết trình: cho thấy Team Data đã chủ động khớp 100% khung Database sẵn có của anh PM trên `hocgi.vn`.
-- **Điểm nhấn thao tác:** Chỉ tay vào ảnh lược đồ `db_diagram.png` 9 bảng trên slide (nếu Tiến Trình hoặc anh PM hỏi sâu, mở nhanh SSMS 20 chạy 1 trong 4 câu `SELECT` demo).
+- **Mục tiêu:** Trình bày mạch lạc kiến trúc CSDL 9 bảng chuẩn hóa bằng hình ảnh `db_diagram` chạy thật trên SSMS 20.
+- **Điểm nhấn thao tác:** Chỉ tay vào ảnh lược đồ `db_diagram.png` 9 bảng trên slide (nếu Tiến Trình hoặc anh PM muốn xem sâu hơn, mở nhanh SSMS 20 chạy 1 trong 4 truy vấn Demo).
 - **Lời thoại gợi ý:**
-  > "Để anh PM và Tiến Trình thấy thiết kế này khớp trực tiếp vào hệ thống `hocgi.vn` hiện tại như thế nào, bọn em đã dựng bản mẫu CSDL **`SCHOLARSHIPS`** gồm **9 bảng** trên **SSMS 20** và nạp thử đủ 14 trường, 13 ngành và 22 học bổng mẫu.
-  > Như hình lược đồ bên trái, thiết kế giữ trọn khung gốc của anh PM: **2 bảng có sẵn** là `Universities` và `Majors`, **4 bảng lõi** là `Scholarships` (đặt 12 cột chuẩn PM lên đầu kèm `Verification`), `ScholarshipUniversities`, `ScholarshipMajors`, `ScholarshipReports` (người dùng báo lỗi) và bảng mở rộng **nhiều đợt nộp** `ScholarshipRounds` (dùng cho VinUni, FPT).
-  > Trên nền khung đó, bọn em mở rộng thêm đúng **2 bảng phục vụ lọc và gợi ý** là `ScholarshipValueTiers` (1–N) và `ScholarshipEligibility` (1–1) — khi lên triển khai thật, Trình có thể giữ 2 bảng này hoặc gộp thành cột `JSONB` nếu dùng PostgreSQL."
+  > "Để trực quan hóa thiết kế và kiểm chứng dữ liệu chạy thực tế, bọn em đã dựng sẵn bản mẫu CSDL **`SCHOLARSHIPS`** gồm **9 bảng chuẩn hóa** trên **SSMS 20** và nạp thử đủ 14 trường, 13 ngành cùng 22 học bổng mẫu.
+  > Như hình lược đồ bên trái, kiến trúc được tổ chức gọn thành **3 nhóm bảng**:
+  > Thứ nhất là **2 bảng danh mục nền tảng** `Universities` và `Majors` dùng khóa chính `Id` để đồng bộ trực tiếp với dữ liệu trường và ngành của `hocgi.vn`.
+  > Thứ hai là **bảng trung tâm `Scholarships` cùng 2 bảng nối nhiều–nhiều** `ScholarshipUniversities` và `ScholarshipMajors` giúp gán linh hoạt học bổng theo từng trường, từng ngành hẹp hay mở rộng toàn quốc.
+  > Thứ ba là **4 bảng mở rộng cho gợi ý và vận hành**: `ScholarshipValueTiers` lưu nhiều bậc thưởng, `ScholarshipEligibility` lưu điều kiện lọc, `ScholarshipRounds` quản lý học bổng có nhiều đợt nộp như VinUni hay FPT, và `ScholarshipReports` tiếp nhận báo lỗi thông tin từ người dùng."
 
 ### Slide 7 — Kiến trúc Quan hệ N–N, Indexing & Prototype SQL *(50 giây)*
 - **Mục tiêu:** Giải thích ngắn gọn 3 quyết định kỹ thuật để thống nhất với Tiến Trình.
 - **Lời thoại gợi ý:**
   > "Slide này tóm tắt 3 điểm kỹ thuật cốt lõi bọn em muốn thống nhất với Team Engineer:
-  > Một là, dùng cặp bảng nối N–N (`ScholarshipUniversities` và `ScholarshipMajors`) kết hợp cờ `UniversityScope` và `MajorScope` đúng chuẩn thiết kế của anh PM để xử lý mượt cả học bổng từng trường, ngành hẹp (Sư phạm NĐ 116, Y đặc thù), 7 quỹ toàn quốc lẫn du học MEXT.
-  > Hai là, đề xuất sẵn 4 nhóm **Index** trên phạm vi trường/ngành, khu vực, trạng thái, khoảng giá trị VNĐ và `CloseDate` để bộ lọc tải nhanh.
-  > Ba là, toàn bộ script `scholarships_ssms.sql` đều đã chú thích tiếng Việt từng thuộc tính và có sẵn 4 truy vấn kiểm thử (kể cả `ScholarshipRounds`, `ScholarshipReports` và fallback `ApplyUrl -> SourceUrl`), đã đẩy sẵn lên GitHub để Tiến Trình xem lại ngay."
+  > Một là, kết hợp cặp bảng nối N–N (`ScholarshipUniversities` và `ScholarshipMajors`) với hai cờ phạm vi `UniversityScope` và `MajorScope` để xử lý trọn vẹn mọi loại học bổng từ nội bộ trường, ngành hẹp như Sư phạm NĐ 116 hay Y đặc thù, cho tới 7 quỹ toàn quốc và du học MEXT.
+  > Hai là, đề xuất sẵn 4 nhóm **Index** trên phạm vi trường/ngành, khu vực, trạng thái, khoảng giá trị VNĐ và hạn nộp `CloseDate` để bộ lọc tải nhanh.
+  > Ba là, toàn bộ script `scholarships_ssms.sql` đều đã chú thích tiếng Việt từng cột và kèm sẵn 4 truy vấn kiểm thử demo, bọn em đã đẩy lên GitHub để Tiến Trình tiện đối chiếu ngay."
 
 ---
 
@@ -111,7 +113,7 @@
 - **Mục tiêu:** Nêu đúng những điểm cần chốt ngay trong buổi họp hôm nay với Tiến Trình và Khánh Ly.
 - **Lời thoại gợi ý:**
   > "Để tuần sau cả 3 team chạy mượt và không bị lệch nhau, sau buổi họp hôm nay bọn em rất mong chốt sớm 2 nhóm đầu việc:
-  > Với **Team Engineer (Tiến Trình):** Nhờ Trình đối chiếu lại lược đồ 9 bảng trên `scholarships_ssms.sql` (đã khớp khung gốc của anh PM), gửi giúp bọn em bảng `Universities` và `Majors` hiện tại của `hocgi.vn` và chốt chuẩn định dạng file import lên Staging.
+  > Với **Team Engineer (Tiến Trình):** Nhờ Trình xem qua lược đồ 9 bảng trong `scholarships_ssms.sql`, đồng bộ danh mục `Universities` và `Majors` hiện tại của `hocgi.vn` và chốt chuẩn file import lên Staging.
   > Với **Team UX (Khánh Ly):** Rất mong khớp với Ly bộ lọc 5 nhóm, form gợi ý tối giản 5 câu dễ thao tác trên điện thoại, cách trình bày trang chi tiết (mô tả sâu + hướng dẫn apply từng bước + nút nộp hồ sơ), cũng như nhãn *Tham khảo chu kỳ năm* và hộp cảnh báo cam kết *Nghị định 116*."
 
 ### Slide 14 — Phân công Công việc Team Data — Sprint 1 *(35 giây)*
@@ -130,8 +132,8 @@
 1. **PM hỏi: *"Team chỉ có 2 người, mục tiêu 75–95 học bổng tới 17/01 có bị quá tải không?"***
    - *Trả lời:* "Dạ bọn em đã tính theo tốc độ thực tế Sprint 1: hiện đã xong sẵn 22 bản ghi, nghĩa là mỗi tuần tiếp theo mỗi thành viên chỉ cần hoàn thiện khoảng 15–18 bản ghi (trung bình ~2–3 học bổng/ngày), kết hợp bảng Google Sheets khóa sẵn Enum và AI hỗ trợ bóc tách PDF nên hoàn toàn trong tầm tay. Nếu trùng lịch thi, bọn em cũng đặt sẵn ngưỡng sàn 60–70 học bổng lõi chất lượng cao để đảm bảo không ảnh hưởng ngày Go-live `27/01`."
 2. **Tiến Trình (Engineer) hỏi: *"Web `hocgi.vn` không dùng SQL Server (dùng PostgreSQL/MySQL/MongoDB) thì file SSMS 20 dùng thế nào?"***
-   - *Trả lời:* "File `scholarships_ssms.sql` là bản Prototype 9 bảng đã khớp sẵn khung thiết kế gốc của anh PM (`Universities`, `Majors`, `ScholarshipUniversities`, `ScholarshipMajors`, `ScholarshipReports`, `ScholarshipRounds`) để trực quan hóa quan hệ bảng và kiểm chứng dữ liệu chạy thật. Dữ liệu bàn giao chuẩn của Team Data vẫn là file JSON (`scholarships_sample_v1.json`) và tài liệu `DATA_DICTIONARY.md` — hỗ trợ linh hoạt cả giữ tách 2 bảng mở rộng thuần SQL lẫn gộp thành cột `JSONB` trên PostgreSQL hoặc Document trên MongoDB. Hôm nay Trình chốt hệ quản trị nào thì đầu Sprint 2 bọn em xuất đúng định dạng import cho Trình."
+   - *Trả lời:* "File `scholarships_ssms.sql` là bản Prototype 9 bảng để trực quan hóa quan hệ bảng và kiểm chứng dữ liệu chạy thật (đã tách sẵn `Universities` và `Majors` theo khóa `Id` để ghép thẳng vào DB hiện tại của `hocgi.vn`). Dữ liệu bàn giao chuẩn của Team Data vẫn là file JSON (`scholarships_sample_v1.json`) và tài liệu `DATA_DICTIONARY.md` — hỗ trợ linh hoạt cả giữ tách bảng SQL lẫn gộp bảng bậc thưởng/điều kiện thành cột `JSONB` trên PostgreSQL hoặc Document trên MongoDB. Hôm nay Trình chốt hệ quản trị nào thì đầu Sprint 2 bọn em xuất đúng định dạng import cho Trình."
 3. **Khánh Ly (UX) hỏi: *"Đầu tháng 1 nhiều trường chưa ra thông báo học bổng năm mới thì trên web hiển thị thế nào để học sinh không hiểu nhầm?"***
-   - *Trả lời:* "Trong Schema v1.2 bọn em có sẵn trường `status = annual_reference` kèm mùa tuyển sinh `season` và `source_url` gốc. Trên UI của Ly chỉ cần hiển thị một nhãn nhỏ kiểu *'Tham khảo mùa 2025–2026 • Thường mở vào Tháng 8–9'* là vừa giúp học sinh lớp 12 tham khảo chuẩn bị trước, vừa hoàn toàn minh bạch."
+   - *Trả lời:* "Trong cấu trúc dữ liệu bọn em có sẵn trường `status = annual_reference` kèm mùa tuyển sinh `season` và `source_url` gốc. Trên UI của Ly chỉ cần hiển thị một nhãn nhỏ kiểu *'Tham khảo mùa 2025–2026 • Thường mở vào Tháng 8–9'* là vừa giúp học sinh lớp 12 tham khảo chuẩn bị trước, vừa hoàn toàn minh bạch."
 4. **Khánh Ly (UX) hoặc Tiến Trình hỏi: *"Các web học bổng lớn có phần mô tả rất chi tiết và hướng dẫn apply từng bước, CSDL của Team Data có đáp ứng được không?"***
-   - *Trả lời:* "Dạ hoàn toàn đáp ứng được ạ. Ngoài các khối cấu trúc tự động (bảng bậc thưởng `ScholarshipValueTiers`, điều kiện, hồ sơ cần nộp, bảng đợt nộp `ScholarshipRounds`), bọn em đã thêm sẵn **3 cột tùy chọn `NULL`** ngay trong bảng `Scholarships` là `DetailedDescription` (mô tả sâu dạng Markdown), `ApplicationSteps` (hướng dẫn từng bước `Bước 1 → Bước 2 → Bước 3`) và `ApplyUrl` (link form nộp riêng nếu khác `SourceUrl`). Trong 22 mẫu hiện tại đã có sẵn **13 học bổng tự nộp đơn** điền đủ mô tả sâu & hướng dẫn từng bước, **2 mẫu** tách `ApplyUrl` riêng và **2 mẫu nhiều đợt nộp** (VinUni, ĐH FPT); còn nhóm xét tự động thì để `NULL` cho gọn nhẹ."
+   - *Trả lời:* "Dạ hoàn toàn đáp ứng được ạ. Ngoài các khối cấu trúc tự động (bảng bậc thưởng `ScholarshipValueTiers`, điều kiện, hồ sơ cần nộp, bảng đợt nộp `ScholarshipRounds`), bảng `Scholarships` đã tích hợp sẵn **3 cột tùy chọn (`NULL`)** là `DetailedDescription` (mô tả sâu dạng Markdown), `ApplicationSteps` (hướng dẫn từng bước `Bước 1 → Bước 2 → Bước 3`) và `ApplyUrl` (link form nộp riêng nếu khác `SourceUrl`). Trong 22 mẫu hiện tại đã có sẵn **13 học bổng tự nộp đơn** điền đủ mô tả sâu & hướng dẫn từng bước, **2 mẫu** tách `ApplyUrl` riêng và **2 mẫu nhiều đợt nộp** (VinUni, ĐH FPT); còn nhóm xét tự động thì để `NULL` cho gọn nhẹ."

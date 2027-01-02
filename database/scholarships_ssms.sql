@@ -1,23 +1,30 @@
 ﻿-- ============================================================================
--- PROTOTYPE CSDL HỌC BỔNG HOCGI.VN (SQL SERVER / SSMS 20)
--- Đề xuất bởi Team Data (Gia Khánh & Ngọc Sĩ) phối hợp Team Engineer (Tiến Trình)
--- Hướng dẫn chạy trên SSMS 20:
---   1. Mở file này trong SSMS 20 (File -> Open -> File...).
---   2. Nhấn F5 (Execute) để tạo CSDL HOC_BONG, 5 bảng chuẩn hóa & nạp 22 mẫu Verified.
---   3. Mở Object Explorer -> Databases -> HOC_BONG -> Database Diagrams -> New Database Diagram
---      -> Chọn cả 5 bảng -> Add để xem lược đồ quan hệ ERD hoàn chỉnh.
+-- PROTOTYPE CSDL HỌC BỔNG HOCGI.VN — DATABASE: SCHOLARSHIPS (SQL SERVER / SSMS 20)
+-- Đề xuất bởi: Team Data (Gia Khánh – Lead & Ngọc Sĩ)
+-- Phối hợp chốt thiết kế Database: Team Engineer (Lead: Tiến Trình)
+--
+-- HƯỚNG DẪN CHẠY NHANH TRÊN SSMS 20:
+--   1. Mở file này trong SSMS 20 (File -> Open -> File... -> scholarships_ssms.sql).
+--   2. Nhấn F5 (Execute) để tạo CSDL SCHOLARSHIPS, 5 bảng chuẩn hóa & nạp 22 mẫu Verified.
+--   3. Mở Object Explorer -> Databases -> SCHOLARSHIPS -> Database Diagrams
+--      -> chuột phải New Database Diagram -> Chọn cả 5 bảng -> Add để xuất Lược đồ ERD.
+--   4. (Tùy chọn) Nếu đã tạo CSDL cũ HOC_BONG trước đó, có thể xóa bằng:
+--      USE master; ALTER DATABASE HOC_BONG SET SINGLE_USER WITH ROLLBACK IMMEDIATE; DROP DATABASE HOC_BONG;
 -- ============================================================================
 
-IF DB_ID(N'HOC_BONG') IS NULL
+USE master;
+GO
+
+IF DB_ID(N'SCHOLARSHIPS') IS NULL
 BEGIN
-    CREATE DATABASE HOC_BONG;
+    CREATE DATABASE SCHOLARSHIPS;
 END
 GO
 
-USE HOC_BONG;
+USE SCHOLARSHIPS;
 GO
 
--- Dọn bảng cũ theo đúng thứ tự khóa ngoại (nếu chạy lại script)
+-- Dọn bảng cũ theo đúng thứ tự ràng buộc khóa ngoại (an toàn khi chạy lại script nhiều lần)
 IF OBJECT_ID(N'dbo.ScholarshipValueTiers', N'U') IS NOT NULL DROP TABLE dbo.ScholarshipValueTiers;
 IF OBJECT_ID(N'dbo.ScholarshipEligibility', N'U') IS NOT NULL DROP TABLE dbo.ScholarshipEligibility;
 IF OBJECT_ID(N'dbo.ScholarshipUniversities', N'U') IS NOT NULL DROP TABLE dbo.ScholarshipUniversities;
@@ -29,90 +36,95 @@ GO
 -- 1. TẠO 5 BẢNG CHUẨN HÓA (QUAN HỆ N-N LINH HOẠT + BẬC THƯỞNG + ĐIỀU KIỆN)
 -- ============================================================================
 
+-- Bảng 1: Danh mục Trường Đại học (khớp mã tuyển sinh Bộ GD&ĐT trên hocgi.vn)
 CREATE TABLE dbo.Universities (
-    UniversityCode   VARCHAR(10)   NOT NULL CONSTRAINT PK_Universities PRIMARY KEY,
-    UniversityName   NVARCHAR(200) NOT NULL,
-    Region           VARCHAR(40)   NOT NULL,
-    InstitutionType  VARCHAR(20)   NOT NULL, -- cong_lap | tu_thuc
-    WebsiteUrl       NVARCHAR(300) NULL
+    UniversityCode   VARCHAR(10)   NOT NULL CONSTRAINT PK_Universities PRIMARY KEY, -- Mã trường tuyển sinh Bộ GD&ĐT (VD: BKA, DDK, DHK, FPT, VIN)
+    UniversityName   NVARCHAR(200) NOT NULL,                                        -- Tên đầy đủ chính thức của trường Đại học
+    Region           VARCHAR(40)   NOT NULL,                                        -- Khu vực địa lý (ha_noi_mien_bac | hue_da_nang_mien_trung | tphcm_mien_nam | toan_quoc)
+    InstitutionType  VARCHAR(20)   NOT NULL,                                        -- Loại hình đào tạo (cong_lap: Công lập | tu_thuc: Tư thục)
+    WebsiteUrl       NVARCHAR(300) NULL                                             -- Địa chỉ cổng thông tin chính thức (.edu.vn) của trường
 );
 GO
 
+-- Bảng 2: Bảng lõi Học bổng (lưu thông tin định danh, giá trị, ràng buộc & kiểm chứng QA)
 CREATE TABLE dbo.Scholarships (
-    ScholarshipID         INT            IDENTITY(1,1) NOT NULL CONSTRAINT PK_Scholarships PRIMARY KEY,
-    Slug                  NVARCHAR(180)  NOT NULL CONSTRAINT UQ_Scholarships_Slug UNIQUE,
-    Title                 NVARCHAR(200)  NOT NULL,
-    Scope                 VARCHAR(40)    NOT NULL, -- domestic_university | domestic_external_fund | study_abroad
-    ProviderType          VARCHAR(40)    NOT NULL,
-    ProviderName          NVARCHAR(250)  NOT NULL,
-    AppliesToAllUnis      BIT            NOT NULL CONSTRAINT DF_Scholarships_AllUnis DEFAULT (0),
-    Region                VARCHAR(40)    NOT NULL,
-    DestinationCountry    CHAR(2)        NOT NULL CONSTRAINT DF_Scholarships_Country DEFAULT ('VN'),
-    AcademicYear          VARCHAR(20)    NOT NULL,
-    ScholarshipType       VARCHAR(40)    NOT NULL,
-    ValueType             VARCHAR(40)    NOT NULL,
-    Currency              VARCHAR(10)    NOT NULL CONSTRAINT DF_Scholarships_Currency DEFAULT ('VND'),
-    ValueMinVND           BIGINT         NULL,
-    ValueMaxVND           BIGINT         NULL,
-    TuitionCoveragePct    TINYINT        NULL CONSTRAINT CK_Scholarships_Pct CHECK (TuitionCoveragePct BETWEEN 0 AND 100),
-    ValueDisplayText      NVARCHAR(160)  NOT NULL,
-    Duration              NVARCHAR(120)  NOT NULL,
-    Quantity              NVARCHAR(160)  NULL,
-    RenewalCondition      NVARCHAR(500)  NULL,
-    ObligationCommitment  NVARCHAR(500)  NULL,
-    ApplicationMethod     VARCHAR(40)    NOT NULL,
-    OpenDate              DATE           NULL,
-    DeadlineDate          DATE           NULL,
-    IsRecurring           BIT            NOT NULL CONSTRAINT DF_Scholarships_Recurring DEFAULT (1),
-    Status                VARCHAR(30)    NOT NULL, -- open | upcoming | closed | annual_reference
-    ShortDescription      NVARCHAR(400)  NOT NULL,
-    SourceUrl             NVARCHAR(500)  NOT NULL,
-    SourceType            VARCHAR(40)    NOT NULL,
-    VerifiedBy            NVARCHAR(60)   NOT NULL,
-    VerifiedAt            DATE           NOT NULL,
-    ReviewStatus          VARCHAR(20)    NOT NULL CONSTRAINT DF_Scholarships_Review DEFAULT ('verified')
+    ScholarshipID         INT            IDENTITY(1,1) NOT NULL CONSTRAINT PK_Scholarships PRIMARY KEY,          -- Mã định danh tự tăng (Khóa chính)
+    Slug                  NVARCHAR(180)  NOT NULL CONSTRAINT UQ_Scholarships_Slug UNIQUE,                        -- Đường dẫn định danh duy nhất (kebab-case), làm khóa Bulk Upsert chống trùng
+    Title                 NVARCHAR(200)  NOT NULL,                                                               -- Tên chuẩn hóa của chương trình học bổng hiển thị trên UI
+    Scope                 VARCHAR(40)    NOT NULL,                                                               -- Phạm vi nguồn cấp (domestic_university | domestic_external_fund | study_abroad)
+    ProviderType          VARCHAR(40)    NOT NULL,                                                               -- Loại đơn vị tài trợ (university | government_policy | enterprise_foundation | foreign_gov_org)
+    ProviderName          NVARCHAR(250)  NOT NULL,                                                               -- Tên chính thức của trường / quỹ / tổ chức / chính phủ cấp học bổng
+    AppliesToAllUnis      BIT            NOT NULL CONSTRAINT DF_Scholarships_AllUnis DEFAULT (0),                -- Cờ áp dụng mọi trường ĐH trong nước (1 = Có, dùng cho 7 Quỹ độc lập; 0 = Không)
+    Region                VARCHAR(40)    NOT NULL,                                                               -- Khu vực áp dụng (ha_noi_mien_bac | hue_da_nang_mien_trung | tphcm_mien_nam | toan_quoc | quoc_te)
+    DestinationCountry    CHAR(2)        NOT NULL CONSTRAINT DF_Scholarships_Country DEFAULT ('VN'),             -- Mã quốc gia học tập theo chuẩn ISO-2 (VN, JP, KR...)
+    AcademicYear          VARCHAR(20)    NOT NULL,                                                               -- Năm học ghi nhận trên thông báo nguồn (VD: 2025-2026, 2026-2027)
+    ScholarshipType       VARCHAR(40)    NOT NULL,                                                               -- Phân loại học bổng (dau_vao_tsv | tai_nang | khuyen_khich_ht | vuot_kho | chinh_sach_nha_nuoc | doanh_nghiep_quy | du_hoc)
+    ValueType             VARCHAR(40)    NOT NULL,                                                               -- Cách tính giá trị (tuition_percentage | fixed_amount | monthly_stipend | full_package | range)
+    Currency              VARCHAR(10)    NOT NULL CONSTRAINT DF_Scholarships_Currency DEFAULT ('VND'),           -- Đơn vị tiền tệ gốc trên văn bản nguồn (VND, USD, JPY...)
+    ValueMinVND           BIGINT         NULL,                                                                   -- Giá trị tối thiểu quy đổi VNĐ (dùng để lọc khoảng tiền & sắp xếp)
+    ValueMaxVND           BIGINT         NULL,                                                                   -- Giá trị tối đa quy đổi VNĐ (dùng để lọc khoảng tiền & sắp xếp)
+    TuitionCoveragePct    TINYINT        NULL CONSTRAINT CK_Scholarships_Pct CHECK (TuitionCoveragePct BETWEEN 0 AND 100), -- Tỷ lệ miễn giảm học phí tối đa (0% - 100%)
+    ValueDisplayText      NVARCHAR(160)  NOT NULL,                                                               -- Chuỗi tóm tắt giá trị ngắn gọn hiển thị trực tiếp trên thẻ Card UI
+    Duration              NVARCHAR(120)  NOT NULL,                                                               -- Thời hạn hưởng học bổng (VD: 1 học kỳ, 1 năm học, Toàn khóa 4-6 năm)
+    Quantity              NVARCHAR(160)  NULL,                                                                   -- Số lượng suất học bổng / quy mô quỹ công bố
+    RenewalCondition      NVARCHAR(500)  NULL,                                                                   -- Điều kiện duy trì học bổng các kỳ/năm tiếp theo (GPA, điểm rèn luyện...)
+    ObligationCommitment  NVARCHAR(500)  NULL,                                                                   -- Cam kết phục vụ hoặc bồi hoàn sau tốt nghiệp (bắt buộc ghi rõ với Nghị định 116)
+    ApplicationMethod     VARCHAR(40)    NOT NULL,                                                               -- Phương thức nộp hồ sơ (auto_on_admission | online_form | offline_school_ctsv | separate_exam_dossier | via_embassy_org)
+    OpenDate              DATE           NULL,                                                                   -- Ngày mở cổng nhận hồ sơ (chuẩn ISO YYYY-MM-DD, NULL nếu chưa công bố đợt mới)
+    DeadlineDate          DATE           NULL,                                                                   -- Hạn chót nộp hồ sơ (chuẩn ISO YYYY-MM-DD, dùng để lọc học bổng sắp hết hạn)
+    IsRecurring           BIT            NOT NULL CONSTRAINT DF_Scholarships_Recurring DEFAULT (1),              -- Đánh dấu học bổng duy trì thường niên hàng năm (1 = Thường niên | 0 = Một lần)
+    Status                VARCHAR(30)    NOT NULL,                                                               -- Trạng thái đợt tuyển (open | upcoming | closed | annual_reference: Tham khảo năm gần nhất)
+    ShortDescription      NVARCHAR(400)  NOT NULL,                                                               -- Mô tả tóm tắt ngắn gọn 1-2 câu hiển thị trên trang danh sách
+    SourceUrl             NVARCHAR(500)  NOT NULL,                                                               -- Đường dẫn nguồn chính thống Cấp 1-3 để người dùng đối chiếu trực tiếp
+    SourceType            VARCHAR(40)    NOT NULL,                                                               -- Phân hạng loại nguồn (official_website | admission_scheme_pdf | government_decree | gov_embassy_portal)
+    VerifiedBy            NVARCHAR(60)   NOT NULL,                                                               -- Thành viên thực hiện kiểm duyệt chéo 4 mắt (Gia Khánh hoặc Ngọc Sĩ)
+    VerifiedAt            DATE           NOT NULL,                                                               -- Ngày hoàn tất kiểm chứng chéo Gate 2 (S-V-C-A)
+    ReviewStatus          VARCHAR(20)    NOT NULL CONSTRAINT DF_Scholarships_Review DEFAULT ('verified')         -- Trạng thái vòng đời kiểm duyệt (draft | verified | published | archived)
 );
 GO
 
+-- Bảng 3: Bảng trung gian quan hệ Nhiều - Nhiều (N-N) giữa Học bổng và Trường Đại học
 CREATE TABLE dbo.ScholarshipUniversities (
-    ScholarshipID   INT         NOT NULL,
-    UniversityCode  VARCHAR(10) NOT NULL,
+    ScholarshipID   INT         NOT NULL, -- Khóa ngoại trỏ về bảng dbo.Scholarships
+    UniversityCode  VARCHAR(10) NOT NULL, -- Khóa ngoại trỏ về bảng dbo.Universities (Mã trường áp dụng)
     CONSTRAINT PK_ScholarshipUniversities PRIMARY KEY (ScholarshipID, UniversityCode),
     CONSTRAINT FK_SU_Scholarships FOREIGN KEY (ScholarshipID)  REFERENCES dbo.Scholarships(ScholarshipID) ON DELETE CASCADE,
     CONSTRAINT FK_SU_Universities FOREIGN KEY (UniversityCode) REFERENCES dbo.Universities(UniversityCode)
 );
 GO
 
+-- Bảng 4: Chi tiết các bậc mức thưởng (1-N) cho các chương trình có nhiều mức (VD: 50% / 70% / 100%)
 CREATE TABLE dbo.ScholarshipValueTiers (
-    TierID         INT            IDENTITY(1,1) NOT NULL CONSTRAINT PK_ScholarshipValueTiers PRIMARY KEY,
-    ScholarshipID  INT            NOT NULL,
-    TierOrder      TINYINT        NOT NULL,
-    TierName       NVARCHAR(180)  NOT NULL,
-    ValueText      NVARCHAR(250)  NOT NULL,
-    ConditionText  NVARCHAR(400)  NOT NULL,
+    TierID         INT            IDENTITY(1,1) NOT NULL CONSTRAINT PK_ScholarshipValueTiers PRIMARY KEY, -- Mã định danh tự tăng của từng bậc học bổng
+    ScholarshipID  INT            NOT NULL,                                                               -- Khóa ngoại trỏ về bảng dbo.Scholarships
+    TierOrder      TINYINT        NOT NULL,                                                               -- Thứ tự hiển thị bậc thưởng từ cao xuống thấp (1, 2, 3...)
+    TierName       NVARCHAR(180)  NOT NULL,                                                               -- Tên bậc học bổng (VD: Toàn phần, Bán phần, Xuất sắc, Thủ khoa...)
+    ValueText      NVARCHAR(250)  NOT NULL,                                                               -- Mức giá trị cụ thể của bậc thưởng này
+    ConditionText  NVARCHAR(400)  NOT NULL,                                                               -- Điều kiện riêng tương ứng để đạt bậc thưởng này
     CONSTRAINT FK_Tiers_Scholarships FOREIGN KEY (ScholarshipID) REFERENCES dbo.Scholarships(ScholarshipID) ON DELETE CASCADE
 );
 GO
 
+-- Bảng 5: Điều kiện xét duyệt có cấu trúc (1-1) phục vụ Bộ lọc nâng cao & Thuật toán Suggest Engine 2 tầng
 CREATE TABLE dbo.ScholarshipEligibility (
-    EligibilityID         INT            IDENTITY(1,1) NOT NULL CONSTRAINT PK_ScholarshipEligibility PRIMARY KEY,
-    ScholarshipID         INT            NOT NULL CONSTRAINT UQ_Eligibility_Scholarship UNIQUE,
-    MinThptScore          DECIMAL(4,2)   NULL,
-    ExcludesPriorityBonus BIT            NOT NULL CONSTRAINT DF_Elig_ExclPriority DEFAULT (0),
-    MinHsGpa10            DECIMAL(4,2)   NULL,
-    MinUniGpa4            DECIMAL(3,2)   NULL,
-    IeltsMin              DECIMAL(3,1)   NULL,
-    RequiresFinancialNeed BIT            NOT NULL CONSTRAINT DF_Elig_FinNeed DEFAULT (0),
-    AllowedProvinces      NVARCHAR(300)  NULL,
-    TargetStages          NVARCHAR(200)  NOT NULL,
-    AcademicFields        NVARCHAR(300)  NOT NULL,
-    Benefits              NVARCHAR(300)  NOT NULL,
-    EligibilitySummary    NVARCHAR(1000) NOT NULL,
+    EligibilityID         INT            IDENTITY(1,1) NOT NULL CONSTRAINT PK_ScholarshipEligibility PRIMARY KEY, -- Mã định danh tự tăng bản ghi điều kiện
+    ScholarshipID         INT            NOT NULL CONSTRAINT UQ_Eligibility_Scholarship UNIQUE,                   -- Khóa ngoại duy nhất (quan hệ 1-1) trỏ về bảng dbo.Scholarships
+    MinThptScore          DECIMAL(4,2)   NULL,                                                                    -- Ngưỡng điểm thi tốt nghiệp THPT tối thiểu thang 30 (NULL nếu không yêu cầu)
+    ExcludesPriorityBonus BIT            NOT NULL CONSTRAINT DF_Elig_ExclPriority DEFAULT (0),                    -- Cờ KHÔNG tính điểm ưu tiên khu vực/đối tượng (1 = Không cộng điểm ưu tiên)
+    MinHsGpa10            DECIMAL(4,2)   NULL,                                                                    -- Ngưỡng điểm trung bình học bạ THPT tối thiểu thang 10
+    MinUniGpa4            DECIMAL(3,2)   NULL,                                                                    -- Ngưỡng GPA đại học tối thiểu thang 4.0 (áp dụng cho SV đang học)
+    IeltsMin              DECIMAL(3,1)   NULL,                                                                    -- Ngưỡng chứng chỉ tiếng Anh IELTS tối thiểu
+    RequiresFinancialNeed BIT            NOT NULL CONSTRAINT DF_Elig_FinNeed DEFAULT (0),                         -- Cờ yêu cầu hoàn cảnh khó khăn / hộ nghèo / cận nghèo (1 = Bắt buộc)
+    AllowedProvinces      NVARCHAR(300)  NULL,                                                                    -- Danh sách tỉnh/thành phố giới hạn được nộp đơn (NULL nếu mở toàn quốc)
+    TargetStages          NVARCHAR(200)  NOT NULL,                                                                -- Giai đoạn người học phù hợp (lop_12, tan_sinh_vien, sinh_vien_dai_hoc)
+    AcademicFields        NVARCHAR(300)  NOT NULL,                                                                -- Nhóm khối ngành áp dụng (ky_thuat_cong_nghe, kinh_te_quan_ly, su_pham_giao_duc, y_duoc_suc_khoe, da_nganh)
+    Benefits              NVARCHAR(300)  NOT NULL,                                                                -- Các nhóm quyền lợi đi kèm (hoc_phi, sinh_hoat_phi, tien_mat, ky_tuc_xa, ve_may_bay, mentoring_ky_nang)
+    EligibilitySummary    NVARCHAR(1000) NOT NULL,                                                                -- Bản tóm tắt điều kiện dễ hiểu hiển thị cho học sinh & phụ huynh
     CONSTRAINT FK_Elig_Scholarships FOREIGN KEY (ScholarshipID) REFERENCES dbo.Scholarships(ScholarshipID) ON DELETE CASCADE
 );
 GO
 
--- Đánh Index tối ưu Bộ lọc & Suggest Engine
+-- Đánh Index tối ưu tốc độ truy vấn cho Bộ lọc chính & Suggest Engine trên hocgi.vn
 CREATE INDEX IX_Scholarships_ScopeRegionStatus ON dbo.Scholarships (Scope, Region, Status);
 CREATE INDEX IX_Scholarships_ValueRange        ON dbo.Scholarships (ValueMinVND, ValueMaxVND);
 CREATE INDEX IX_Scholarships_Deadline          ON dbo.Scholarships (DeadlineDate);
@@ -366,12 +378,12 @@ GO
 -- 4. CÁC TRUY VẤN DEMO KIỂM THỬ NHANH (CHẠY TRỰC TIẾP TRONG BUỔI HỌP 03/01)
 -- ============================================================================
 
--- Demo 1: Thống kê độ phủ 22 bản ghi mẫu theo Phạm vi (Scope)
+-- Demo 1: Thống kê độ phủ 22 bản ghi mẫu theo Phạm vi nguồn cấp (Scope)
 SELECT Scope, COUNT(*) AS SoLuongMau, SUM(CASE WHEN ReviewStatus = 'verified' THEN 1 ELSE 0 END) AS DaKiemChung
 FROM dbo.Scholarships
 GROUP BY Scope;
 
--- Demo 2: Gợi ý học bổng cho HS lớp 12 / Tân SV có hoàn cảnh khó khăn, quan tâm khu vực Huế - Đà Nẵng hoặc Toàn quốc
+-- Demo 2: Gợi ý học bổng cho HS lớp 12 / Tân SV quan tâm khu vực Huế - Đà Nẵng hoặc Quỹ toàn quốc
 SELECT s.Title, s.ProviderName, s.ValueDisplayText, s.Duration, e.TargetStages
 FROM dbo.Scholarships s
 JOIN dbo.ScholarshipEligibility e ON e.ScholarshipID = s.ScholarshipID
@@ -379,7 +391,7 @@ WHERE (s.Region IN ('hue_da_nang_mien_trung', 'toan_quoc') OR s.AppliesToAllUnis
   AND (e.TargetStages LIKE '%tan_sinh_vien%' OR e.TargetStages LIKE '%lop_12%')
 ORDER BY ISNULL(s.ValueMaxVND, 0) DESC;
 
--- Demo 3: Cảnh báo các học bổng có Cam kết công tác / Bồi hoàn sau tốt nghiệp (Nghị định 116)
+-- Demo 3: Kiểm tra danh sách học bổng có Cam kết công tác / Bồi hoàn sau tốt nghiệp (Nghị định 116)
 SELECT s.Title, u.UniversityCode, s.ValueDisplayText, s.ObligationCommitment
 FROM dbo.Scholarships s
 JOIN dbo.ScholarshipUniversities su ON su.ScholarshipID = s.ScholarshipID

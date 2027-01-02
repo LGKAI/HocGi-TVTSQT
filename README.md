@@ -25,7 +25,7 @@ HocGi-TVTSQT/
 ├── schemas/
 │   └── scholarship_schema_v1.json            # JSON Schema chuẩn hóa cấu trúc học bổng (v1.0 - 44 trường / 6 nhóm)
 ├── database/
-│   └── hoc_bong_ssms20.sql                   # Prototype T-SQL (SSMS 20): tạo CSDL HOC_BONG, 5 bảng N–N & nạp 22 mẫu Verified
+│   └── scholarships_ssms.sql                 # Prototype T-SQL (SSMS 20): tạo CSDL SCHOLARSHIPS, 5 bảng N–N (comment tiếng Việt) & nạp 22 mẫu Verified
 ├── data/
 │   ├── raw_notes/
 │   │   └── school_research_template.md       # Phiếu ghi chép khảo sát dùng chung cho Trường ĐH & Quỹ độc lập
@@ -47,6 +47,10 @@ python scripts/validate_samples.py
 ```
 
 Script tự động kiểm tra toàn bộ **22 bản ghi mẫu** theo `schemas/scholarship_schema_v1.json`, in bảng thống kê độ phủ theo Khu vực / Khối ngành / Phạm vi / Đối tượng và đồng bộ ra `data/samples/scholarships_sample_v1.csv`.
+
+### Chạy Prototype CSDL `SCHOLARSHIPS` trên SQL Server (SSMS 20)
+
+Mở [database/scholarships_ssms.sql](database/scholarships_ssms.sql) trong **SSMS 20** và nhấn `F5` để tạo tự động CSDL **`SCHOLARSHIPS`**, 5 bảng chuẩn hóa (`Universities`, `Scholarships`, `ScholarshipUniversities`, `ScholarshipValueTiers`, `ScholarshipEligibility` có comment giải thích từng thuộc tính bằng tiếng Việt), nạp trọn **14 trường ĐH + 22 bản ghi mẫu Verified** và xuất nhanh **Database Diagram (ERD)** phục vụ đối chiếu với Team Engineer (`Tiến Trình`).
 
 ---
 

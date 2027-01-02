@@ -15,7 +15,7 @@
    - Học bổng Du học (*MEXT*) không gắn mã trường trong nước (`university_codes = []`).
    - *Gợi ý SQL:* Bảng trung gian `scholarship_universities (scholarship_id, university_id)` + cột cờ `applies_to_all_domestic_universities BOOLEAN`.
 3. **Bậc thưởng (`value_tiers`) & Điều kiện cấu trúc (`eligibility_criteria`):**
-   - *Phương án khuyến nghị MVP (PostgreSQL / MongoDB):* Lưu dạng `JSONB` (hoặc tách bảng phụ `scholarship_tiers` nếu Engineer ưu tiên thuần quan hệ SQL); đồng thời đánh **Index** trên các cột lọc tần suất cao: `(scope, region, status)`, `scholarship_type`, `target_stage` (GIN index), `academic_fields` (GIN index), `(value_min_vnd, value_max_vnd)`, `deadline_date`.
+   - *Phương án khuyến nghị MVP (PostgreSQL / MongoDB):* Lưu dạng `JSONB` (hoặc tách bảng phụ `ScholarshipValueTiers` [1–N] & `ScholarshipEligibility` [1–1] nếu Engineer triển khai thuần quan hệ SQL — xem sẵn bản chạy thử T-SQL cho **SSMS 20** tại [database/scholarships_ssms.sql](../database/scholarships_ssms.sql), CSDL **`SCHOLARSHIPS`** nạp sẵn đủ 14 trường ĐH & 22 bản ghi mẫu Verified); đồng thời đánh **Index** trên các cột lọc tần suất cao: `(scope, region, status)`, `scholarship_type`, `target_stage` (GIN index), `academic_fields` (GIN index), `(value_min_vnd, value_max_vnd)`, `deadline_date`.
 
 ### 1.2. Bảng Tham chiếu Nhanh 22 Bản ghi Mẫu (Sprint 1)
 - **14 Trường ĐH (`domestic_university`):**
